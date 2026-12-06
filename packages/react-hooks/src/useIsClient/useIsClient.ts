@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 function useIsClient() {
   const [isClient, setIsClient] = useState(false);

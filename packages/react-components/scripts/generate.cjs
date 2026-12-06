@@ -1,7 +1,7 @@
-const fs = require('fs');
-const fse = require('fs-extra');
-const { input, select } = require('@inquirer/prompts');
-const printHeader = require('../../../scripts/printHeader');
+const fs = require("fs");
+const fse = require("fs-extra");
+const { input, select } = require("@inquirer/prompts");
+const printHeader = require("../../../scripts/printHeader");
 
 const BASE_DIR = process.cwd();
 let COMPONENT_DIR;
@@ -9,7 +9,7 @@ let COMPONENT_DIR;
 /**
  * Set listeners
  */
-process.stdin.on('keypress', (_, { name }) => name === 'escape' && process.exit());
+process.stdin.on("keypress", (_, { name }) => name === "escape" && process.exit());
 
 /**
  * Script execution
@@ -26,7 +26,7 @@ process.stdin.on('keypress', (_, { name }) => name === 'escape' && process.exit(
   await Promise.all([
     createIndex(componentName),
     createComponent(componentName),
-    createStory(componentName, type)
+    createStory(componentName, type),
   ]);
   await addToIndex(type);
 
@@ -41,10 +41,10 @@ process.stdin.on('keypress', (_, { name }) => name === 'escape' && process.exit(
 async function askComponentDetails() {
   console.log();
   const type = await select({
-    message: 'What type of component are you going to create?',
-    choices: ['atom', 'molecule', 'organism']
+    message: "What type of component are you going to create?",
+    choices: ["atom", "molecule", "organism"],
   });
-  const name = await input({ message: 'Type the component name: ' });
+  const name = await input({ message: "Type the component name: " });
 
   return { name, type };
 }
@@ -57,7 +57,7 @@ function writeFile(path, body, options = { trim: true }) {
   return fse
     .outputFile(path, data, options)
     .then(() => console.log(`✅ Created ${path}`))
-    .catch(err => {
+    .catch((err) => {
       console.error(`❌ Failure creating ${path}`);
       console.error(err);
       process.exit(1);
@@ -66,13 +66,13 @@ function writeFile(path, body, options = { trim: true }) {
 
 function assertName(name) {
   if (!name) {
-    console.error('The component name must be defined');
+    console.error("The component name must be defined");
     process.exit(1);
   }
 
   const wordsOnlyRegex = /^[\w]+$/;
   if (!wordsOnlyRegex.test(name)) {
-    console.error('The component name must contain letters or underscore only');
+    console.error("The component name must contain letters or underscore only");
     process.exit(1);
   }
 }
@@ -95,7 +95,7 @@ function createIndex(name) {
     `
 export { Mnt${name} } from './${name}'
 export type { Mnt${name}Props } from './${name}';
-`
+`,
   );
 }
 
@@ -114,7 +114,7 @@ export interface Mnt${name}Props { }
 export const Mnt${name} = mnt('div')<Mnt${name}Props>\`\`
 
 Mnt${name}.displayName = 'Mnt${name}';
-`
+`,
   );
 }
 
@@ -141,7 +141,7 @@ type Story = StoryObj<typeof meta>;
 export const Main: Story = {
   args: {}
 };
-`
+`,
   );
 }
 
@@ -152,7 +152,7 @@ function addToIndex(type) {
 
   fs.unlinkSync(GROUP_ENTRYPOINT);
 
-  const groupList = fs.readdirSync(GROUP_DIR).filter(dir => !dir.startsWith('.'));
+  const groupList = fs.readdirSync(GROUP_DIR).filter((dir) => !dir.startsWith("."));
 
   return writeFile(
     GROUP_ENTRYPOINT,
@@ -161,9 +161,9 @@ function addToIndex(type) {
         list.concat(
           `
 export * from './${name}';  
-  `
+  `,
         ),
-      ''
-    )
+      "",
+    ),
   );
 }

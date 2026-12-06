@@ -1,7 +1,7 @@
-import { useReducer } from 'react';
-import { hasWindow } from '@mountain-ui/utils';
+import { useReducer } from "react";
+import { hasWindow } from "@mountain-ui/utils";
 
-import useLocalStorage from '../useLocalStorage';
+import useLocalStorage from "../useLocalStorage";
 
 export interface UseFontSizeProps {
   storageKey?: string;
@@ -26,9 +26,9 @@ const getDocumentProp = (variableName: string) =>
  * @param {UseFontSizeProps} options
  */
 function useFontSize({
-  storageKey = 'f_s',
-  initialSize = '20px',
-  variableName = '--font-size'
+  storageKey = "f_s",
+  initialSize = "20px",
+  variableName = "--font-size",
 }: UseFontSizeProps = {}) {
   /**
    * Create a state connected to the localStorage.

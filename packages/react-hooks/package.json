@@ -3,10 +3,10 @@
   "version": "1.1.0",
   "description": "Mountain UI hooks library",
   "keywords": [
-    "react",
-    "react-hooks",
     "hooks",
-    "mountain-ui"
+    "mountain-ui",
+    "react",
+    "react-hooks"
   ],
   "homepage": "https://github.com/mountain-ui/mountain-ui/tree/main/packages/react-hooks#readme",
   "bugs": {
@@ -41,7 +41,7 @@
     "build:vite": "vite build",
     "clean:build": "rimraf dist *.tsbuildinfo",
     "commit": "git cz",
-    "lint": "eslint",
+    "lint": "oxlint .",
     "lint:package": "sort-package-json",
     "storybook": "storybook dev -p 6006",
     "test": "vitest run --passWithNoTests",

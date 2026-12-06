@@ -1,12 +1,12 @@
-import React from 'react';
-import { Container, Heading } from '@mountain-ui/doc-tools';
-import { Meta, StoryObj } from '@storybook/react';
+import React from "react";
+import { Container, Heading } from "@mountain-ui/doc-tools";
+import { Meta, StoryObj } from "@storybook/react";
 
-import useIsClient from './useIsClient';
+import useIsClient from "./useIsClient";
 
 const meta = {
-  title: 'Hooks/useIsClient',
-  component: Demo
+  title: "Hooks/useIsClient",
+  component: Demo,
 } satisfies Meta<typeof Demo>;
 
 export default meta;

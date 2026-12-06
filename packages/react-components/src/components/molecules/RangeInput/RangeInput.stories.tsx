@@ -1,20 +1,20 @@
-import React, { useState } from 'react';
-import { Direction } from 'react-range';
-import { Meta, StoryObj } from '@storybook/react';
+import React, { useState } from "react";
+import { Direction } from "react-range";
+import { Meta, StoryObj } from "@storybook/react";
 
-import { MntRangeInput } from './RangeInput';
+import { MntRangeInput } from "./RangeInput";
 
 const meta = {
-  title: 'Molecules/MntRangeInput',
+  title: "Molecules/MntRangeInput",
   component: MntRangeInput,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   parameters: {
     /**
      * Disable since it uses an internal ref which is set to null, the suggested approach doesn't work
      * https://www.npmjs.com/package/@storybook/addon-storyshots#using-createnodemock-to-mock-refs
      */
-    storyshots: { disable: true }
-  }
+    storyshots: { disable: true },
+  },
 } satisfies Meta<typeof MntRangeInput>;
 
 export default meta;
@@ -34,10 +34,10 @@ export const Main: Story = {
     draggableTrack: false,
     disabled: false,
     rtl: false,
-    direction: Direction.Right
+    direction: Direction.Right,
   },
   render: ({ values: initialValues, ...args }) => {
     const [values, setValues] = useState(initialValues);
     return <MntRangeInput {...args} values={values} onChange={setValues} />;
-  }
+  },
 };

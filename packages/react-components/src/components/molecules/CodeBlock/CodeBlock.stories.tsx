@@ -1,11 +1,11 @@
-import { Meta, StoryObj } from '@storybook/react';
+import { Meta, StoryObj } from "@storybook/react";
 
-import { MntCodeBlock } from './CodeBlock';
+import { MntCodeBlock } from "./CodeBlock";
 
 const meta = {
-  title: 'Molecules/MntCodeBlock',
+  title: "Molecules/MntCodeBlock",
   component: MntCodeBlock,
-  tags: ['autodocs']
+  tags: ["autodocs"],
 } satisfies Meta<typeof MntCodeBlock>;
 
 export default meta;
@@ -13,7 +13,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Main: Story = {
   args: {
-    syntax: 'jsx',
+    syntax: "jsx",
     children: `/**
  * The CodeBlock component is used to represent blocks of code.
  */
@@ -35,6 +35,6 @@ function CodeBlock({ children, syntax, className, ...props }: CodeBlockProps) {
       )}
     </Highlight>
   );
-};`
-  }
+};`,
+  },
 };

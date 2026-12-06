@@ -1,15 +1,15 @@
-import { act, renderHook } from '@testing-library/react';
-import { vi } from 'vitest';
+import { act, renderHook } from "@testing-library/react";
+import { vi } from "vitest";
 
-import useFontSize from './useFontSize';
+import useFontSize from "./useFontSize";
 
-describe('useFontSize hook', () => {
+describe("useFontSize hook", () => {
   afterEach(() => {
     localStorage.clear();
     vi.clearAllMocks();
   });
 
-  it('should apply the passed value as css variable to the document', () => {
+  it("should apply the passed value as css variable to the document", () => {
     const { result } = renderHook(() => useFontSize());
     const [, setFontSize] = result.current;
 
@@ -17,12 +17,12 @@ describe('useFontSize hook', () => {
       setFontSize(20);
     });
 
-    expect(document.documentElement.style.getPropertyValue('--font-size')).toBe('20px');
+    expect(document.documentElement.style.getPropertyValue("--font-size")).toBe("20px");
 
     act(() => {
       setFontSize(14);
     });
 
-    expect(document.documentElement.style.getPropertyValue('--font-size')).toBe('14px');
+    expect(document.documentElement.style.getPropertyValue("--font-size")).toBe("14px");
   });
 });

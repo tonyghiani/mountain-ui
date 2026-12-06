@@ -1,2 +1,2 @@
-export { default } from './useEventListener';
-export * from './useEventListener';
+export { default } from "./useEventListener";
+export * from "./useEventListener";

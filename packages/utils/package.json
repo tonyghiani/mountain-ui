@@ -4,11 +4,11 @@
   "private": false,
   "description": "A set of utilities for the mountain-ui libraries",
   "keywords": [
+    "js",
     "mountain-ui",
     "react",
     "react-component",
-    "utils",
-    "js"
+    "utils"
   ],
   "homepage": "https://github.com/mountain-ui/mountain-ui/tree/main/packages/utils#readme",
   "repository": "https://github.com/tonyghiani/mountain-ui",
@@ -39,7 +39,7 @@
     "build:vite": "vite build",
     "clean:build": "rimraf dist *.tsbuildinfo",
     "commit": "git cz",
-    "lint": "eslint",
+    "lint": "oxlint .",
     "lint:package": "sort-package-json",
     "release": "semantic-release",
     "test": "vitest run",

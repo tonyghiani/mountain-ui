@@ -1,1 +1,1 @@
-export { default } from './isFunction';
+export { default } from "./isFunction";

@@ -1,38 +1,38 @@
 // @ts-nocheck
-import { cleanup, renderHook } from '@testing-library/react';
-import { vi } from 'vitest';
+import { cleanup, renderHook } from "@testing-library/react";
+import { vi } from "vitest";
 
-import useEventListener from './useEventListener';
+import useEventListener from "./useEventListener";
 
-describe('useEventListener hook', () => {
+describe("useEventListener hook", () => {
   afterEach(cleanup);
 
-  it('should call addEventListener on mount', () => {
+  it("should call addEventListener on mount", () => {
     const handler = vi.fn();
     const addEventListener = vi.fn();
     const removeEventListener = vi.fn();
 
     const target = {
       addEventListener,
-      removeEventListener
+      removeEventListener,
     };
 
-    renderHook(() => useEventListener('click', handler, target));
+    renderHook(() => useEventListener("click", handler, target));
 
     expect(target.addEventListener).toHaveBeenCalledTimes(1);
     expect(target.removeEventListener).not.toHaveBeenCalled();
   });
 
-  it('should call removeEventListener on unmount', () => {
+  it("should call removeEventListener on unmount", () => {
     const addEventListener = vi.fn();
     const removeEventListener = vi.fn();
 
     const target = {
       addEventListener,
-      removeEventListener
+      removeEventListener,
     };
 
-    const { unmount } = renderHook(() => useEventListener('click', () => {}, target));
+    const { unmount } = renderHook(() => useEventListener("click", () => {}, target));
 
     expect(target.addEventListener).toHaveBeenCalledTimes(1);
     expect(target.removeEventListener).not.toHaveBeenCalled();
@@ -40,32 +40,32 @@ describe('useEventListener hook', () => {
     expect(target.removeEventListener).toHaveBeenCalledTimes(1);
   });
 
-  it('should call addEventListener/removeEventListener on events change', () => {
+  it("should call addEventListener/removeEventListener on events change", () => {
     const addEventListener = vi.fn();
     const removeEventListener = vi.fn();
 
     const target = {
       addEventListener,
-      removeEventListener
+      removeEventListener,
     };
 
     const { rerender, unmount } = renderHook(
       ({ event, handler, element }) => useEventListener(event, handler, element),
-      { initialProps: { event: 'click', handler: () => {}, element: target } }
+      { initialProps: { event: "click", handler: () => {}, element: target } },
     );
 
     expect(target.addEventListener).toHaveBeenCalledTimes(1);
     expect(target.removeEventListener).not.toHaveBeenCalled();
 
-    rerender({ event: ['click'], handler: () => {}, element: target });
+    rerender({ event: ["click"], handler: () => {}, element: target });
 
     expect(target.addEventListener).toHaveBeenCalledTimes(1);
     expect(target.removeEventListener).not.toHaveBeenCalled();
 
     rerender({
-      event: ['click', 'keydown', 'scroll'],
+      event: ["click", "keydown", "scroll"],
       handler: () => {},
-      element: target
+      element: target,
     });
     expect(target.removeEventListener).toHaveBeenCalledTimes(1);
     expect(target.addEventListener).toHaveBeenCalledTimes(4);

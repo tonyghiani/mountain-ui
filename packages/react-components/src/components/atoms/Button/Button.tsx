@@ -1,29 +1,29 @@
-import React from 'react';
-import mnt from 'react-mnt';
+import React from "react";
+import mnt from "react-mnt";
 
-export const BUTTON_BASE_CLASS = 'mnt-btn';
+export const BUTTON_BASE_CLASS = "mnt-btn";
 export const BUTTON_COLORS = {
-  primary: 'mnt-btn-primary',
-  accent: 'mnt-btn-accent',
-  success: 'mnt-btn-success',
-  warning: 'mnt-btn-warning',
-  danger: 'mnt-btn-danger',
-  disabled: 'mnt-btn-disabled'
+  primary: "mnt-btn-primary",
+  accent: "mnt-btn-accent",
+  success: "mnt-btn-success",
+  warning: "mnt-btn-warning",
+  danger: "mnt-btn-danger",
+  disabled: "mnt-btn-disabled",
 } as const;
 export const BUTTON_SIZES = {
-  xs: 'text-caption py-1 px-2',
-  s: 'text-secondaryBody py-1.5 px-3',
-  m: 'text-body py-2 px-4',
-  l: 'text-lg py-2.5 px-5',
-  xl: 'text-xl py-3 px-6'
+  xs: "text-caption py-1 px-2",
+  s: "text-secondaryBody py-1.5 px-3",
+  m: "text-body py-2 px-4",
+  l: "text-lg py-2.5 px-5",
+  xl: "text-xl py-3 px-6",
 } as const;
 export const BUTTON_VARIANTS = {
-  shade: 'mnt-btn-shade',
-  solid: 'mnt-btn-solid',
-  outline: 'mnt-btn-outline',
-  gradient: 'mnt-btn-gradient',
-  link: 'mnt-btn-link',
-  text: 'mnt-btn-text'
+  shade: "mnt-btn-shade",
+  solid: "mnt-btn-solid",
+  outline: "mnt-btn-outline",
+  gradient: "mnt-btn-gradient",
+  link: "mnt-btn-link",
+  text: "mnt-btn-text",
 } as const;
 
 export type MntButtonColor = keyof typeof BUTTON_COLORS;
@@ -65,12 +65,12 @@ interface ButtonProps {
  * Button component for triggering actions or events in the UI.
  * Provides interactivity with styled visuals, enhancing user engagement and navigation within the application.
  */
-export const BaseButton = mnt('button')<ButtonProps>`
+export const BaseButton = mnt("button")<ButtonProps>`
   ${BUTTON_BASE_CLASS}
-  ${({ color = 'primary' }) => BUTTON_COLORS[color]}
-  ${({ rounded = false }) => rounded && '!rounded-full'}
-  ${({ size = 'm' }) => BUTTON_SIZES[size]}
-  ${({ variant = 'shade' }) => BUTTON_VARIANTS[variant]}
+  ${({ color = "primary" }) => BUTTON_COLORS[color]}
+  ${({ rounded = false }) => rounded && "!rounded-full"}
+  ${({ size = "m" }) => BUTTON_SIZES[size]}
+  ${({ variant = "shade" }) => BUTTON_VARIANTS[variant]}
 `;
 
 export function MntButton({ children, leftIcon, rightIcon, ...props }: MntButtonProps) {
@@ -84,7 +84,7 @@ export function MntButton({ children, leftIcon, rightIcon, ...props }: MntButton
 }
 
 export function MntIconButton({ icon, className, ...props }: MntIconButtonProps) {
-  const iconButtonClasses = ['px-0 py-0 !p-2', className].filter(Boolean).join(' ');
+  const iconButtonClasses = ["px-0 py-0 !p-2", className].filter(Boolean).join(" ");
 
   return (
     <BaseButton className={iconButtonClasses} {...props}>
@@ -94,8 +94,8 @@ export function MntIconButton({ icon, className, ...props }: MntIconButtonProps)
 }
 
 export type MntButtonProps = React.ComponentPropsWithRef<typeof BaseButton>;
-export type MntIconButtonProps = Omit<MntButtonProps, 'leftIcon' | 'rightIcon'> & {
+export type MntIconButtonProps = Omit<MntButtonProps, "leftIcon" | "rightIcon"> & {
   icon: React.ReactNode;
 };
 
-MntButton.displayName = 'MntButton';
+MntButton.displayName = "MntButton";

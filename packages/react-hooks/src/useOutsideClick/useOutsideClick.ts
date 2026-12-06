@@ -1,7 +1,7 @@
-import React from 'react';
+import React from "react";
 
-import { requiredArgument } from '../internals';
-import useEventListener from '../useEventListener';
+import { requiredArgument } from "../internals";
+import useEventListener from "../useEventListener";
 
 /**
  *
@@ -10,18 +10,18 @@ import useEventListener from '../useEventListener';
  * @param event string
  */
 function useOutsideClick(
-  ref: React.RefObject<HTMLElement> | void = requiredArgument('ref'),
+  ref: React.RefObject<HTMLElement> | void = requiredArgument("ref"),
   handler: (_e: Event) => void,
-  event = 'click'
+  event = "click",
 ): void {
-  const listener: EventListener = event => {
+  const listener: EventListener = (event) => {
     const { current: el } = ref || {};
-    const isFunction = typeof handler === 'function';
+    const isFunction = typeof handler === "function";
 
     if (isFunction && !el?.contains(event.target as Node)) handler(event);
   };
 
-  useEventListener([event, 'touchstart'], listener);
+  useEventListener([event, "touchstart"], listener);
 }
 
 export default useOutsideClick;

@@ -1,1 +1,1 @@
-export * from './mnt_shared_props';
+export * from "./mnt_shared_props";

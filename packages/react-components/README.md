@@ -41,15 +41,15 @@ To install and use the @mountain-ui/react-components library, follow these steps
 Here's a simple example demonstrating how to use some of the components in your React application:
 
 ```jsx
-import React from 'react';
-import { MntButton, MntInput, MntCodeBlock } from '@mountain-ui/react-components';
+import React from "react";
+import { MntButton, MntInput, MntCodeBlock } from "@mountain-ui/react-components";
 
 function App() {
   return (
     <div>
-      <MntButton variant='solid'>Click me</MntButton>
-      <MntInput type='text' placeholder='Enter text' />
-      <MntCodeBlock language='jsx'>
+      <MntButton variant="solid">Click me</MntButton>
+      <MntInput type="text" placeholder="Enter text" />
+      <MntCodeBlock language="jsx">
         {`function example() {
   // Your code here
 }`}

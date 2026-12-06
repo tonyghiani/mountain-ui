@@ -39,8 +39,8 @@ To install and leverage the power of the @mountain-ui/react-hooks library, follo
 Here's a simple example demonstrating how to use some of the custom hooks in your React application:
 
 ```jsx
-import React from 'react';
-import { useBoolean, useDarkMode, useEventListener } from '@mountain-ui/react-hooks';
+import React from "react";
+import { useBoolean, useDarkMode, useEventListener } from "@mountain-ui/react-hooks";
 
 function App() {
   // Example usage of useBoolean
@@ -50,8 +50,8 @@ function App() {
   const isDarkMode = useDarkMode();
 
   // Example usage of useEventListener
-  useEventListener('DOMContentLoaded', () => {
-    console.log('Document Loaded!');
+  useEventListener("DOMContentLoaded", () => {
+    console.log("Document Loaded!");
   });
 
   return (
@@ -61,7 +61,7 @@ function App() {
       <button onClick={on}>Set True</button>
       <button onClick={off}>Set False</button>
 
-      <p>Dark Mode: {isDarkMode ? 'Enabled' : 'Disabled'}</p>
+      <p>Dark Mode: {isDarkMode ? "Enabled" : "Disabled"}</p>
     </div>
   );
 }

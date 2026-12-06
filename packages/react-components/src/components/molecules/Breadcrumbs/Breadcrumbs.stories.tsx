@@ -1,14 +1,14 @@
-import React from 'react';
-import { Meta, StoryObj } from '@storybook/react';
+import React from "react";
+import { Meta, StoryObj } from "@storybook/react";
 
-import { MntText } from '../../atoms/Typography';
+import { MntText } from "../../atoms/Typography";
 
-import { MntBreadcrumbs } from './Breadcrumbs';
+import { MntBreadcrumbs } from "./Breadcrumbs";
 
 const meta = {
-  title: 'Molecules/MntBreadcrumbs',
+  title: "Molecules/MntBreadcrumbs",
   component: MntBreadcrumbs,
-  tags: ['autodocs']
+  tags: ["autodocs"],
 } satisfies Meta<typeof MntBreadcrumbs>;
 
 export default meta;
@@ -16,11 +16,11 @@ type Story = StoryObj<typeof meta>;
 
 export const Main: Story = {
   args: {
-    separator: '/',
+    separator: "/",
     children: [
-      <MntText key='home'>Home</MntText>,
-      <MntText key='blog'>Blog</MntText>,
-      <MntText key='post'>A design system called Mountain UI</MntText>
-    ]
-  }
+      <MntText key="home">Home</MntText>,
+      <MntText key="blog">Blog</MntText>,
+      <MntText key="post">A design system called Mountain UI</MntText>,
+    ],
+  },
 };

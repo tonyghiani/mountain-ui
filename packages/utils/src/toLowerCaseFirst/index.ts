@@ -1,1 +1,1 @@
-export { default } from './toLowerCaseFirst';
+export { default } from "./toLowerCaseFirst";

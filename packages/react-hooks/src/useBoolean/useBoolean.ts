@@ -1,6 +1,6 @@
-import { useMemo } from 'react';
+import { useMemo } from "react";
 
-import useToggle, { DispatchWithOptionalAction } from '../useToggle';
+import useToggle, { DispatchWithOptionalAction } from "../useToggle";
 
 export type VoidHandler = () => void;
 
@@ -25,9 +25,9 @@ function useBoolean(initialValue = false): UseBooleanResult {
     () => ({
       toggle,
       on: () => toggle(true),
-      off: () => toggle(false)
+      off: () => toggle(false),
     }),
-    [toggle]
+    [toggle],
   );
 
   return [value, handlers];

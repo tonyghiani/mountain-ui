@@ -1,1 +1,1 @@
-export { default } from './hasWindow';
+export { default } from "./hasWindow";

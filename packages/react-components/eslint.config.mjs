@@ -1,3 +1,3 @@
-import mainConfig from '../../eslint.config.mjs';
+import mainConfig from "../../eslint.config.mjs";
 
 export default [...mainConfig];

@@ -1,18 +1,18 @@
-import React from 'react';
-import { Meta, StoryObj } from '@storybook/react';
+import React from "react";
+import { Meta, StoryObj } from "@storybook/react";
 
-import { MntBox, MntGrid } from '../../Layout';
-import { MntText } from '../Text';
-import { Main as TextMainStory } from '../Text/Text.stories';
+import { MntBox, MntGrid } from "../../Layout";
+import { MntText } from "../Text";
+import { Main as TextMainStory } from "../Text/Text.stories";
 
-import { HEADING_VARIANTS, MntHeading, MntHeadingVariant } from './Heading';
+import { HEADING_VARIANTS, MntHeading, MntHeadingVariant } from "./Heading";
 
 const variants = Object.keys(HEADING_VARIANTS) as MntHeadingVariant[];
 
 const meta = {
-  title: 'Atoms/Typography/MntHeading',
+  title: "Atoms/Typography/MntHeading",
   component: MntHeading,
-  tags: ['autodocs']
+  tags: ["autodocs"],
 } satisfies Meta<typeof MntHeading>;
 
 export default meta;
@@ -21,25 +21,25 @@ type Story = StoryObj<typeof meta>;
 export const Main: Story = {
   args: {
     ...TextMainStory.args,
-    children: 'Mountain UI',
-    variant: 'h1'
-  }
+    children: "Mountain UI",
+    variant: "h1",
+  },
 };
 
 export const All: Story = {
   args: {
-    children: 'Mountain UI'
+    children: "Mountain UI",
   },
-  render: args => {
+  render: (args) => {
     return (
-      <MntGrid className='gap-4'>
-        {variants.map(variant => (
+      <MntGrid className="gap-4">
+        {variants.map((variant) => (
           <MntBox key={variant}>
-            <MntText variant='secondary'>{variant.toUpperCase()} - bold</MntText>
+            <MntText variant="secondary">{variant.toUpperCase()} - bold</MntText>
             <MntHeading key={variant} {...args} variant={variant} />
           </MntBox>
         ))}
       </MntGrid>
     );
-  }
+  },
 };

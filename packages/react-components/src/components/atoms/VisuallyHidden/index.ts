@@ -1,1 +1,1 @@
-export { MntVisuallyHidden } from './VisuallyHidden';
+export { MntVisuallyHidden } from "./VisuallyHidden";

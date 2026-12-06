@@ -1,41 +1,41 @@
-import react from '@vitejs/plugin-react';
-import { resolve } from 'node:path';
-import { defineConfig } from 'vite';
-import macrosPlugin from 'vite-plugin-babel-macros';
-import viteTsconfigPaths from 'vite-tsconfig-paths';
+import react from "@vitejs/plugin-react";
+import { resolve } from "node:path";
+import { defineConfig } from "vite";
+import macrosPlugin from "vite-plugin-babel-macros";
+import viteTsconfigPaths from "vite-tsconfig-paths";
 
-import packageJson from './package.json';
+import packageJson from "./package.json";
 
 export default defineConfig(() => ({
   plugins: [react(), macrosPlugin(), viteTsconfigPaths()],
   build: {
     minify: false,
     lib: {
-      entry: resolve('src', 'index.ts'),
-      name: 'Mountain UI Icons',
-      fileName: (_format, name) => `${name}.js`
+      entry: resolve("src", "index.ts"),
+      name: "Mountain UI Icons",
+      fileName: (_format, name) => `${name}.js`,
     },
     rollupOptions: {
       output: [
         {
-          dir: 'dist/esm',
-          format: 'es',
+          dir: "dist/esm",
+          format: "es",
           preserveModules: true,
-          preserveModulesRoot: 'src'
+          preserveModulesRoot: "src",
         },
         {
-          dir: 'dist/cjs',
-          format: 'cjs',
+          dir: "dist/cjs",
+          format: "cjs",
           preserveModules: true,
-          preserveModulesRoot: 'src'
-        }
+          preserveModulesRoot: "src",
+        },
       ],
       external: [
         ...Object.keys(packageJson.peerDependencies), // don't bundle peerDependencies
         /^node:.*/, // don't bundle built-in Node.js modules (use protocol imports!),
-        'react/jsx-runtime',
-        /tailwindcss/
-      ]
-    }
-  }
+        "react/jsx-runtime",
+        /tailwindcss/,
+      ],
+    },
+  },
 }));

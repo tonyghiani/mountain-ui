@@ -1,2 +1,2 @@
-export { default } from './useFontSize';
-export * from './useFontSize';
+export { default } from "./useFontSize";
+export * from "./useFontSize";

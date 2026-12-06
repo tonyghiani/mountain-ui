@@ -1,5 +1,5 @@
-import React from 'react';
-import mnt from 'react-mnt';
+import React from "react";
+import mnt from "react-mnt";
 
 export const LIST_ITEM_BASE_CLASS = `mnt-list-item`;
 
@@ -10,7 +10,7 @@ interface ListItemProps {
   icon?: React.ReactNode;
 }
 
-const StyledListItem = mnt('li')<ListItemProps>`
+const StyledListItem = mnt("li")<ListItemProps>`
   ${LIST_ITEM_BASE_CLASS}
 `;
 
@@ -28,4 +28,4 @@ export const MntListItem = ({ children, icon, ...props }: MntListItemProps) => {
   );
 };
 
-MntListItem.displayName = 'MntListItem';
+MntListItem.displayName = "MntListItem";

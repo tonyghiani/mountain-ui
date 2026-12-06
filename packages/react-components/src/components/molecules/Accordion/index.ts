@@ -1,6 +1,6 @@
-export { MntAccordion } from './Accordion';
+export { MntAccordion } from "./Accordion";
 export type {
   MntAccordionProps,
   MntAccordionDetailProps,
-  MntAccordionSummaryProps
-} from './Accordion';
+  MntAccordionSummaryProps,
+} from "./Accordion";

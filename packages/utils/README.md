@@ -51,12 +51,12 @@ import {
   pipe,
   sleep,
   toLowerCaseFirst,
-  toUpperCaseFirst
-} from '@mountain-ui/utils';
+  toUpperCaseFirst,
+} from "@mountain-ui/utils";
 
 // Example usage of debounce
 const debouncedFunction = debounce(() => {
-  console.log('Debounced function executed.');
+  console.log("Debounced function executed.");
 }, 300);
 
 // Example usage of deepMerge
@@ -64,21 +64,21 @@ const mergedObject = deepMerge({ a: 1 }, { b: 2, a: 3 });
 
 // Example usage of isFunction
 console.log(isFunction(() => {})); // true
-console.log(isFunction('not a function')); // false
+console.log(isFunction("not a function")); // false
 
 // Example usage of sleep
 async function delayedFunction() {
-  console.log('Before sleep');
+  console.log("Before sleep");
   await sleep(2000);
-  console.log('After sleep');
+  console.log("After sleep");
 }
 
 // Example usage of toUpperCaseFirst
-const uppercased = toUpperCaseFirst('hello');
+const uppercased = toUpperCaseFirst("hello");
 
 // Example usage of pipe
-const addOne = x => x + 1;
-const double = x => x * 2;
+const addOne = (x) => x + 1;
+const double = (x) => x * 2;
 const result = pipe(addOne, double)(3); // (3 + 1) * 2 = 8
 
 console.log(result);

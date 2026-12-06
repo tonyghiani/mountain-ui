@@ -1,2 +1,2 @@
-export { default } from './useUpdateEffect';
-export * from './useUpdateEffect';
+export { default } from "./useUpdateEffect";
+export * from "./useUpdateEffect";

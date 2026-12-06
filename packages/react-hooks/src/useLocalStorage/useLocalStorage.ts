@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
-import { hasWindow } from '@mountain-ui/utils';
+import { useEffect, useState } from "react";
+import { hasWindow } from "@mountain-ui/utils";
 
-import useEventListener from '../useEventListener';
+import useEventListener from "../useEventListener";
 
-const LOCAL_STORAGE_KEY = 'localStorage';
+const LOCAL_STORAGE_KEY = "localStorage";
 
 /**
  *
@@ -27,7 +27,7 @@ function useLocalStorage(key: string, initialValue?: unknown) {
     } catch (error) {
       console.warn(
         `#useLocalStorage: an error occurred loading the localStorage key “${key}”:`,
-        error
+        error,
       );
       return initialValue;
     }
@@ -47,12 +47,12 @@ function useLocalStorage(key: string, initialValue?: unknown) {
   const setValue = (value: unknown) => {
     if (!hasWindow()) {
       console.warn(
-        `#useLocalStorage: impossible to set the localStorage “${key}” inside a no-client context.`
+        `#useLocalStorage: impossible to set the localStorage “${key}” inside a no-client context.`,
       );
     }
 
     try {
-      const valueToStore = typeof value === 'function' ? value(storedValue) : value;
+      const valueToStore = typeof value === "function" ? value(storedValue) : value;
       const valueToStoreSerialized = JSON.stringify(valueToStore);
 
       window.localStorage.setItem(key, valueToStoreSerialized);
@@ -70,21 +70,21 @@ function useLocalStorage(key: string, initialValue?: unknown) {
   useEffect(() => {
     window.dispatchEvent(
       new CustomEvent(LOCAL_STORAGE_KEY, {
-        detail: { key, newValue: JSON.stringify(storedValue) }
-      })
+        detail: { key, newValue: JSON.stringify(storedValue) },
+      }),
     );
   }, [storedValue]);
 
   const handleStorageChange = (event: CustomEvent & StorageEvent) => {
     const eventKey = event.key || event.detail?.key;
     let eventValue = event.newValue || event.detail?.newValue;
-    eventValue = typeof eventValue === 'string' ? JSON.parse(eventValue) : eventValue;
+    eventValue = typeof eventValue === "string" ? JSON.parse(eventValue) : eventValue;
 
     if (eventKey === key) setValue(eventValue);
   };
 
   useEventListener(LOCAL_STORAGE_KEY, handleStorageChange);
-  useEventListener('storage', handleStorageChange);
+  useEventListener("storage", handleStorageChange);
 
   return [storedValue, setValue];
 }

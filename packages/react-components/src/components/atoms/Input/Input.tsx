@@ -1,42 +1,42 @@
-import React, { forwardRef } from 'react';
-import mnt from 'react-mnt';
+import React, { forwardRef } from "react";
+import mnt from "react-mnt";
 
-import { MntParagraph, MntText } from '../Typography';
+import { MntParagraph, MntText } from "../Typography";
 
 export const INPUT_STATUS = {
-  default: 'mnt-input-default',
-  success: 'mnt-input-success',
-  warning: 'mnt-input-warning',
-  error: 'mnt-input-error'
+  default: "mnt-input-default",
+  success: "mnt-input-success",
+  warning: "mnt-input-warning",
+  error: "mnt-input-error",
 } as const;
 
 const INPUT_SIZES = {
   xs: {
-    input: 'text-caption',
-    wrapper: 'h-9 px-3 py-2'
+    input: "text-caption",
+    wrapper: "h-9 px-3 py-2",
   },
   s: {
-    input: 'text-secondaryBody',
-    wrapper: 'h-10 px-3 py-4'
+    input: "text-secondaryBody",
+    wrapper: "h-10 px-3 py-4",
   },
   m: {
-    input: 'text-primary',
-    wrapper: 'h-11 px-4 py-3'
+    input: "text-primary",
+    wrapper: "h-11 px-4 py-3",
   },
   l: {
-    input: 'text-primary',
-    wrapper: 'h-12 px-5 py-4'
+    input: "text-primary",
+    wrapper: "h-12 px-5 py-4",
   },
   xl: {
-    input: 'text-h5',
-    wrapper: 'h-14 px-5 py-4'
-  }
+    input: "text-h5",
+    wrapper: "h-14 px-5 py-4",
+  },
 } as const;
 
 export type MntInputSize = keyof typeof INPUT_SIZES;
 export type MntInputStatus = keyof typeof INPUT_STATUS;
 
-export type MntInputProps = Omit<React.ComponentProps<typeof StyledInput>, 'size'> & {
+export type MntInputProps = Omit<React.ComponentProps<typeof StyledInput>, "size"> & {
   /**
    * Caption text for the input.
    */
@@ -59,17 +59,17 @@ export type MntInputProps = Omit<React.ComponentProps<typeof StyledInput>, 'size
   status?: MntInputStatus;
 };
 
-const StyledInput = mnt('input')`
+const StyledInput = mnt("input")`
   mnt-input-node
 `;
 
-const InputWrapper = mnt('div')`
+const InputWrapper = mnt("div")`
   mnt-input-wrapper
 `;
 
-const InputContainer = mnt('div')<Pick<MntInputProps, 'status'>>`
+const InputContainer = mnt("div")<Pick<MntInputProps, "status">>`
   mnt-input
-  ${props => INPUT_STATUS[props.status]}
+  ${(props) => INPUT_STATUS[props.status]}
 `;
 
 /**
@@ -85,14 +85,14 @@ export const MntInput = forwardRef<HTMLInputElement, MntInputProps>(
       containerClassName,
       id,
       label,
-      size = 'm',
-      status = 'default',
+      size = "m",
+      status = "default",
       ...props
     },
-    ref
+    ref,
   ) => {
     const { input, wrapper } = INPUT_SIZES[size];
-    const wrapperClasses = [wrapper, className].filter(Boolean).join(' ');
+    const wrapperClasses = [wrapper, className].filter(Boolean).join(" ");
 
     const inputNode = (
       <InputWrapper className={wrapperClasses}>
@@ -104,7 +104,7 @@ export const MntInput = forwardRef<HTMLInputElement, MntInputProps>(
     return (
       <InputContainer className={containerClassName} status={status}>
         {label ? (
-          <MntText as='label' className='mb-2 text-[--text-input]' htmlFor={id}>
+          <MntText as="label" className="mb-2 text-[--text-input]" htmlFor={id}>
             {label}
             {inputNode}
           </MntText>
@@ -112,11 +112,11 @@ export const MntInput = forwardRef<HTMLInputElement, MntInputProps>(
           inputNode
         )}
         {caption && (
-          <MntParagraph className='text-caption text-[--text-input]'>{caption}</MntParagraph>
+          <MntParagraph className="text-caption text-[--text-input]">{caption}</MntParagraph>
         )}
       </InputContainer>
     );
-  }
+  },
 );
 
-MntInput.displayName = 'MntInput';
+MntInput.displayName = "MntInput";

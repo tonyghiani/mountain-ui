@@ -1,12 +1,12 @@
-import isString from './isString';
+import isString from "./isString";
 
-describe('isString', () => {
-  test('should return true when the input is a string', () => {
-    expect(isString('mountain ui')).toBe(true);
-    expect(isString('')).toBe(true);
+describe("isString", () => {
+  test("should return true when the input is a string", () => {
+    expect(isString("mountain ui")).toBe(true);
+    expect(isString("")).toBe(true);
   });
 
-  test('should return false when the input is not a string', () => {
+  test("should return false when the input is not a string", () => {
     expect(isString(42)).toBe(false);
     expect(isString(true)).toBe(false);
     expect(isString([])).toBe(false);

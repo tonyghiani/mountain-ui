@@ -1,12 +1,12 @@
-import React, { useEffect, useState } from 'react';
-import { Button, Card, Container, Text } from '@mountain-ui/doc-tools';
-import { Meta, StoryObj } from '@storybook/react';
+import React, { useEffect, useState } from "react";
+import { Button, Card, Container, Text } from "@mountain-ui/doc-tools";
+import { Meta, StoryObj } from "@storybook/react";
 
-import useUpdateEffect from './useUpdateEffect';
+import useUpdateEffect from "./useUpdateEffect";
 
 const meta = {
-  title: 'Hooks/useUpdateEffect',
-  component: Demo
+  title: "Hooks/useUpdateEffect",
+  component: Demo,
 } satisfies Meta<typeof Demo>;
 
 export default meta;
@@ -29,11 +29,11 @@ function Demo() {
 
   return (
     <Container>
-      <Card heading={<Text className='bold text-light'>{count}</Text>}>
-        <div className='flex flex-col gap-3 p-2 items-center justify-center'>
-          <Button onClick={() => setCount(prev => prev + 1)}>Increment</Button>
-          <Text>useEffect {effect ? '✅' : '❌'}</Text>
-          <Text>useUpdateEffect {updateEffect ? '✅' : '❌'}</Text>
+      <Card heading={<Text className="bold text-light">{count}</Text>}>
+        <div className="flex flex-col gap-3 p-2 items-center justify-center">
+          <Button onClick={() => setCount((prev) => prev + 1)}>Increment</Button>
+          <Text>useEffect {effect ? "✅" : "❌"}</Text>
+          <Text>useUpdateEffect {updateEffect ? "✅" : "❌"}</Text>
         </div>
       </Card>
     </Container>

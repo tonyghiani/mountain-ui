@@ -1,7 +1,7 @@
-import sleep from './sleep';
+import sleep from "./sleep";
 
-describe('sleep', () => {
-  test('should wait the passed time before continuing', async () => {
+describe("sleep", () => {
+  test("should wait the passed time before continuing", async () => {
     let called = 0;
 
     setTimeout(() => called++, 50);

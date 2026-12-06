@@ -1,2 +1,2 @@
-export { MntModal } from './Modal';
-export type { MntModalProps } from './Modal';
+export { MntModal } from "./Modal";
+export type { MntModalProps } from "./Modal";

@@ -1,12 +1,12 @@
-import React from 'react';
-import { Button, Card, Container, Text } from '@mountain-ui/doc-tools';
-import { Meta, StoryObj } from '@storybook/react';
+import React from "react";
+import { Button, Card, Container, Text } from "@mountain-ui/doc-tools";
+import { Meta, StoryObj } from "@storybook/react";
 
-import useToggle from './useToggle';
+import useToggle from "./useToggle";
 
 const meta = {
-  title: 'Hooks/useToggle',
-  component: Demo
+  title: "Hooks/useToggle",
+  component: Demo,
 } satisfies Meta<typeof Demo>;
 
 export default meta;
@@ -19,8 +19,8 @@ function Demo() {
 
   return (
     <Container>
-      <Card heading={<Text className='bold text-light'>{value.toString().toUpperCase()}</Text>}>
-        <div className='p-2'>
+      <Card heading={<Text className="bold text-light">{value.toString().toUpperCase()}</Text>}>
+        <div className="p-2">
           <Button onClick={toggle}>Toggle</Button>
         </div>
       </Card>

@@ -3,11 +3,11 @@
   "version": "1.0.7",
   "description": "Doc tools based on mountain ui",
   "keywords": [
+    "components",
+    "css-in-js",
     "mountain-ui",
     "react",
     "react-component",
-    "components",
-    "css-in-js",
     "styled",
     "styled-components",
     "styled-system"
@@ -41,7 +41,7 @@
     "build:vite": "vite build",
     "clean:build": "rimraf dist *.tsbuildinfo",
     "commit": "git cz",
-    "lint": "eslint",
+    "lint": "oxlint .",
     "lint:package": "sort-package-json",
     "release": "semantic-release",
     "test": "vitest run --passWithNoTests",

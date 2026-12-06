@@ -2,15 +2,15 @@
  * Extended from Gabe Ragland implementation https://usehooks.com/useEventListener/
  * to accept multiple events with the same handler and listener options
  */
-import { EventHandler, MutableRefObject, useEffect, useRef } from 'react';
-import { hasWindow } from '@mountain-ui/utils';
+import { EventHandler, MutableRefObject, useEffect, useRef } from "react";
+import { hasWindow } from "@mountain-ui/utils";
 
 type EventsMap = DocumentEventMap & WindowEventMap;
 export type TEventKey = keyof EventsMap | (string & {});
 export type Target = Window | Document | MutableRefObject<HTMLElement>;
 
 function getElement(target: Target) {
-  const targetIsRef = 'current' in target;
+  const targetIsRef = "current" in target;
   return targetIsRef ? target.current : target;
 }
 
@@ -18,12 +18,12 @@ function useEventListener<
   TEvent extends TEventKey,
   TEventListener extends EventHandler<any> = TEvent extends keyof EventsMap
     ? (_event: EventsMap[TEvent]) => void
-    : EventHandler<any>
+    : EventHandler<any>,
 >(
   events: TEvent | TEvent[],
   handler: TEventListener,
   target: Target = hasWindow() ? window : null,
-  options?: boolean | AddEventListenerOptions
+  options?: boolean | AddEventListenerOptions,
 ) {
   // Create a list of events if a single string is passed
   const eventList = Array.isArray(events) ? events : [events];
@@ -52,11 +52,11 @@ function useEventListener<
     const listener = (event: Event) => savedHandler.current && savedHandler.current(event);
 
     // Add event listener
-    eventList.forEach(event => element.addEventListener(event, listener, options));
+    eventList.forEach((event) => element.addEventListener(event, listener, options));
 
     // Remove event listener on cleanup
     return () => {
-      eventList.forEach(event => element.removeEventListener(event, listener, options));
+      eventList.forEach((event) => element.removeEventListener(event, listener, options));
     };
   }, [serializedEventList, target, serializedOptions]);
 }

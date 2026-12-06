@@ -1,2 +1,2 @@
-export { default } from './useLocalStorage';
-export * from './useLocalStorage';
+export { default } from "./useLocalStorage";
+export * from "./useLocalStorage";

@@ -1,0 +1,12 @@
+{
+  // Print width
+  "printWidth": 100,
+  // Tab width
+  "tabWidth": 2,
+  // Use single quotes
+  "singleQuote": true,
+  // Use single quotes in JSX
+  "jsxSingleQuote": true,
+  // No trailing commas
+  "trailingComma": "none"
+}

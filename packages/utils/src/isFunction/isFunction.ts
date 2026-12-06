@@ -6,7 +6,7 @@ type AnyFunction = (..._args: any) => any;
  * @returns {arg is Function} True if the arg is a function, otherwise false.
  */
 function isFunction(arg: unknown): arg is AnyFunction {
-  return typeof arg === 'function';
+  return typeof arg === "function";
 }
 
 export default isFunction;

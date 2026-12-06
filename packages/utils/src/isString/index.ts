@@ -1,1 +1,1 @@
-export { default } from './isString';
+export { default } from "./isString";

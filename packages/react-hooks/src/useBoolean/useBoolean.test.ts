@@ -1,30 +1,30 @@
-import { act, cleanup, renderHook } from '@testing-library/react';
+import { act, cleanup, renderHook } from "@testing-library/react";
 
-import useBoolean from './useBoolean';
+import useBoolean from "./useBoolean";
 
-describe('useBoolean hook', () => {
+describe("useBoolean hook", () => {
   afterEach(cleanup);
 
   it('should return an array. The first element should be a boolean, the second element is an object which should contain three functions: "on", "off" and "toggle"', () => {
     const { result } = renderHook(() => useBoolean());
     const [value, handlers] = result.current;
 
-    expect(typeof value).toBe('boolean');
-    expect(typeof handlers).toBe('object');
-    expect(typeof handlers.on).toBe('function');
-    expect(typeof handlers.off).toBe('function');
-    expect(typeof handlers.toggle).toBe('function');
+    expect(typeof value).toBe("boolean");
+    expect(typeof handlers).toBe("object");
+    expect(typeof handlers.on).toBe("function");
+    expect(typeof handlers.off).toBe("function");
+    expect(typeof handlers.toggle).toBe("function");
   });
 
-  it('should initialize the value with false by default', () => {
+  it("should initialize the value with false by default", () => {
     const { result } = renderHook(() => useBoolean());
     const [value, handlers] = result.current;
 
     expect(value).toBe(false);
-    expect(typeof handlers).toBe('object');
+    expect(typeof handlers).toBe("object");
   });
 
-  it('should toggle the value when no value is passed to the updater function', () => {
+  it("should toggle the value when no value is passed to the updater function", () => {
     const { result } = renderHook(() => useBoolean());
     const [, { toggle }] = result.current;
 
@@ -77,13 +77,13 @@ describe('useBoolean hook', () => {
     expect(result.current[0]).toBe(false);
   });
 
-  it('should return the handlers as memoized functions', () => {
+  it("should return the handlers as memoized functions", () => {
     const { result } = renderHook(() => useBoolean(true));
     const [, { on, off, toggle }] = result.current;
 
-    expect(typeof on).toBe('function');
-    expect(typeof off).toBe('function');
-    expect(typeof toggle).toBe('function');
+    expect(typeof on).toBe("function");
+    expect(typeof off).toBe("function");
+    expect(typeof toggle).toBe("function");
 
     act(() => {
       toggle();

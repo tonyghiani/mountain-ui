@@ -1,9 +1,9 @@
-import React from 'react';
-import mnt from 'react-mnt';
-import { Range } from 'react-range';
-import { IProps, ITrackProps } from 'react-range/lib/types';
+import React from "react";
+import mnt from "react-mnt";
+import { Range } from "react-range";
+import { IProps, ITrackProps } from "react-range/lib/types";
 
-export interface MntRangeInputProps extends Omit<IProps, 'renderTrack' | 'renderThumb'> {
+export interface MntRangeInputProps extends Omit<IProps, "renderTrack" | "renderThumb"> {
   /**
    * Props for the track element
    */
@@ -14,7 +14,7 @@ export interface MntRangeInputProps extends Omit<IProps, 'renderTrack' | 'render
   children: React.ReactNode | ((_value: number) => React.ReactNode);
 }
 
-export const MntRangeTrack = mnt('div') <ITrackProps>`
+export const MntRangeTrack = mnt("div")<ITrackProps>`
   mnt-range-input-track
 `;
 
@@ -42,10 +42,10 @@ export const MntRangeInput = ({
         return (
           <div
             {...props}
-            style={{ ...props.style, outline: 'none' }}
-            aria-label='MntRangeInput Thumb'
+            style={{ ...props.style, outline: "none" }}
+            aria-label="MntRangeInput Thumb"
           >
-            {typeof children === 'function' ? children(value) : children}
+            {typeof children === "function" ? children(value) : children}
           </div>
         );
       }}
@@ -59,8 +59,8 @@ export const MntRangeInput = ({
   );
 };
 
-MntRangeInput.displayName = 'MntRangeInput';
+MntRangeInput.displayName = "MntRangeInput";
 
-MntRangeInput.Thumb = mnt('div')`
+MntRangeInput.Thumb = mnt("div")`
   mnt-range-input-thumb
 `;

@@ -1,28 +1,28 @@
 /* eslint-disable no-unused-vars */
-import React from 'react';
+import React from "react";
 
 export const ICON_COLORS = {
-  light: 'text-light',
-  dark: 'text-dark',
-  current: 'text-current',
-  primary: 'text-sky-600',
-  accent: 'text-purple-600',
-  success: 'text-green-500',
-  warning: 'text-yellow-500',
-  danger: 'text-red-600',
-  disabled: 'text-gray-600'
+  light: "text-light",
+  dark: "text-dark",
+  current: "text-current",
+  primary: "text-sky-600",
+  accent: "text-purple-600",
+  success: "text-green-500",
+  warning: "text-yellow-500",
+  danger: "text-red-600",
+  disabled: "text-gray-600",
 } as const;
 export const ICON_SIZES = {
-  xs: 'text-sm',
-  s: 'text-lg',
-  m: 'text-2xl',
-  l: 'text-4xl',
-  xl: 'text-6xl	'
+  xs: "text-sm",
+  s: "text-lg",
+  m: "text-2xl",
+  l: "text-4xl",
+  xl: "text-6xl	",
 } as const;
 export const ICON_VARIANTS = {
-  button: 'bg-transparent border-0 cursor-pointer',
-  icon: '',
-  link: ''
+  button: "bg-transparent border-0 cursor-pointer",
+  icon: "",
+  link: "",
 } as const;
 
 export type MntIconColor = keyof typeof ICON_COLORS;
@@ -30,9 +30,9 @@ export type MntIconSize = keyof typeof ICON_SIZES;
 export type MntIconVariant = keyof typeof ICON_VARIANTS;
 
 type IconElementProps =
-  | (React.HTMLAttributes<HTMLSpanElement> & { variant?: 'icon' })
-  | (React.AnchorHTMLAttributes<HTMLAnchorElement> & { variant?: 'link' })
-  | (React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'button' });
+  | (React.HTMLAttributes<HTMLSpanElement> & { variant?: "icon" })
+  | (React.AnchorHTMLAttributes<HTMLAnchorElement> & { variant?: "link" })
+  | (React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "button" });
 
 export type IconBaseProps = {
   /**
@@ -54,8 +54,8 @@ export type MntIconProps = IconElementProps & IconBaseProps;
 export const MntIcon = ({
   children,
   className,
-  color = 'current',
-  size = 'm',
+  color = "current",
+  size = "m",
   withTransition = false,
   ...props
 }: MntIconProps) => {
@@ -63,13 +63,13 @@ export const MntIcon = ({
     ICON_COLORS[color],
     ICON_SIZES[size],
     ICON_VARIANTS[props.variant],
-    withTransition && '[&>svg]:transition-all [&>svg]:ease [&>svg]:duration-300',
-    className
+    withTransition && "[&>svg]:transition-all [&>svg]:ease [&>svg]:duration-300",
+    className,
   ]
     .filter(Boolean)
-    .join(' ');
+    .join(" ");
 
-  if (props.variant === 'button') {
+  if (props.variant === "button") {
     const { variant: _, ...rest } = props;
     return (
       <button className={classes} {...rest}>
@@ -78,7 +78,7 @@ export const MntIcon = ({
     );
   }
 
-  if (props.variant === 'link') {
+  if (props.variant === "link") {
     const { variant: _, ...rest } = props;
     return (
       <a className={classes} {...rest}>
@@ -95,4 +95,4 @@ export const MntIcon = ({
   );
 };
 
-MntIcon.displayName = 'MntIcon';
+MntIcon.displayName = "MntIcon";

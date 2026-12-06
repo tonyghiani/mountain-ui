@@ -1,16 +1,16 @@
-import { cleanup, renderHook } from '@testing-library/react';
+import { cleanup, renderHook } from "@testing-library/react";
 
-import useUpdateEffect from './useUpdateEffect';
+import useUpdateEffect from "./useUpdateEffect";
 
-describe('useUpdateEffect hook', () => {
+describe("useUpdateEffect hook", () => {
   afterEach(cleanup);
 
-  it('should execute the effect only on updates, skipping the first render', () => {
+  it("should execute the effect only on updates, skipping the first render", () => {
     let count = 0;
     const { rerender } = renderHook(() =>
       useUpdateEffect(() => {
         count++;
-      })
+      }),
     );
 
     // After first render the effect is not called
@@ -24,14 +24,14 @@ describe('useUpdateEffect hook', () => {
     expect(count).toBe(2);
   });
 
-  it('should execute the cleanup function if one is returned', () => {
+  it("should execute the cleanup function if one is returned", () => {
     let count = 0;
     const { rerender } = renderHook(() =>
       useUpdateEffect(() => {
         return () => {
           count++;
         };
-      })
+      }),
     );
 
     // After first render the effect is not called

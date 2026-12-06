@@ -1,2 +1,2 @@
-export { default } from './useDarkMode';
-export * from './useDarkMode';
+export { default } from "./useDarkMode";
+export * from "./useDarkMode";

@@ -1,9 +1,9 @@
-import sleep from '../sleep';
+import sleep from "../sleep";
 
-import debounce from './debounce';
+import debounce from "./debounce";
 
-describe('debounce', () => {
-  test('should wait the passed time before calling the passed function', async () => {
+describe("debounce", () => {
+  test("should wait the passed time before calling the passed function", async () => {
     let called = 0;
 
     const testFn = () => called++;
@@ -30,7 +30,7 @@ describe('debounce', () => {
     expect(called).toBe(1);
   });
 
-  test('should forward the arguments to the passed function', async () => {
+  test("should forward the arguments to the passed function", async () => {
     let called = 0;
     let amount = 0;
 

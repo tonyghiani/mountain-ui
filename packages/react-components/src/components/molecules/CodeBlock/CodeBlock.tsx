@@ -1,9 +1,9 @@
-import React from 'react';
-import mnt from 'react-mnt';
-import { isString } from '@mountain-ui/utils';
-import { Highlight, Language, themes } from 'prism-react-renderer';
+import React from "react";
+import mnt from "react-mnt";
+import { isString } from "@mountain-ui/utils";
+import { Highlight, Language, themes } from "prism-react-renderer";
 
-import { MntCode } from './../../atoms/Code';
+import { MntCode } from "./../../atoms/Code";
 
 export interface CodeBlockProps {
   /**
@@ -12,11 +12,11 @@ export interface CodeBlockProps {
   syntax: Language;
 }
 
-type RenderProps = Parameters<React.ComponentProps<typeof Highlight>['children']>[0];
-type Token = RenderProps['tokens'][0];
-type CodeBlockLineProps = Pick<RenderProps, 'getTokenProps' | 'getLineProps'> & { line: Token };
+type RenderProps = Parameters<React.ComponentProps<typeof Highlight>["children"]>[0];
+type Token = RenderProps["tokens"][0];
+type CodeBlockLineProps = Pick<RenderProps, "getTokenProps" | "getLineProps"> & { line: Token };
 
-const CodeBlockContainer = mnt('div')`
+const CodeBlockContainer = mnt("div")`
   mnt-codeblock
 `;
 
@@ -37,7 +37,7 @@ export type MntCodeBlockProps = React.ComponentPropsWithRef<typeof CodeBlockCont
  * CodeBlock component for rendering and styling a block of code.
  * Enhances code presentation, readability, and formatting within a UI, ideal for showcasing programming snippets or examples.
  */
-export const MntCodeBlock = ({ children, syntax = 'jsx', ...props }: MntCodeBlockProps) => {
+export const MntCodeBlock = ({ children, syntax = "jsx", ...props }: MntCodeBlockProps) => {
   const code = (isString(children) ? children.trim() : children) as string;
 
   return (
@@ -45,8 +45,8 @@ export const MntCodeBlock = ({ children, syntax = 'jsx', ...props }: MntCodeBloc
       {({ tokens, getLineProps, getTokenProps }: RenderProps) => {
         return (
           <CodeBlockContainer {...props}>
-            <span className='mnt-codeblock-syntax'>{syntax}</span>
-            <pre className='mnt-codeblock-pre' tabIndex={0}>
+            <span className="mnt-codeblock-syntax">{syntax}</span>
+            <pre className="mnt-codeblock-pre" tabIndex={0}>
               <MntCode>
                 {tokens.map((line, i) => (
                   <CodeBlockLine
@@ -65,4 +65,4 @@ export const MntCodeBlock = ({ children, syntax = 'jsx', ...props }: MntCodeBloc
   );
 };
 
-MntCodeBlock.displayName = 'MntCodeBlock';
+MntCodeBlock.displayName = "MntCodeBlock";

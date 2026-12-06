@@ -1,2 +1,2 @@
-export { default } from './useToggle';
-export * from './useToggle';
+export { default } from "./useToggle";
+export * from "./useToggle";

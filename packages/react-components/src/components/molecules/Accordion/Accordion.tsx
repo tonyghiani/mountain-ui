@@ -1,6 +1,6 @@
-import React, { useContext, useRef } from 'react';
-import mnt from 'react-mnt';
-import { useToggle } from '@mountain-ui/react-hooks';
+import React, { useContext, useRef } from "react";
+import mnt from "react-mnt";
+import { useToggle } from "@mountain-ui/react-hooks";
 
 export interface AccordionProps extends StyledAccordionSummaryClick {
   /**
@@ -17,31 +17,31 @@ export interface AccordionProps extends StyledAccordionSummaryClick {
   maxHeight?: number;
 }
 
-const StyledAccordion = mnt('div')<AccordionProps>`
+const StyledAccordion = mnt("div")<AccordionProps>`
   mnt-accordion
 `;
 
-const StyledAccordionSummary = mnt('div')`
+const StyledAccordionSummary = mnt("div")`
   mnt-accordion-summary
 `;
 type StyledAccordionSummaryClick = Pick<
   React.ComponentProps<typeof StyledAccordionSummary>,
-  'onClick' | 'children'
+  "onClick" | "children"
 >;
 
-const StyledAccordionDetail = mnt('div')<{ shouldOverflow: boolean }>`
+const StyledAccordionDetail = mnt("div")<{ shouldOverflow: boolean }>`
   mnt-accordion-detail
-  ${({ shouldOverflow }) => (shouldOverflow ? 'overflow-auto' : 'overflow-hidden')}
+  ${({ shouldOverflow }) => (shouldOverflow ? "overflow-auto" : "overflow-hidden")}
 `;
 
 export type MntAccordionSummaryProps = React.ComponentProps<typeof StyledAccordionSummary>;
 export type MntAccordionDetailProps = Omit<
   React.ComponentProps<typeof StyledAccordionDetail>,
-  'shouldOverflow'
+  "shouldOverflow"
 >;
 
 type MntAccordionContext = StyledAccordionSummaryClick &
-  Pick<AccordionProps, 'expanded' | 'maxHeight'>;
+  Pick<AccordionProps, "expanded" | "maxHeight">;
 
 const AccordionContext = React.createContext<MntAccordionContext | null>(null);
 
@@ -63,7 +63,7 @@ export const MntAccordion = ({
   const context = {
     maxHeight,
     expanded: expanded ?? isExpanded,
-    onClick: (onClick ?? toggleExpanded) as StyledAccordionSummaryClick['onClick']
+    onClick: (onClick ?? toggleExpanded) as StyledAccordionSummaryClick["onClick"],
   };
 
   return (
@@ -84,7 +84,7 @@ MntAccordion.Detail = function AccordionDetail(props: MntAccordionDetailProps) {
 
   const ref = useRef(null);
 
-  const maxCollapsedHeight = Math.min(maxHeight || Infinity, ref.current?.scrollHeight) || 'auto';
+  const maxCollapsedHeight = Math.min(maxHeight || Infinity, ref.current?.scrollHeight) || "auto";
   const shouldOverflow = Boolean(expanded && maxHeight);
 
   return (
@@ -97,4 +97,4 @@ MntAccordion.Detail = function AccordionDetail(props: MntAccordionDetailProps) {
   );
 };
 
-MntAccordion.displayName = 'MntAccordion';
+MntAccordion.displayName = "MntAccordion";

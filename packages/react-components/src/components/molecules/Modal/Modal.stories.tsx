@@ -1,14 +1,14 @@
-import React from 'react';
-import { useBoolean } from '@mountain-ui/react-hooks';
-import { Meta, StoryObj } from '@storybook/react';
-import { MntButton } from 'src/components/atoms';
+import React from "react";
+import { useBoolean } from "@mountain-ui/react-hooks";
+import { Meta, StoryObj } from "@storybook/react";
+import { MntButton } from "src/components/atoms";
 
-import { MntModal } from './Modal';
+import { MntModal } from "./Modal";
 
 const meta = {
-  title: 'Molecules/MntModal',
+  title: "Molecules/MntModal",
   component: MntModal,
-  tags: ['autodocs']
+  tags: ["autodocs"],
 } satisfies Meta<typeof MntModal>;
 
 export default meta;
@@ -33,5 +33,5 @@ export const Main: Story = {
         </MntModal>
       </>
     );
-  }
+  },
 };

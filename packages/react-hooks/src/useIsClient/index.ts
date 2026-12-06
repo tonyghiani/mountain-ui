@@ -1,2 +1,2 @@
-export { default } from './useIsClient';
-export * from './useIsClient';
+export { default } from "./useIsClient";
+export * from "./useIsClient";

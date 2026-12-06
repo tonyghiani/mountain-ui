@@ -1,1 +1,1 @@
-export { default } from './isBareObject';
+export { default } from "./isBareObject";

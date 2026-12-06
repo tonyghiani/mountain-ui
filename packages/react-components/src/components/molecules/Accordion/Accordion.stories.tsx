@@ -1,12 +1,12 @@
-import React from 'react';
-import { Meta, StoryObj } from '@storybook/react';
+import React from "react";
+import { Meta, StoryObj } from "@storybook/react";
 
-import { MntAccordion } from './Accordion';
+import { MntAccordion } from "./Accordion";
 
 const meta = {
-  title: 'Molecules/MntAccordion',
+  title: "Molecules/MntAccordion",
   component: MntAccordion,
-  tags: ['autodocs']
+  tags: ["autodocs"],
 } satisfies Meta<typeof MntAccordion>;
 
 export default meta;
@@ -27,6 +27,6 @@ export const Main: Story = {
           PageMaker including versions of Lorem Ipsum.
         </MntAccordion.Detail>
       </>
-    )
-  }
+    ),
+  },
 };

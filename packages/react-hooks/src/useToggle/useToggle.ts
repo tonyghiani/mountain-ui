@@ -1,11 +1,11 @@
-import { useReducer } from 'react';
+import { useReducer } from "react";
 
 export type DispatchWithOptionalAction = (_arg?: unknown) => void;
 
 export type UseToggleResult = [boolean, DispatchWithOptionalAction];
 
 function _toggler(currentValue: boolean, newValue: boolean | undefined) {
-  return typeof newValue === 'boolean' ? newValue : !currentValue;
+  return typeof newValue === "boolean" ? newValue : !currentValue;
 }
 /**
  *

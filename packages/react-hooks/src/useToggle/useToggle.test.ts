@@ -1,27 +1,27 @@
-import { act, cleanup, renderHook } from '@testing-library/react';
+import { act, cleanup, renderHook } from "@testing-library/react";
 
-import useToggle from './useToggle';
+import useToggle from "./useToggle";
 
-describe('useToggle hook', () => {
+describe("useToggle hook", () => {
   afterEach(cleanup);
 
-  it('should return an array with a boolean and a function', () => {
+  it("should return an array with a boolean and a function", () => {
     const { result } = renderHook(() => useToggle());
     const [value, toggle] = result.current;
 
-    expect(typeof value).toBe('boolean');
-    expect(typeof toggle).toBe('function');
+    expect(typeof value).toBe("boolean");
+    expect(typeof toggle).toBe("function");
   });
 
-  it('should initialize the value with false by default', () => {
+  it("should initialize the value with false by default", () => {
     const { result } = renderHook(() => useToggle());
     const [value, toggle] = result.current;
 
     expect(value).toBe(false);
-    expect(typeof toggle).toBe('function');
+    expect(typeof toggle).toBe("function");
   });
 
-  it('should toggle the value when no value is passed to the updater function', () => {
+  it("should toggle the value when no value is passed to the updater function", () => {
     const { result } = renderHook(() => useToggle(true));
     const [, toggle] = result.current;
 
@@ -38,7 +38,7 @@ describe('useToggle hook', () => {
     expect(result.current[0]).toBe(true);
   });
 
-  it('should set the value to the passed argument if it is a boolean', () => {
+  it("should set the value to the passed argument if it is a boolean", () => {
     const { result } = renderHook(() => useToggle());
     const [, toggle] = result.current;
 
@@ -60,14 +60,14 @@ describe('useToggle hook', () => {
     expect(result.current[0]).toBe(true);
   });
 
-  it('should ignore non-booleans arguments and toggle the state', () => {
+  it("should ignore non-booleans arguments and toggle the state", () => {
     const { result } = renderHook(() => useToggle());
     const [, toggle] = result.current;
 
     expect(result.current[0]).toBe(false);
 
     act(() => {
-      toggle('false');
+      toggle("false");
     });
     expect(result.current[0]).toBe(true);
 
