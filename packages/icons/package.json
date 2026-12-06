@@ -43,7 +43,7 @@
     "lint:package": "sort-package-json",
     "release": "semantic-release",
     "storybook": "storybook dev -p 6006",
-    "test": "NODE_ENV=testing jest --passWithNoTests",
+    "test": "vitest run --passWithNoTests",
     "update:deps": "ncu -u"
   },
   "config": {

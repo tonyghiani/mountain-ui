@@ -1,6 +1,6 @@
-/* eslint-env jest */
 // @ts-nocheck
 import { cleanup, renderHook } from '@testing-library/react';
+import { vi } from 'vitest';
 
 import useEventListener from './useEventListener';
 
@@ -8,9 +8,9 @@ describe('useEventListener hook', () => {
   afterEach(cleanup);
 
   it('should call addEventListener on mount', () => {
-    const handler = jest.fn();
-    const addEventListener = jest.fn();
-    const removeEventListener = jest.fn();
+    const handler = vi.fn();
+    const addEventListener = vi.fn();
+    const removeEventListener = vi.fn();
 
     const target = {
       addEventListener,
@@ -24,8 +24,8 @@ describe('useEventListener hook', () => {
   });
 
   it('should call removeEventListener on unmount', () => {
-    const addEventListener = jest.fn();
-    const removeEventListener = jest.fn();
+    const addEventListener = vi.fn();
+    const removeEventListener = vi.fn();
 
     const target = {
       addEventListener,
@@ -41,8 +41,8 @@ describe('useEventListener hook', () => {
   });
 
   it('should call addEventListener/removeEventListener on events change', () => {
-    const addEventListener = jest.fn();
-    const removeEventListener = jest.fn();
+    const addEventListener = vi.fn();
+    const removeEventListener = vi.fn();
 
     const target = {
       addEventListener,

@@ -45,12 +45,12 @@
     "lint:package": "sort-package-json",
     "release": "semantic-release",
     "storybook": "storybook dev -p 6006",
-    "test": "NODE_ENV=testing jest --passWithNoTests",
-    "test:ci": "NODE_ENV=ci jest --no-cache",
-    "test:coverage": "yarn test --coverage",
-    "test:json": "mkdir -p coverage && yarn test --json --outputFile=coverage/.jest-test-results.json || true",
+    "test": "vitest run --passWithNoTests",
+    "test:ci": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:json": "mkdir -p coverage && vitest run --json --outputFile=coverage/.vitest-test-results.json || true",
     "test:storybook": "test-storybook",
-    "test:watch": "yarn test --watch",
+    "test:watch": "vitest",
     "update:deps": "ncu -u"
   },
   "config": {

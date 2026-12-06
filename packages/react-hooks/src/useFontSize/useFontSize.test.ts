@@ -1,13 +1,12 @@
-import 'jest-localstorage-mock';
-
 import { act, renderHook } from '@testing-library/react';
+import { vi } from 'vitest';
 
 import useFontSize from './useFontSize';
 
 describe('useFontSize hook', () => {
   afterEach(() => {
     localStorage.clear();
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('should apply the passed value as css variable to the document', () => {
