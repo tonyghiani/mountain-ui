@@ -32,7 +32,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "yarn clean:build && yarn icons:convert && yarn build:vite && yarn build:types",
+    "build": "pnpm clean:build && pnpm icons:convert && pnpm build:vite && pnpm build:types",
     "build:storybook": "storybook build",
     "build:types": "tsc --project ./tsconfig.types.json",
     "build:vite": "vite build",

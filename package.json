@@ -16,14 +16,14 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "lerna run build",
+    "build": "pnpm --filter @mountain-ui/* run build",
     "commit": "git cz",
-    "install:clean": "lerna clean --yes && rm -rf node_modules yarn.lock && yarn install",
-    "lint": "lerna run lint --stream",
-    "lint:package": "lerna run lint:package --stream",
-    "release": "lerna publish --yes",
-    "test": "lerna run test --stream",
-    "update:deps": "ncu -u && lerna run update:deps --stream"
+    "install:clean": "pnpm clean --yes && rm -rf node_modules pnpm-lock.yaml && pnpm install",
+    "lint": "pnpm --filter @mountain-ui/* run lint",
+    "lint:package": "pnpm --filter @mountain-ui/* run lint:package",
+    "release": "pnpm release",
+    "test": "pnpm --filter @mountain-ui/* run test",
+    "update:deps": "pnpm update -r"
   },
   "config": {
     "commitizen": {
@@ -71,7 +71,6 @@
     "vite-tsconfig-paths": "^5.1.3"
   },
   "engines": {
-    "node": ">=18",
-    "yarn": ">=1.22.0"
+    "node": ">=18"
   }
 }

@@ -34,7 +34,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "yarn clean:build && yarn build:vite && yarn build:types",
+    "build": "pnpm clean:build && pnpm build:vite && pnpm build:types",
     "build:types": "tsc --project ./tsconfig.types.json",
     "build:vite": "vite build",
     "clean:build": "rimraf dist *.tsbuildinfo",

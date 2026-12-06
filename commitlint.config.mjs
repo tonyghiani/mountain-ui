@@ -1,11 +1,10 @@
-import lernaConfig from '@commitlint/config-lerna-scopes';
-
 export default {
-  extends: ['@commitlint/config-conventional', '@commitlint/config-lerna-scopes'],
+  extends: ['@commitlint/config-conventional'],
   rules: {
-    'scope-enum': async () => {
-      const pkgs = await lernaConfig.utils.getPackages();
-      return [2, 'always', ['root', 'release', ...pkgs]];
-    }
+    'scope-enum': [
+      2,
+      'always',
+      ['root', 'release', 'doc-tools', 'icons', 'react-components', 'react-hooks', 'utils']
+    ]
   }
 };

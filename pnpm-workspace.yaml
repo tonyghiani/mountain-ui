@@ -1,0 +1,22 @@
+packages:
+  - 'packages/*'
+
+allowBuilds:
+  '@swc/core': true
+  esbuild: true
+  nx: true
+
+catalogs:
+  react:
+    react: ^19.0.0
+    react-dom: ^19.0.0
+    '@types/react': ^19.0.0
+    '@types/react-dom': ^19.0.0
+  tailwind:
+    tailwindcss: ^4.0.0
+    autoprefixer: ^10.4.0
+    postcss: ^8.4.0
+  tooling:
+    typescript: ^5.8.0
+    vite: ^6.0.0
+    '@vitejs/plugin-react': ^4.3.0
