@@ -15,7 +15,9 @@
   "repository": "https://github.com/tonyghiani/mountain-ui",
   "license": "MIT",
   "author": "Marco Antonio Ghiani <marcoantonio.ghiani01@gmail.com>",
-  "sideEffects": false,
+  "sideEffects": [
+    "*.css"
+  ],
   "exports": {
     ".": {
       "import": {
@@ -26,7 +28,8 @@
         "types": "./dist/types/index.d.ts",
         "default": "./dist/cjs/index.js"
       }
-    }
+    },
+    "./styles.css": "./dist/esm/styles.css"
   },
   "main": "dist/cjs/index.js",
   "module": "dist/esm/index.js",
@@ -59,11 +62,10 @@
     }
   },
   "dependencies": {
-    "@mertasan/tailwindcss-variables": "^2.7.0",
     "@mountain-ui/react-hooks": "^1.1.0",
     "@mountain-ui/utils": "^1.0.4",
     "prism-react-renderer": "2.4.0",
-    "react-mnt": "1.1.8",
+    "react-mnt": "^1.2.0",
     "react-range": "^1.10.0"
   },
   "devDependencies": {
@@ -74,15 +76,13 @@
     "@storybook/react": "^11.0.2",
     "@storybook/react-vite": "^11.0.2",
     "@storybook/test-runner": "^0.26.1",
+    "@tailwindcss/vite": "catalog:tailwind",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.0.1",
-    "@types/mertasan__tailwindcss-variables": "^2.6.4",
     "@types/react": "catalog:react",
     "@types/react-dom": "catalog:react",
-    "autoprefixer": "catalog:tailwind",
     "axe-playwright": "^2.0.3",
     "fs-extra": "^11.2.0",
-    "postcss": "catalog:tailwind",
     "react": "catalog:react",
     "react-dom": "catalog:react",
     "storybook": "^11.0.2",
@@ -91,7 +91,7 @@
   "peerDependencies": {
     "react": ">=19",
     "react-dom": ">=19",
-    "tailwindcss": ">=3"
+    "tailwindcss": ">=4"
   },
   "publishConfig": {
     "access": "public"
