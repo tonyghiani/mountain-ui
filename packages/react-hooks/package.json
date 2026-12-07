@@ -71,18 +71,18 @@
     "@storybook/test": "^8.4.6",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.0.1",
-    "autoprefixer": "^10.4.20",
-    "postcss": "^8.4.49",
+    "autoprefixer": "catalog:tailwind",
+    "postcss": "catalog:tailwind",
     "postcss-import": "^16.1.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "react": "catalog:react",
+    "react-dom": "catalog:react",
     "storybook": "^8.4.6",
-    "tailwindcss": "^3.4.16",
+    "tailwindcss": "catalog:tailwind",
     "ts-key-enum": "^3.0.13"
   },
   "peerDependencies": {
-    "react": ">=17",
-    "react-dom": ">=17"
+    "react": ">=19",
+    "react-dom": ">=19"
   },
   "publishConfig": {
     "access": "public"
