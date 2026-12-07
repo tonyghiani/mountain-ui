@@ -53,9 +53,10 @@
     }
   },
   "dependencies": {
-    "react-mnt": "^1.1.8"
+    "react-mnt": "1.1.8"
   },
   "devDependencies": {
+    "@types/react": "catalog:react",
     "react": "catalog:react",
     "react-dom": "catalog:react",
     "tailwindcss": "catalog:tailwind"

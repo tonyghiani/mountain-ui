@@ -1,11 +1,12 @@
-import lernaConfig from '@commitlint/config-lerna-scopes';
+import { readdirSync } from 'node:fs';
+
+const packages = readdirSync(new URL('./packages', import.meta.url), { withFileTypes: true })
+  .filter(entry => entry.isDirectory())
+  .map(entry => entry.name);
 
 export default {
-  extends: ['@commitlint/config-conventional', '@commitlint/config-lerna-scopes'],
+  extends: ['@commitlint/config-conventional'],
   rules: {
-    'scope-enum': async () => {
-      const pkgs = await lernaConfig.utils.getPackages();
-      return [2, 'always', ['root', 'release', ...pkgs]];
-    }
+    'scope-enum': [2, 'always', ['root', 'release', ...packages]]
   }
 };

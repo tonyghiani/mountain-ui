@@ -14,7 +14,7 @@ catalogs:
     '@types/react': ^19.0.0
     '@types/react-dom': ^19.0.0
   tailwind:
-    tailwindcss: ^4.0.0
+    tailwindcss: ^3.4.16
     autoprefixer: ^10.4.0
     postcss: ^8.4.0
   tooling:

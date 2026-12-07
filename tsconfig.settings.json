@@ -19,7 +19,7 @@
     "skipLibCheck": true,
     "stripInternal": true,
     "target": "ES2022",
-    "types": ["jest", "node", "@testing-library/jest-dom"],
+    "types": ["vitest/globals", "node"],
     "baseUrl": ".",
     "rootDir": "",
     "paths": {
