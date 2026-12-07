@@ -41,7 +41,7 @@
     "build:vite": "vite build",
     "clean:build": "rimraf dist *.tsbuildinfo",
     "commit": "git cz",
-    "lint": "eslint",
+    "lint": "oxlint .",
     "lint:package": "sort-package-json",
     "release": "semantic-release",
     "test": "NODE_ENV=testing vitest run --passWithNoTests",
@@ -56,13 +56,13 @@
     "react-mnt": "^1.1.8"
   },
   "devDependencies": {
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "tailwindcss": "^3.4.16"
+    "react": "catalog:react",
+    "react-dom": "catalog:react",
+    "tailwindcss": "catalog:tailwind"
   },
   "peerDependencies": {
-    "react": ">=17",
-    "react-dom": ">=17"
+    "react": ">=19",
+    "react-dom": ">=19"
   },
   "publishConfig": {
     "access": "public"

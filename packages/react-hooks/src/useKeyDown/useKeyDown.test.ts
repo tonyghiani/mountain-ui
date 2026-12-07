@@ -1,4 +1,4 @@
-/* eslint-env jest */
+import { vi } from 'vitest';
 import { cleanup, fireEvent, renderHook } from '@testing-library/react';
 
 import useKeyDown from './useKeyDown';
@@ -7,7 +7,7 @@ describe('useKeyDown hook', () => {
   afterEach(cleanup);
 
   it('should call addEventListener on mount', () => {
-    const handler = jest.fn();
+    const handler = vi.fn();
 
     renderHook(() => useKeyDown('Enter', handler));
 

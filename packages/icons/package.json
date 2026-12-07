@@ -39,7 +39,7 @@
     "clean:build": "rimraf dist *.tsbuildinfo",
     "commit": "git cz",
     "icons:convert": "svgr --ignore-existing --out-dir src/icons --config-file ./svgr.config.cjs ./assets",
-    "lint": "eslint",
+    "lint": "oxlint .",
     "lint:package": "sort-package-json",
     "release": "semantic-release",
     "storybook": "storybook dev -p 6006",
@@ -66,17 +66,16 @@
     "@svgr/cli": "^8.1.0",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.0.1",
-    "eslint-plugin-storybook": "^0.11.1",
-    "postcss": "^8.4.49",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "postcss": "catalog:tailwind",
+    "react": "catalog:react",
+    "react-dom": "catalog:react",
     "storybook": "^8.4.6",
-    "tailwindcss": "^3.4.16"
+    "tailwindcss": "catalog:tailwind"
   },
   "peerDependencies": {
-    "react": ">=17",
-    "react-dom": ">=17",
-    "tailwindcss": ">=3"
+    "react": ">=19",
+    "react-dom": ">=19",
+    "tailwindcss": ">=4"
   },
   "publishConfig": {
     "access": "public"

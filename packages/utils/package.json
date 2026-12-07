@@ -39,7 +39,7 @@
     "build:vite": "vite build",
     "clean:build": "rimraf dist *.tsbuildinfo",
     "commit": "git cz",
-    "lint": "eslint",
+    "lint": "oxlint .",
     "lint:package": "sort-package-json",
     "release": "semantic-release",
     "test": "NODE_ENV=testing vitest run",
