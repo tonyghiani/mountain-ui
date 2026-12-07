@@ -29,14 +29,14 @@ Replace aging tooling in the mountain-ui monorepo with faster, modern alternativ
 
 ## Tasks with acceptance criteria
 
-| Task                   | Acceptance criteria                                                                             |
-| ---------------------- | ----------------------------------------------------------------------------------------------- |
-| T1 pnpm migration      | `pnpm install --frozen-lockfile` succeeds; `pnpm-lock.yaml` exists; `yarn.lock` removed         |
-| T2 Vitest migration    | `vitest run` passes; `jest.config.js` and `jest.config.base.js` removed                         |
-| T3 oxlint/oxfmt swap   | `oxlint .` exits 0; `oxfmt --check` passes; `eslint.config.mjs` and `.prettierrc.json` removed  |
-| T4 changesets          | `changeset version` and `changeset publish` scripts work; `lerna` and `lerna-changelog` removed |
-| T5 CI update           | Workflow uses cache@v4, setup-node@v4, Node 22, pnpm install                                    |
-| T6 Dependency upgrades | `tsc --noEmit` passes with react ^19, tailwind ^4, typescript ^5.8                              |
+| Task                   | Acceptance criteria                                                                             | Status |
+| ---------------------- | ----------------------------------------------------------------------------------------------- | ------ |
+| T1 pnpm migration      | `pnpm install --frozen-lockfile` succeeds; `pnpm-lock.yaml` exists; `yarn.lock` removed         | Done   |
+| T2 Vitest migration    | `vitest run` passes; `jest.config.js` and `jest.config.base.js` removed                         | Done   |
+| T3 oxlint/oxfmt swap   | `oxlint .` exits 0; `oxfmt --check` passes; `eslint.config.mjs` and `.prettierrc.json` removed  | Done   |
+| T4 changesets          | `changeset version` and `changeset publish` scripts work; `lerna` and `lerna-changelog` removed | Done   |
+| T5 CI update           | Workflow uses cache@v4, setup-node@v4, Node 22, pnpm install                                    | Done   |
+| T6 Dependency upgrades | `tsc --noEmit` passes with react ^19, tailwind ^4, typescript ^5.8                              | Done   |
 
 ## Decisions already made
 
