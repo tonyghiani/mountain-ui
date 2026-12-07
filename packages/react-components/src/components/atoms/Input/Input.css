@@ -1,0 +1,23 @@
+@layer components {
+  .mnt-input {
+    @apply w-full relative focus-within:[--text-input:var(--color-blue-500)] focus-within:[--bg-input:var(--color-blue-50)];
+  }
+  .mnt-input-wrapper {
+    @apply w-full rounded-lg bg-(--bg-input) shadow-input focus-within:shadow-input-focus flex items-center flex-nowrap gap-2 transition duration-200;
+  }
+  .mnt-input-node {
+    @apply w-full text-dark font-medium border-0 bg-transparent placeholder:font-normal placeholder:font-[400] placeholder:text-gray-400;
+  }
+  .mnt-input-default {
+    @apply [--text-input:var(--color-gray-500)] [--bg-input:var(--color-gray-50)];
+  }
+  .mnt-input-success {
+    @apply [--text-input:var(--color-green-600)] [--bg-input:var(--color-emerald-50)];
+  }
+  .mnt-input-warning {
+    @apply [--text-input:var(--color-yellow-600)] [--bg-input:var(--color-yellow-50)];
+  }
+  .mnt-input-error {
+    @apply [--text-input:var(--color-red-600)] [--bg-input:var(--color-red-50)];
+  }
+}

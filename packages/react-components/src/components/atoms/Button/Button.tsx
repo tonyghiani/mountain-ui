@@ -68,7 +68,7 @@ interface ButtonProps {
 export const BaseButton = mnt('button')<ButtonProps>`
   ${BUTTON_BASE_CLASS}
   ${({ color = 'primary' }) => BUTTON_COLORS[color]}
-  ${({ rounded = false }) => rounded && '!rounded-full'}
+  ${({ rounded = false }) => rounded && 'rounded-full!'}
   ${({ size = 'm' }) => BUTTON_SIZES[size]}
   ${({ variant = 'shade' }) => BUTTON_VARIANTS[variant]}
 `;
@@ -84,7 +84,7 @@ export function MntButton({ children, leftIcon, rightIcon, ...props }: MntButton
 }
 
 export function MntIconButton({ icon, className, ...props }: MntIconButtonProps) {
-  const iconButtonClasses = ['px-0 py-0 !p-2', className].filter(Boolean).join(' ');
+  const iconButtonClasses = ['px-0 py-0 p-2!', className].filter(Boolean).join(' ');
 
   return (
     <BaseButton className={iconButtonClasses} {...props}>

@@ -1,0 +1,11 @@
+@layer components {
+  .mnt-accordion {
+    @apply overflow-hidden;
+  }
+  .mnt-accordion-summary {
+    @apply cursor-pointer;
+  }
+  .mnt-accordion-detail {
+    @apply will-change-[height] transition-height ease-in-out duration-150;
+  }
+}

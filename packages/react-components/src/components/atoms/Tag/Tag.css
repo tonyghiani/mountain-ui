@@ -1,0 +1,8 @@
+@layer components {
+  .mnt-tag {
+    @apply relative inline-flex items-center rounded-[32px] hover:scale-[1.03] transition ease-out duration-300 bg-linear-to-br from-blue-500 to-blue-300;
+  }
+  .mnt-tag-status {
+    @apply absolute rounded-full border-light border-solid border-2;
+  }
+}

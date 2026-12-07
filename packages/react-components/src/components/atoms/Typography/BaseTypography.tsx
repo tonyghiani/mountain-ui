@@ -1,14 +1,14 @@
 import mnt from 'react-mnt';
 
 export const TEXT_GRADIENT_DIRECTIONS = {
-  t: 'bg-gradient-to-t',
-  tr: 'bg-gradient-to-tr',
-  r: 'bg-gradient-to-r',
-  br: 'bg-gradient-to-br',
-  b: 'bg-gradient-to-b',
-  bl: 'bg-gradient-to-bl',
-  l: 'bg-gradient-to-l',
-  tl: 'bg-gradient-to-tl'
+  t: 'bg-linear-to-t',
+  tr: 'bg-linear-to-tr',
+  r: 'bg-linear-to-r',
+  br: 'bg-linear-to-br',
+  b: 'bg-linear-to-b',
+  bl: 'bg-linear-to-bl',
+  l: 'bg-linear-to-l',
+  tl: 'bg-linear-to-tl'
 } as const;
 
 export type MntTextGradientDirection = keyof typeof TEXT_GRADIENT_DIRECTIONS;

@@ -15,7 +15,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-const GridItem = () => <MntBox className='w-16 h-16 bg-blue-400 rounded' />;
+const GridItem = () => <MntBox className='w-16 h-16 bg-blue-400 rounded-sm' />;
 
 export const Main: Story = {
   args: {

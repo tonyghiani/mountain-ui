@@ -1,0 +1,35 @@
+@layer components {
+  .mnt-text {
+    @apply leading-relaxed;
+  }
+  .mnt-text-primary {
+    @apply text-body text-(--c-text-primary);
+  }
+  .mnt-text-secondary {
+    @apply text-secondaryBody text-(--c-text-secondary);
+  }
+  .mnt-text-caption {
+    @apply text-caption text-(--c-text-caption);
+  }
+  .mnt-heading {
+    @apply font-bold tracking-wide;
+  }
+  .mnt-heading-h1 {
+    @apply text-h1 leading-snug text-(--c-heading1);
+  }
+  .mnt-heading-h2 {
+    @apply text-h2 leading-snug text-(--c-heading2);
+  }
+  .mnt-heading-h3 {
+    @apply text-h3 leading-snug text-(--c-heading3);
+  }
+  .mnt-heading-h4 {
+    @apply text-h4 leading-normal text-(--c-heading4);
+  }
+  .mnt-heading-h5 {
+    @apply text-h5 leading-normal text-(--c-heading5);
+  }
+  .mnt-heading-h6 {
+    @apply text-h6 leading-normal text-(--c-heading6);
+  }
+}

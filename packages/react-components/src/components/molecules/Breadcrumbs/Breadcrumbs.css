@@ -1,0 +1,11 @@
+@layer components {
+  .mnt-breadcrumbs {
+    @apply flex;
+  }
+  .mnt-breadcrumbs > ol > li {
+    @apply inline;
+  }
+  .mnt-breadcrumbs > ol > li:not(:first-child) {
+    @apply before:content-[attr(data-separator)] before:mx-1.5;
+  }
+}

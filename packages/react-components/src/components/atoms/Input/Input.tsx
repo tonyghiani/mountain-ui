@@ -104,7 +104,7 @@ export const MntInput = forwardRef<HTMLInputElement, MntInputProps>(
     return (
       <InputContainer className={containerClassName} status={status}>
         {label ? (
-          <MntText as='label' className='mb-2 text-[--text-input]' htmlFor={id}>
+          <MntText as='label' className='mb-2 text-(--text-input)' htmlFor={id}>
             {label}
             {inputNode}
           </MntText>
@@ -112,7 +112,7 @@ export const MntInput = forwardRef<HTMLInputElement, MntInputProps>(
           inputNode
         )}
         {caption && (
-          <MntParagraph className='text-caption text-[--text-input]'>{caption}</MntParagraph>
+          <MntParagraph className='text-caption text-(--text-input)'>{caption}</MntParagraph>
         )}
       </InputContainer>
     );

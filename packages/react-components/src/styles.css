@@ -1,0 +1,107 @@
+/*
+ * Mountain UI styles for Tailwind CSS 4.
+ * Import it right after Tailwind: @import "tailwindcss"; @import "@mountain-ui/react-components/styles.css";
+ */
+
+/* Atoms */
+@import './components/atoms/Button/Button.css';
+@import './components/atoms/Code/Code.css';
+@import './components/atoms/Input/Input.css';
+@import './components/atoms/List/List.css';
+@import './components/atoms/Tag/Tag.css';
+@import './components/atoms/Typography/Typography.css';
+@import './components/atoms/VisuallyHidden/VisuallyHidden.css';
+
+/* Molecules */
+@import './components/molecules/Accordion/Accordion.css';
+@import './components/molecules/Breadcrumbs/Breadcrumbs.css';
+@import './components/molecules/CodeBlock/CodeBlock.css';
+@import './components/molecules/Modal/Modal.css';
+@import './components/molecules/RangeInput/RangeInput.css';
+
+@source "./components";
+
+@theme {
+  --font-normal: Avenir, Lato, Nunito Sans, apple-system, Helvetica, sans-serif;
+  --font-code: Monaco, Consolas, 'Andale Mono', 'Ubuntu Mono', monospace;
+
+  --text-caption: 0.75rem;
+  --text-secondaryBody: 0.875rem;
+  --text-body: 1rem;
+  --text-h6: 1rem;
+  --text-h5: clamp(1.2rem, 8vw - 1.9rem, 1.5rem);
+  --text-h4: clamp(1.3rem, 8vw - 1.8rem, 1.6rem);
+  --text-h3: clamp(1.4rem, 8vw - 1.7rem, 1.8rem);
+  --text-h2: clamp(1.6rem, 8vw - 1.5rem, 2.2rem);
+  --text-h1: clamp(2.1rem, 8vw - 1rem, 3rem);
+
+  --leading-6\.5: 1.625;
+
+  --color-light: hsl(0, 0%, 98%);
+  --color-dark: hsl(210, 14%, 9%);
+
+  --shadow-outline-button: inset 0 0 0 2px;
+
+  --transition-property-height: height;
+}
+
+/* These shadows read --text-input from the element they apply to, so they are inlined rather than resolved on :root. */
+@theme inline {
+  --shadow-input: inset 0 0 0 2px var(--text-input);
+  --shadow-input-focus: inset 0 0 0 3px var(--text-input);
+}
+
+@layer base {
+  :root {
+    --c-text-primary: var(--color-dark);
+    --c-text-secondary: var(--color-gray-600);
+    --c-text-caption: var(--color-gray-500);
+    --c-heading1: var(--c-heading, var(--color-dark));
+    --c-heading2: var(--c-heading, var(--color-dark));
+    --c-heading3: var(--c-heading, var(--color-dark));
+    --c-heading4: var(--c-heading, var(--color-dark));
+    --c-heading5: var(--c-heading, var(--color-dark));
+    --c-heading6: var(--c-heading, var(--color-dark));
+  }
+
+  :is(input, button, select, textarea) {
+    outline: none;
+  }
+}
+
+@utility flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@utility mnt-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gray-400) transparent;
+
+  &::-webkit-scrollbar {
+    background-color: transparent;
+    inline-size: --spacing(3);
+    block-size: --spacing(3);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--color-gray-400);
+    background-clip: content-box;
+    border-radius: var(--radius-lg);
+    border: 6px solid transparent;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-gray-300);
+  }
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
