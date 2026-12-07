@@ -36,15 +36,15 @@
     "dist"
   ],
   "scripts": {
-    "build": "yarn clean:build && yarn build:vite && yarn build:types",
+    "build": "pnpm clean:build && pnpm build:vite && pnpm build:types",
     "build:types": "tsc --project ./tsconfig.types.json",
     "build:vite": "vite build",
     "clean:build": "rimraf dist *.tsbuildinfo",
     "commit": "git cz",
-    "lint": "eslint",
+    "lint": "oxlint .",
     "lint:package": "sort-package-json",
     "release": "semantic-release",
-    "test": "NODE_ENV=testing jest --passWithNoTests",
+    "test": "NODE_ENV=testing vitest run --passWithNoTests",
     "update:deps": "ncu -u"
   },
   "config": {
@@ -53,16 +53,17 @@
     }
   },
   "dependencies": {
-    "react-mnt": "^1.1.8"
+    "react-mnt": "1.1.8"
   },
   "devDependencies": {
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "tailwindcss": "^3.4.16"
+    "@types/react": "catalog:react",
+    "react": "catalog:react",
+    "react-dom": "catalog:react",
+    "tailwindcss": "catalog:tailwind"
   },
   "peerDependencies": {
-    "react": ">=17",
-    "react-dom": ">=17"
+    "react": ">=19",
+    "react-dom": ">=19"
   },
   "publishConfig": {
     "access": "public"

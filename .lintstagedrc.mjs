@@ -1,5 +1,5 @@
 export default {
-  'package.json': 'yarn workspaces run lint:package',
-  '*.{js,ts,tsx}': 'yarn workspaces run lint --fix',
-  '*.{js,ts,tsx,md}': 'prettier --write --ignore-unknown'
+  'package.json': 'pnpm --filter @mountain-ui/* run lint:package',
+  '*.{js,ts,tsx}': 'pnpm exec oxlint --fix',
+  '*.{js,ts,tsx,md}': 'pnpm exec oxfmt --write'
 };

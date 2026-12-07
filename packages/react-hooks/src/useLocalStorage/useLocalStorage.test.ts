@@ -1,4 +1,4 @@
-import 'jest-localstorage-mock';
+import { vi } from 'vitest';
 
 import { act, renderHook } from '@testing-library/react';
 
@@ -7,7 +7,7 @@ import useLocalStorage from './useLocalStorage';
 describe('useLocalStorage hook', () => {
   afterEach(() => {
     localStorage.clear();
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('should return an array. The first element is anything is defined as initial value, the second element is a setter function', () => {

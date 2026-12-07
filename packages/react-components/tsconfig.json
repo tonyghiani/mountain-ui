@@ -9,7 +9,7 @@
       "@mountain-ui/utils": ["../utils/src"],
       "@mountain-ui/utils/*": ["../utils/*"]
     },
-    "types": ["jest", "node", "@testing-library/jest-dom"]
+    "types": ["vitest/globals", "node"]
   },
   "include": ["src"]
 }
