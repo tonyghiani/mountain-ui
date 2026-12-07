@@ -35,7 +35,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "yarn clean:build && yarn build:vite && yarn build:types",
+    "build": "pnpm clean:build && pnpm build:vite && pnpm build:types",
     "build:storybook": "storybook build",
     "build:types": "tsc --project ./tsconfig.types.json",
     "build:vite": "vite build",
@@ -44,11 +44,11 @@
     "lint": "eslint",
     "lint:package": "sort-package-json",
     "storybook": "storybook dev -p 6006",
-    "test": "NODE_ENV=testing jest --passWithNoTests",
-    "test:ci": "NODE_ENV=ci jest --no-cache",
-    "test:coverage": "yarn test --coverage",
-    "test:json": "mkdir -p coverage && yarn test --json --outputFile=coverage/.jest-test-results.json || true",
-    "test:watch": "yarn test --watch",
+    "test": "NODE_ENV=testing vitest run --passWithNoTests",
+    "test:ci": "NODE_ENV=ci vitest run --no-cache",
+    "test:coverage": "pnpm test --coverage",
+    "test:json": "mkdir -p coverage && pnpm test --json --outputFile=coverage/.vitest-test-results.json || true",
+    "test:watch": "pnpm test --watch",
     "update:deps": "ncu -u"
   },
   "config": {

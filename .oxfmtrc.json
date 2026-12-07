@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "tabWidth": 2,
+  "bracketSpacing": true,
+  "singleQuote": true,
+  "jsxSingleQuote": true,
+  "bracketSameLine": false,
+  "arrowParens": "avoid",
+  "trailingComma": "none",
+  "sortPackageJson": false,
+  "associations": [
+    {
+      "files": [
+        "*.html"
+      ],
+      "language": "javascript"
+    }
+  ],
+  "ignorePatterns": []
+}
