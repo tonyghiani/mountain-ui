@@ -6,7 +6,7 @@
     @apply w-full rounded-lg bg-(--bg-input) shadow-input focus-within:shadow-input-focus flex items-center flex-nowrap gap-2 transition duration-200;
   }
   .mnt-input-node {
-    @apply w-full text-dark font-medium border-0 bg-transparent placeholder:font-normal placeholder:font-[400] placeholder:text-gray-400;
+    @apply w-full text-dark font-medium border-0 bg-transparent placeholder:font-normal placeholder:text-gray-400;
   }
   .mnt-input-default {
     @apply [--text-input:var(--color-gray-500)] [--bg-input:var(--color-gray-50)];

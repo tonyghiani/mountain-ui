@@ -69,6 +69,15 @@
   }
 }
 
+/*
+ * --font-normal makes Tailwind read font-normal as the font family alone. In v3 the class set both
+ * the family and weight 400, so this keeps the weight alongside the family.
+ */
+@utility font-normal {
+  --tw-font-weight: var(--font-weight-normal);
+  font-weight: var(--font-weight-normal);
+}
+
 @utility flex-center {
   display: flex;
   justify-content: center;

@@ -1,24 +1,12 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import { readFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import macrosPlugin from 'vite-plugin-babel-macros';
 import viteTsconfigPaths from 'vite-tsconfig-paths';
 
 import packageJson from './package.json';
-
-const RELATIVE_CSS_IMPORT = /^@import\s+['"](\.{1,2}\/[^'"]+\.css)['"];\s*$/gm;
-
-/**
- * Replaces the relative @import rules of a CSS file with the content of the imported files,
- * so the published stylesheet is a single file.
- */
-function inlineCssImports(file: string): string {
-  return readFileSync(file, 'utf8').replace(RELATIVE_CSS_IMPORT, (_rule, path: string) =>
-    inlineCssImports(resolve(dirname(file), path)).trim()
-  );
-}
+import { inlineCssImports } from './scripts/inline_css_imports';
 
 /**
  * Emits src/styles.css next to the ESM build, unprocessed, for the consumer's Tailwind to compile.
