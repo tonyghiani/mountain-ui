@@ -1,3 +1,4 @@
+import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
@@ -7,7 +8,7 @@ import viteTsconfigPaths from 'vite-tsconfig-paths';
 import packageJson from './package.json';
 
 export default defineConfig(() => ({
-  plugins: [react(), macrosPlugin(), viteTsconfigPaths()],
+  plugins: [react(), macrosPlugin(), viteTsconfigPaths(), tailwindcss()],
   build: {
     minify: false,
     lib: {
