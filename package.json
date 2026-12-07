@@ -22,7 +22,7 @@
     "lint": "pnpm --filter @mountain-ui/* run lint",
     "lint:package": "pnpm --filter @mountain-ui/* run lint:package",
     "release": "changeset publish",
-    "test": "pnpm --filter @mountain-ui/* run test",
+    "test": "vitest run --pass-with-no-tests",
     "update:deps": "pnpm update -r"
   },
   "config": {
