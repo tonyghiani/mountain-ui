@@ -26,7 +26,7 @@ export interface HeadingProps {
  * enhancing content presentation within a UI.
  */
 export const MntHeading = mnt(MntBaseTypography).params<HeadingProps>(p => ({
-  as: p.as ?? p.variant
+  as: p.as ?? p.variant ?? 'h1'
 }))`
   ${HEADING_BASE_CLASS}
   ${({ variant = 'h1' }) => HEADING_VARIANTS[variant]}

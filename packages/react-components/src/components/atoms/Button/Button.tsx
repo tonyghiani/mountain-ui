@@ -101,13 +101,19 @@ export function MntIconButton({ icon, className, ...props }: MntIconButtonProps)
 /**
  * Applies the loading state shared by every button: disabled, busy and a spinner over the content.
  */
-function LoadableButton({ children, disabled, isLoading = false, ...props }: MntButtonProps) {
+function LoadableButton({
+  'aria-busy': ariaBusy,
+  children,
+  disabled,
+  isLoading = false,
+  ...props
+}: MntButtonProps) {
   return (
     <BaseButton
       {...props}
       isLoading={isLoading}
       disabled={disabled || isLoading}
-      aria-busy={isLoading || undefined}
+      aria-busy={isLoading || ariaBusy}
     >
       {children}
       {isLoading && <span className='mnt-btn-spinner' aria-hidden='true' />}
