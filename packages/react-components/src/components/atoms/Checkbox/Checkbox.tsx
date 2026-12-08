@@ -1,4 +1,4 @@
-import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
+import React, { forwardRef, useImperativeHandle, useLayoutEffect, useRef } from 'react';
 import mnt from 'react-mnt';
 
 const CheckboxLabel = mnt('label')`
@@ -11,12 +11,13 @@ const CheckboxInput = mnt('input')`
 
 /**
  * Syncs the checkbox's mixed state, which the DOM exposes only as a property, not an attribute.
+ * A layout effect sets it before paint, so the box never flashes unchecked for a frame first.
  */
 function useIndeterminate(
   inputRef: React.RefObject<HTMLInputElement | null>,
   indeterminate: boolean
 ) {
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (inputRef.current) {
       inputRef.current.indeterminate = indeterminate;
     }

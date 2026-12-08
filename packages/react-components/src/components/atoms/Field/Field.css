@@ -9,7 +9,7 @@
     @apply ml-0.5 text-red-600;
   }
   .mnt-field-hint {
-    @apply text-caption text-gray-500;
+    @apply text-caption text-(--c-text-caption);
   }
   .mnt-field-error {
     @apply text-caption text-red-600;
