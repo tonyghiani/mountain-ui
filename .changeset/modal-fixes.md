@@ -12,4 +12,5 @@ Fix `MntModal` and `MntConfirmDialog`:
 - The confirm button of `MntConfirmDialog` uses `isLoading`.
 - `MntConfirmDialog` announces `loadingLabel` (default `Loading`) to screen readers while confirming.
 - The close button is disabled without `onClose`, and while `MntConfirmDialog` is confirming.
-- `MntModal` reopens if the browser closes it while `isOpen` is still true.
+- `MntModal` reopens if anything but `isOpen` closes it, including a `<form method="dialog">`
+  submit and a `close()` call through the ref.

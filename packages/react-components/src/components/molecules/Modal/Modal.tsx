@@ -6,6 +6,7 @@ import { MntIconButton } from '../../atoms/Button';
 interface ModalProps {
   /**
    * Control the state of the modal, whether is should be open or not.
+   * It is the only way to close it: a `<form method="dialog">` submit or `close()` reopens it.
    */
   isOpen?: boolean;
   /**

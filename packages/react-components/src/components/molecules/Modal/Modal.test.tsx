@@ -23,14 +23,20 @@ describe('MntModal', () => {
     expect(screen.getByRole('dialog', { name: 'Settings' })).toHaveProperty('open', true);
   });
 
-  it('reopens when the browser closes it while isOpen is still true', () => {
-    render(<MntModal isOpen aria-label='Settings' />);
+  it('reopens after an outside close, only while isOpen is true', () => {
+    const { rerender } = render(<MntModal isOpen aria-label='Settings' />);
     const dialog = screen.getByRole<HTMLDialogElement>('dialog');
 
     dialog.close();
     fireEvent(dialog, new Event('close'));
 
     expect(dialog).toHaveProperty('open', true);
+
+    rerender(<MntModal isOpen={false} aria-label='Settings' />);
+    // The real close() fires this event; the stub does not.
+    fireEvent(dialog, new Event('close'));
+
+    expect(dialog).toHaveProperty('open', false);
   });
 
   it('ignores Escape while closed', () => {
@@ -58,6 +64,8 @@ describe('MntModal', () => {
       screen.getByRole('dialog', { name: 'Inner' }),
       new Event('cancel', { cancelable: true })
     );
+    // A file input inside the dialog bubbles its own `cancel`.
+    fireEvent(screen.getByText('Content'), new Event('cancel', { bubbles: true }));
 
     expect(onCloseInner).toHaveBeenCalledTimes(2);
     expect(onCloseOuter).not.toHaveBeenCalled();
