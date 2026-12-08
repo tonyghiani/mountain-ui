@@ -1,3 +1,4 @@
+import '@testing-library/jest-dom/vitest';
 import React from 'react';
 import { act, cleanup, fireEvent, renderHook, screen } from '@testing-library/react';
 
