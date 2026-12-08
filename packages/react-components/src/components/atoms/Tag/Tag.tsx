@@ -27,8 +27,14 @@ const TAG_SIZES = {
 } as const;
 
 export const TAG_STATUS = {
+  neutral: 'bg-gray-400',
+  info: 'bg-blue-400',
   success: 'bg-emerald-400',
   warning: 'bg-yellow-400',
+  danger: 'bg-red-400',
+  /**
+   * Same as danger, kept for existing callers
+   */
   error: 'bg-red-400'
 } as const;
 

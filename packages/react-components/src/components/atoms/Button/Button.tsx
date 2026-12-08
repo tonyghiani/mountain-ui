@@ -40,6 +40,10 @@ interface ButtonProps {
    */
   disabled?: boolean;
   /**
+   * Shows a spinner over the content and disables the button, keeping its width
+   */
+  isLoading?: boolean;
+  /**
    * An icon to show on the left of the content
    */
   leftIcon?: React.ReactNode;
@@ -68,6 +72,7 @@ interface ButtonProps {
 export const BaseButton = mnt('button')<ButtonProps>`
   ${BUTTON_BASE_CLASS}
   ${({ color = 'primary' }) => BUTTON_COLORS[color]}
+  ${({ isLoading = false }) => isLoading && 'mnt-btn-loading'}
   ${({ rounded = false }) => rounded && 'rounded-full!'}
   ${({ size = 'm' }) => BUTTON_SIZES[size]}
   ${({ variant = 'shade' }) => BUTTON_VARIANTS[variant]}
@@ -75,11 +80,11 @@ export const BaseButton = mnt('button')<ButtonProps>`
 
 export function MntButton({ children, leftIcon, rightIcon, ...props }: MntButtonProps) {
   return (
-    <BaseButton {...props}>
+    <LoadableButton {...props}>
       {leftIcon}
       <span>{children}</span>
       {rightIcon}
-    </BaseButton>
+    </LoadableButton>
   );
 }
 
@@ -87,8 +92,25 @@ export function MntIconButton({ icon, className, ...props }: MntIconButtonProps)
   const iconButtonClasses = ['px-0 py-0 p-2!', className].filter(Boolean).join(' ');
 
   return (
-    <BaseButton className={iconButtonClasses} {...props}>
+    <LoadableButton className={iconButtonClasses} {...props}>
       {icon}
+    </LoadableButton>
+  );
+}
+
+/**
+ * Applies the loading state shared by every button: disabled, busy and a spinner over the content.
+ */
+function LoadableButton({ children, disabled, isLoading = false, ...props }: MntButtonProps) {
+  return (
+    <BaseButton
+      {...props}
+      isLoading={isLoading}
+      disabled={disabled || isLoading}
+      aria-busy={isLoading || undefined}
+    >
+      {children}
+      {isLoading && <span className='mnt-btn-spinner' aria-hidden='true' />}
     </BaseButton>
   );
 }

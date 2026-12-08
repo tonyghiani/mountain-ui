@@ -4,6 +4,8 @@ export * from './Checkbox';
 
 export * from './Code';
 
+export * from './DescriptionList';
+
 export * from './Field';
 
 export * from './Input';
@@ -13,6 +15,8 @@ export * from './Layout';
 export * from './List';
 
 export * from './Select';
+
+export * from './Table';
 
 export * from './Tag';
 

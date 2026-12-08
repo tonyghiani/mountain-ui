@@ -1,0 +1,25 @@
+@layer components {
+  .mnt-dl {
+    @apply m-0 font-normal text-secondaryBody;
+  }
+  .mnt-dl-term {
+    @apply font-medium text-(--c-text-secondary);
+  }
+  .mnt-dl-description {
+    @apply m-0 text-(--c-text-primary);
+  }
+  .mnt-dl-stacked {
+    @apply flex flex-col gap-4;
+
+    & .mnt-dl-group {
+      @apply flex flex-col gap-1;
+    }
+  }
+  .mnt-dl-columns {
+    @apply grid grid-cols-[minmax(0,max-content)_1fr] gap-x-6 gap-y-3;
+
+    & .mnt-dl-group {
+      @apply col-span-2 grid grid-cols-subgrid;
+    }
+  }
+}

@@ -38,4 +38,15 @@
   .mnt-btn-text {
     @apply bg-transparent! hover:scale-105;
   }
+  /*
+   * The content stays in place, only hidden, so the button keeps its width.
+   * A loading button is disabled but keeps its own background, so the spinner stays readable
+   * on variants with light text such as solid.
+   */
+  .mnt-btn-loading {
+    @apply cursor-wait! disabled:bg-(--mnt-btn-bg)/(--mnt-btn-bg-alpha) [&>:not(.mnt-btn-spinner)]:invisible;
+  }
+  .mnt-btn-spinner {
+    @apply absolute inset-0 m-auto size-[1em] rounded-full border-2 border-current border-r-transparent animate-spin motion-reduce:animate-none;
+  }
 }
