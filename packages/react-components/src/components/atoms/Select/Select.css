@@ -1,0 +1,9 @@
+@layer components {
+  .mnt-select {
+    @apply block w-full appearance-none rounded-lg border-0 bg-(--bg-input) text-dark font-medium shadow-input transition duration-200 focus:shadow-input-focus focus:[--text-input:var(--color-blue-500)] focus:[--bg-input:var(--color-blue-50)] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  /* appearance-none drops the native arrow, so a single select draws its own; a multiple select lists its options instead. */
+  .mnt-select:not([multiple]) {
+    @apply pr-10 bg-no-repeat bg-position-[right_1rem_center] bg-size-[1rem] bg-[url("data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%20fill='none'%20stroke='%236b7280'%20stroke-width='2'%3e%3cpath%20d='M4%206l4%204%204-4'/%3e%3c/svg%3e")];
+  }
+}

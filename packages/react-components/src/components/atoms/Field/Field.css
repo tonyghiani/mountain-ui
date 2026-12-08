@@ -1,0 +1,17 @@
+@layer components {
+  .mnt-field {
+    @apply flex flex-col gap-1.5 w-full;
+  }
+  .mnt-field-label {
+    @apply text-secondaryBody font-medium text-dark;
+  }
+  .mnt-field-required {
+    @apply ml-0.5 text-red-600;
+  }
+  .mnt-field-hint {
+    @apply text-caption text-gray-500;
+  }
+  .mnt-field-error {
+    @apply text-caption text-red-600;
+  }
+}

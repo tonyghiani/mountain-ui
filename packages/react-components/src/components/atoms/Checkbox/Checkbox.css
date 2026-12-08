@@ -1,0 +1,8 @@
+@layer components {
+  .mnt-checkbox {
+    @apply inline-flex items-center gap-2 text-body text-dark cursor-pointer has-disabled:cursor-not-allowed has-disabled:opacity-60;
+  }
+  .mnt-checkbox-input {
+    @apply size-4 shrink-0 m-0 accent-blue-600 cursor-[inherit] rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500;
+  }
+}
