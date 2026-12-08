@@ -7,5 +7,10 @@
   }
   .mnt-accordion-detail {
     @apply [interpolate-size:allow-keywords] will-change-[height] transition-height ease-in-out duration-150;
+
+    /* Room for the focus ring of a control at the edge, which the panel's overflow would clip. */
+    &:not([inert]) {
+      @apply p-1;
+    }
   }
 }

@@ -40,10 +40,10 @@ export type MntAccordionDetailProps = Omit<
   'shouldOverflow'
 >;
 
-type MntAccordionContext = Pick<AccordionProps, 'expanded' | 'maxHeight'> & {
+interface MntAccordionContext extends Pick<AccordionProps, 'expanded' | 'maxHeight'> {
   detailId: string;
   onClick: NonNullable<MntAccordionSummaryProps['onClick']>;
-};
+}
 
 const AccordionContext = React.createContext<MntAccordionContext | null>(null);
 
@@ -83,7 +83,8 @@ export const MntAccordion = ({
 
 /**
  * A button that toggles the accordion. Its content is the button's content, so it must not hold
- * headings or other interactive elements. A custom `id` on the Detail needs the same value passed
+ * headings or other interactive elements. Wrap it in a heading to keep it in heading navigation.
+ * A custom `id` on the Detail needs the same value passed
  * here as `aria-controls`.
  */
 MntAccordion.Summary = function AccordionSummary({ onClick, ...props }: MntAccordionSummaryProps) {

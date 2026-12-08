@@ -7,8 +7,11 @@ export const TABLE_ALIGNS = {
 
 export type MntTableAlign = keyof typeof TABLE_ALIGNS;
 
-const ROW_CONTROLS_SELECTOR =
-  'a[href], button, input, select, textarea, label, summary, [role="button"], [role="link"]';
+const ROW_CONTROLS_SELECTOR = [
+  'a[href], button, input, select, textarea, label, summary',
+  '[role="button"], [role="link"], [role="checkbox"], [role="switch"], [role="radio"]',
+  '[role="combobox"], [role="menuitem"], [role="tab"]'
+].join(', ');
 
 export interface MntTableColumn<Row> {
   /**
@@ -164,7 +167,8 @@ function TableRow<Row>({ row, columns, onRowClick }: TableRowProps<Row>) {
   };
 
   const handleClick = (event: React.MouseEvent<HTMLTableRowElement>) => {
-    const control = (event.target as Element).closest(ROW_CONTROLS_SELECTOR);
+    const control =
+      event.target instanceof Element ? event.target.closest(ROW_CONTROLS_SELECTOR) : null;
 
     // A control around the whole table is not one of the row's controls. Testing for that, rather
     // than for a control inside the row, also covers controls the row renders in a portal.

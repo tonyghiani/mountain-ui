@@ -79,9 +79,14 @@ describe('MntTable', () => {
         id: 'action',
         header: 'Action',
         cell: peak => (
-          <button onClick={onOpen}>
-            <span>Open {peak.name}</span>
-          </button>
+          <>
+            <button onClick={onOpen}>
+              <span>Open {peak.name}</span>
+            </button>
+            <span role='switch' aria-checked='false' tabIndex={0}>
+              Watch {peak.name}
+            </span>
+          </>
         )
       }
     ];
@@ -96,6 +101,7 @@ describe('MntTable', () => {
     );
 
     fireEvent.click(screen.getByText('Open Monviso'));
+    fireEvent.click(screen.getByText('Watch Monviso'));
 
     expect(onOpen).toHaveBeenCalledTimes(1);
     expect(onRowClick).not.toHaveBeenCalled();
