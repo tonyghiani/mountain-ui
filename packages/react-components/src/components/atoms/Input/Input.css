@@ -1,21 +1,26 @@
 @layer components {
   .mnt-input {
-    @apply w-full relative focus-within:[--text-input:var(--color-blue-500)] focus-within:[--bg-input:var(--color-blue-50)];
+    @apply w-full relative focus-within:[--text-input:var(--color-blue-600)] focus-within:[--bg-input:var(--color-blue-50)];
   }
+  /*
+   * The outer ring keeps focus visible when a caller overrides --text-input and no colour changes.
+   * Forced colours drops both shadows, so a border marks the field and an outline marks focus there.
+   */
   .mnt-input-wrapper {
-    @apply w-full rounded-lg bg-(--bg-input) shadow-input focus-within:shadow-input-focus flex items-center flex-nowrap gap-2 transition duration-200;
+    @apply w-full rounded-lg bg-(--bg-input) shadow-input focus-within:shadow-input-focus focus-within:ring-1 focus-within:ring-(--text-input) forced-colors:border focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-transparent flex items-center flex-nowrap gap-2 transition duration-200 has-[.mnt-input-node:disabled]:opacity-60;
   }
+  /* The wrapper draws the focus indicator, so the input draws no second ring inside it. */
   .mnt-input-node {
-    @apply w-full text-dark font-medium border-0 bg-transparent placeholder:font-normal placeholder:text-gray-400;
+    @apply w-full text-dark font-medium border-0 bg-transparent outline-none placeholder:font-normal placeholder:text-gray-600 disabled:cursor-not-allowed;
   }
   .mnt-input-default {
     @apply [--text-input:var(--color-gray-500)] [--bg-input:var(--color-gray-50)];
   }
   .mnt-input-success {
-    @apply [--text-input:var(--color-green-600)] [--bg-input:var(--color-emerald-50)];
+    @apply [--text-input:var(--color-green-700)] [--bg-input:var(--color-emerald-50)];
   }
   .mnt-input-warning {
-    @apply [--text-input:var(--color-yellow-600)] [--bg-input:var(--color-yellow-50)];
+    @apply [--text-input:var(--color-yellow-700)] [--bg-input:var(--color-yellow-50)];
   }
   .mnt-input-error {
     @apply [--text-input:var(--color-red-600)] [--bg-input:var(--color-red-50)];
