@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { hasWindow } from '@mountain-ui/utils';
 
 import useEventListener from '../useEventListener';
@@ -67,7 +67,13 @@ function useLocalStorage(key: string, initialValue?: unknown) {
     setStoredValue(loadStoredValue());
   }, []);
 
+  const hasHadValue = useRef(false);
+
   useEffect(() => {
+    // Broadcasting a key that never had a value makes listeners write "undefined" under it.
+    hasHadValue.current ||= storedValue !== undefined;
+    if (!hasHadValue.current) return;
+
     window.dispatchEvent(
       new CustomEvent(LOCAL_STORAGE_KEY, {
         detail: { key, newValue: JSON.stringify(storedValue) }

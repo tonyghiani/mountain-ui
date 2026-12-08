@@ -1,4 +1,4 @@
 {
   "extends": "../../tsconfig.settings.json",
-  "include": ["src"]
+  "include": ["src", "../doc-tools/src/react-mnt.d.ts"]
 }

@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { hasWindow } from '@mountain-ui/utils';
 
 import useLocalStorage from '../useLocalStorage';
 import usePrefersDarkMode from '../usePrefersDarkMode';
@@ -11,6 +10,7 @@ export interface UseDarkModeProps {
 }
 
 /**
+ * Follows the system colour scheme until the setter is called, which stores an explicit choice.
  *
  * @param {UseDarkModeProps} options
  */
@@ -18,10 +18,11 @@ function useDarkMode({
   darkModeClassName = 'dark-mode',
   storageKey = 'prefers-dark-mode',
   node
-}: UseDarkModeProps = {}) {
+}: UseDarkModeProps = {}): [boolean, (_isDark: boolean) => void] {
   const prefersDarkMode = usePrefersDarkMode();
 
-  const [isDarkMode, setMode] = useLocalStorage(storageKey, prefersDarkMode);
+  const [storedMode, setMode] = useLocalStorage(storageKey);
+  const isDarkMode: boolean = storedMode ?? prefersDarkMode;
 
   const setClassName = (isDark: boolean) => {
     const element = node || window.document.body;
@@ -37,14 +38,6 @@ function useDarkMode({
   useEffect(() => {
     setClassName(isDarkMode);
   }, [isDarkMode]);
-
-  useEffect(() => {
-    if (hasWindow()) {
-      window
-        .matchMedia('(prefers-color-scheme: dark)')
-        .addEventListener('change', ev => setDarkMode(ev.matches));
-    }
-  }, []);
 
   return [isDarkMode, setDarkMode];
 }

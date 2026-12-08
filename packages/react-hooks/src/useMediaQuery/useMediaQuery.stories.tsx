@@ -33,9 +33,9 @@ function Demo() {
     <Container className='flex flex-col gap-2'>
       <Text>Try to resize the window to see the flags changing.</Text>
       <div className='flex gap-2'>
-        {Object.keys(medias).map((name, i) => (
+        {Object.entries(medias).map(([name, isMatch], i) => (
           <Card key={i} heading={<Text className='bold text-light'>{name}</Text>}>
-            <Text className='grid place-items-center p-2'>{medias[name].toString()}</Text>
+            <Text className='grid place-items-center p-2'>{isMatch.toString()}</Text>
           </Card>
         ))}
       </div>

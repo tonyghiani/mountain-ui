@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 export const Main: Story = {};
 
 function Demo() {
-  const containerRef = useRef();
+  const containerRef = useRef<HTMLDivElement>(null);
   useOutsideClick(containerRef, () => alert('Click outside registered'), 'mousedown');
 
   return (
