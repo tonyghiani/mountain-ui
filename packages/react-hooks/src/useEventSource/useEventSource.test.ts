@@ -185,4 +185,23 @@ describe('useEventSource hook', () => {
 
     expect(FakeEventSource.openCount()).toBe(0);
   });
+
+  it('leaves a stream the browser is still retrying to the browser', () => {
+    const { result } = renderEventSource();
+
+    act(() => FakeEventSource.latest().onerror?.());
+    act(() => vi.advanceTimersByTime(60_000));
+
+    expect(FakeEventSource.instances).toHaveLength(1);
+    expect(FakeEventSource.latest().readyState).toBe(FakeEventSource.CONNECTING);
+    expect(result.current.status).toBe('connecting');
+  });
+
+  it('reports closed when EventSource is not available', () => {
+    vi.stubGlobal('EventSource', undefined);
+
+    const { result } = renderEventSource();
+
+    expect(result.current.status).toBe('closed');
+  });
 });

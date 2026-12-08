@@ -87,7 +87,11 @@ function useEventSource({
   const eventTypesKey = eventTypes.join('\n');
 
   useEffect(() => {
-    if (!enabled || typeof EventSource === 'undefined') return;
+    if (!enabled) return;
+    if (typeof EventSource === 'undefined') {
+      setStatus('closed');
+      return;
+    }
 
     const types = eventTypesKey.split('\n').filter(Boolean);
     let source: EventSource | null = null;

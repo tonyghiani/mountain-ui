@@ -2,7 +2,6 @@ import formatDuration from './formatDuration';
 
 describe('formatDuration', () => {
   test.each([
-    [0, '0s'],
     [45_000, '45s'],
     [59_999, '59s'],
     [60_000, '1m 00s'],

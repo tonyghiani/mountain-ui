@@ -43,4 +43,27 @@ describe('useClipboard hook', () => {
     expect(result.current.isCopied).toBe(false);
     expect(result.current.error).toBeInstanceOf(Error);
   });
+
+  it('keeps the result of the latest copy when an earlier one settles after it', async () => {
+    let rejectFirstCopy: (reason: Error) => void = () => {};
+    const writeText = vi
+      .fn()
+      .mockReturnValueOnce(new Promise<void>((_resolve, reject) => (rejectFirstCopy = reject)))
+      .mockResolvedValueOnce(undefined);
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+    const { result } = renderHook(() => useClipboard({ resetAfterMs: 500 }));
+
+    let firstCopy: Promise<boolean> = Promise.resolve(false);
+    await act(async () => {
+      firstCopy = result.current.copy('first');
+      await result.current.copy('second');
+    });
+    await act(async () => {
+      rejectFirstCopy(new Error('denied'));
+      await firstCopy;
+    });
+
+    expect(result.current.isCopied).toBe(true);
+    expect(result.current.error).toBeNull();
+  });
 });

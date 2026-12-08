@@ -26,11 +26,21 @@ function useClipboard({ resetAfterMs = 2_000 }: UseClipboardOptions = {}): UseCl
   const [isCopied, setIsCopied] = useState(false);
   const [error, setError] = useState<Error | null>(null);
   const resetTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  // Copies can overlap and settle out of order; only the latest one may update the state.
+  const latestCopyIdRef = useRef(0);
 
-  useEffect(() => () => clearTimeout(resetTimerRef.current), []);
+  useEffect(
+    () => () => {
+      // Invalidates a copy still in flight so it cannot start a timer after unmount.
+      latestCopyIdRef.current += 1;
+      clearTimeout(resetTimerRef.current);
+    },
+    []
+  );
 
   const copy = useCallback(
     async (text: string) => {
+      const copyId = ++latestCopyIdRef.current;
       clearTimeout(resetTimerRef.current);
 
       if (typeof navigator === 'undefined' || !navigator.clipboard?.writeText) {
@@ -41,11 +51,19 @@ function useClipboard({ resetAfterMs = 2_000 }: UseClipboardOptions = {}): UseCl
 
       try {
         await navigator.clipboard.writeText(text);
+        if (copyId !== latestCopyIdRef.current) {
+          return true;
+        }
+
         setError(null);
         setIsCopied(true);
         resetTimerRef.current = setTimeout(() => setIsCopied(false), resetAfterMs);
         return true;
       } catch (copyError) {
+        if (copyId !== latestCopyIdRef.current) {
+          return false;
+        }
+
         setIsCopied(false);
         setError(copyError instanceof Error ? copyError : new Error(String(copyError)));
         return false;
