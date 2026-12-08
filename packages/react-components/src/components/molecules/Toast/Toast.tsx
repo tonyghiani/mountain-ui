@@ -119,7 +119,7 @@ export const MntToastProvider = ({
   return (
     <ToastContext.Provider value={api}>
       {children}
-      <ToastRegion aria-live='polite' aria-label={label} {...props}>
+      <ToastRegion role='region' aria-live='polite' aria-label={label} {...props}>
         {toasts.map(toast => (
           <Toast key={toast.id} {...toast} dismissLabel={dismissLabel} onDismiss={dismiss} />
         ))}
@@ -144,17 +144,33 @@ const Toast = ({
   dismissLabel,
   onDismiss
 }: ToastProps) => {
+  const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
+  const isPaused = isHovered || isFocused;
+
   // The timer lives with the toast, so a toast removed early (dismissed or pushed out) clears it.
+  // Hover and focus pause it so there is time to read the toast or reach its dismiss button;
+  // leaving restarts the full duration.
   useEffect(() => {
-    if (durationMs === null) return;
+    if (durationMs === null || isPaused) return;
 
     const timeout = setTimeout(() => onDismiss(id), durationMs);
 
     return () => clearTimeout(timeout);
-  }, [id, durationMs, onDismiss]);
+  }, [id, durationMs, isPaused, onDismiss]);
+
+  const handleBlur = (event: React.FocusEvent<HTMLDivElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) setIsFocused(false);
+  };
 
   return (
-    <ToastContainer color={color}>
+    <ToastContainer
+      color={color}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onFocus={() => setIsFocused(true)}
+      onBlur={handleBlur}
+    >
       <div className='mnt-toast-body'>
         <p className='mnt-toast-title'>{title}</p>
         {message && <p className='mnt-toast-message'>{message}</p>}

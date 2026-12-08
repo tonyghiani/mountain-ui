@@ -1,5 +1,5 @@
 import React from 'react';
-import { act, cleanup, renderHook, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, renderHook, screen } from '@testing-library/react';
 
 import { MntToastProvider, useMntToast } from './Toast';
 
@@ -45,5 +45,23 @@ describe('MntToastProvider', () => {
 
     expect(screen.queryByText('Saved')).not.toBeInTheDocument();
     expect(screen.getByText('Still here')).toBeInTheDocument();
+  });
+
+  it('keeps a toast while the pointer is over it and restarts its timer on leave', () => {
+    vi.useFakeTimers();
+    const { result } = renderToastHook();
+
+    act(() => {
+      result.current.show({ title: 'Saved', durationMs: 1_000 });
+    });
+    fireEvent.mouseEnter(screen.getByText('Saved'));
+    act(() => vi.advanceTimersByTime(2_000));
+
+    expect(screen.getByText('Saved')).toBeInTheDocument();
+
+    fireEvent.mouseLeave(screen.getByText('Saved'));
+    act(() => vi.advanceTimersByTime(1_000));
+
+    expect(screen.queryByText('Saved')).not.toBeInTheDocument();
   });
 });

@@ -61,11 +61,17 @@ export const MntConfirmDialog = ({
   const titleId = useId();
   const messageId = useId();
   const cancelButtonRef = useRef<HTMLButtonElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
 
   // MntModal opens the native dialog during render, which focuses its close button first.
   useEffect(() => {
     if (isOpen) cancelButtonRef.current?.focus();
   }, [isOpen]);
+
+  // Confirming disables the focused button, which would drop focus out of the dialog.
+  useEffect(() => {
+    if (isConfirming) titleRef.current?.focus();
+  }, [isConfirming]);
 
   // MntModal listens to Escape on the whole page, even while closed.
   const handleClose = () => {
@@ -83,7 +89,7 @@ export const MntConfirmDialog = ({
       aria-describedby={messageId}
       {...props}
     >
-      <h2 id={titleId} className='mnt-confirm-dialog-title'>
+      <h2 ref={titleRef} id={titleId} tabIndex={-1} className='mnt-confirm-dialog-title'>
         {title}
       </h2>
       <div id={messageId} className='mnt-confirm-dialog-message'>
@@ -104,7 +110,7 @@ export const MntConfirmDialog = ({
           color={color}
           disabled={isConfirming}
           aria-busy={isConfirming || undefined}
-          leftIcon={isConfirming ? <MntSpinner size='s' /> : undefined}
+          leftIcon={isConfirming ? <MntSpinner size='s' aria-hidden='true' /> : undefined}
           onClick={onConfirm}
         >
           {confirmLabel}
