@@ -41,5 +41,17 @@ jobs:
         run: echo "//registry.npmjs.org/:_authToken=$NPM_TOKEN" >> ~/.npmrc
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Version packages
+        env:
+          GITHUB_TOKEN: ${{ secrets.RELEASE_GITHUB_TOKEN }}
+        run: |
+          pnpm exec changeset version
+          git add .changeset 'packages/*/package.json' 'packages/*/CHANGELOG.md'
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(release): version packages [skip ci]"
+            git push origin HEAD:master
+          fi
       - name: Publish
-        run: pnpm release
+        run: |
+          pnpm release
+          git push origin --tags
