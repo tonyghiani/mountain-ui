@@ -7,6 +7,13 @@ export const TABLE_ALIGNS = {
 
 export type MntTableAlign = keyof typeof TABLE_ALIGNS;
 
+const ROW_CONTROLS_SELECTOR = [
+  'a[href], button, input, select, textarea, label, summary',
+  '[role="button"], [role="link"], [role="checkbox"], [role="switch"], [role="radio"]',
+  '[role="combobox"], [role="option"], [role="slider"], [role="tab"]',
+  '[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]'
+].join(', ');
+
 export interface MntTableColumn<Row> {
   /**
    * Unique column identifier, used as the React key
@@ -58,7 +65,8 @@ export interface MntTableProps<Row> extends Omit<React.ComponentPropsWithRef<'ta
    */
   emptyState?: React.ReactNode;
   /**
-   * Makes each row focusable and activates it on click or Enter
+   * Makes each row focusable and activates it on click or Enter.
+   * Clicks on a button, link or form control inside the row belong to that control.
    */
   onRowClick?: (row: Row) => void;
 }
@@ -159,11 +167,22 @@ function TableRow<Row>({ row, columns, onRowClick }: TableRowProps<Row>) {
     }
   };
 
+  const handleClick = (event: React.MouseEvent<HTMLTableRowElement>) => {
+    const control =
+      event.target instanceof Element ? event.target.closest(ROW_CONTROLS_SELECTOR) : null;
+
+    // A control around the whole table is not one of the row's controls. Testing for that, rather
+    // than for a control inside the row, also covers controls the row renders in a portal.
+    if (!control || control.contains(event.currentTarget)) {
+      onRowClick(row);
+    }
+  };
+
   return (
     <tr
       className='mnt-table-row-interactive'
       tabIndex={0}
-      onClick={() => onRowClick(row)}
+      onClick={handleClick}
       onKeyDown={handleKeyDown}
     >
       {cells}

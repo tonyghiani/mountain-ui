@@ -76,10 +76,6 @@
     --c-heading5: var(--c-heading, var(--color-dark));
     --c-heading6: var(--c-heading, var(--color-dark));
   }
-
-  :is(input, button, select, textarea) {
-    outline: none;
-  }
 }
 
 /*

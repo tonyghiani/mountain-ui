@@ -69,4 +69,45 @@ describe('MntTable', () => {
     expect(onRowClick).toHaveBeenCalledTimes(1);
     expect(onRowClick).toHaveBeenCalledWith(PEAKS[1]);
   });
+
+  it('leaves a click on a control inside a clickable row to that control', () => {
+    const onRowClick = vi.fn();
+    const onOpen = vi.fn();
+    const withButton: MntTableColumn<Peak>[] = [
+      ...COLUMNS,
+      {
+        id: 'action',
+        header: 'Action',
+        cell: peak => (
+          <>
+            <button onClick={onOpen}>
+              <span>Open {peak.name}</span>
+            </button>
+            <span role='switch' aria-checked='false' tabIndex={0}>
+              Watch {peak.name}
+            </span>
+          </>
+        )
+      }
+    ];
+    render(
+      <MntTable
+        caption='Peaks'
+        columns={withButton}
+        rows={PEAKS}
+        getRowId={getRowId}
+        onRowClick={onRowClick}
+      />
+    );
+
+    fireEvent.click(screen.getByText('Open Monviso'));
+    fireEvent.click(screen.getByText('Watch Monviso'));
+
+    expect(onOpen).toHaveBeenCalledTimes(1);
+    expect(onRowClick).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByText('Monviso'));
+
+    expect(onRowClick).toHaveBeenCalledWith(PEAKS[1]);
+  });
 });
