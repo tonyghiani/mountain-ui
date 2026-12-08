@@ -74,8 +74,10 @@ export default App;
 For detailed information about each custom hook, refer to the sub-pages:
 
 - [useBoolean](./src/useBoolean)
+- [useClipboard](./src/useClipboard)
 - [useDarkMode](./src/useDarkMode)
 - [useEventListener](./src/useEventListener)
+- [useEventSource](./src/useEventSource)
 - [useFontSize](./src/useFontSize)
 - [useLocalStorage](./src/useLocalStorage)
 - [useMediaQuery](./src/useMediaQuery)
