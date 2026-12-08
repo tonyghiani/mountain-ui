@@ -23,6 +23,16 @@ describe('MntModal', () => {
     expect(screen.getByRole('dialog', { name: 'Settings' })).toHaveProperty('open', true);
   });
 
+  it('reopens when the browser closes it while isOpen is still true', () => {
+    render(<MntModal isOpen aria-label='Settings' />);
+    const dialog = screen.getByRole<HTMLDialogElement>('dialog');
+
+    dialog.close();
+    fireEvent(dialog, new Event('close'));
+
+    expect(dialog).toHaveProperty('open', true);
+  });
+
   it('ignores Escape while closed', () => {
     const onClose = vi.fn();
     render(<MntModal isOpen={false} onClose={onClose} aria-label='Settings' />);

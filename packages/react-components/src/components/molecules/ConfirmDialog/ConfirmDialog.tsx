@@ -34,7 +34,7 @@ export interface MntConfirmDialogProps extends Omit<
    */
   color?: MntConfirmDialogColor;
   /**
-   * Shows the confirm button as loading and disables both buttons, Escape and the overlay
+   * Shows the confirm button as loading and disables both buttons, the close button, Escape and the overlay
    */
   isConfirming?: boolean;
   onConfirm: () => void;
@@ -72,14 +72,10 @@ export const MntConfirmDialog = ({
     if (isConfirming) titleRef.current?.focus();
   }, [isConfirming]);
 
-  const handleClose = () => {
-    if (!isConfirming) onCancel();
-  };
-
   return (
     <MntModal
       isOpen={isOpen}
-      onClose={handleClose}
+      onClose={isConfirming ? undefined : onCancel}
       role='alertdialog'
       aria-labelledby={titleId}
       aria-describedby={messageId}

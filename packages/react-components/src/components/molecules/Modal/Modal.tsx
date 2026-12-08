@@ -14,7 +14,7 @@ interface ModalProps {
   closeLabel?: string;
   /**
    * Called on Escape, on the close button and on a click on the overlay.
-   * The modal stays open until `isOpen` is false.
+   * The modal stays open until `isOpen` is false. Without it the close button is disabled.
    */
   onClose?: (
     _event?: React.MouseEvent<HTMLButtonElement, MouseEvent> | MouseEvent | KeyboardEvent
@@ -71,9 +71,16 @@ export const MntModal = ({
       return;
     }
 
+    // Chromium can close the dialog despite a prevented `cancel`, when Escape is pressed again
+    // with focus outside it. Removed before our own close(), so only outside closes reopen it.
+    const reopen = () => dialog.showModal();
+    dialog.addEventListener('close', reopen);
     dialog.showModal();
 
-    return () => dialog.close();
+    return () => {
+      dialog.removeEventListener('close', reopen);
+      dialog.close();
+    };
   }, [isOpen]);
 
   // Preventing the keydown stops the browser from closing the dialog by itself. The `cancel` event
@@ -102,6 +109,7 @@ export const MntModal = ({
         size='l'
         icon={<CloseIcon />}
         onClick={onClose}
+        disabled={!onClose}
         aria-label={closeLabel}
         className='float-end m-2'
       />

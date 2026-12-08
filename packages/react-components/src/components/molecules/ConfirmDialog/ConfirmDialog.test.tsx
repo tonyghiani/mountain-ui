@@ -41,6 +41,10 @@ describe('MntConfirmDialog', () => {
 
     expect([wasFirstAllowed, wasSecondAllowed]).toEqual([false, false]);
     expect(onCancel).toHaveBeenCalledTimes(cancels);
+    expect(screen.getByRole('button', { name: 'Close modal' })).toHaveProperty(
+      'disabled',
+      isConfirming
+    );
     expect(screen.getByRole('alertdialog')).toHaveProperty('open', true);
   });
 });
