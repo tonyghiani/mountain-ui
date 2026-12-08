@@ -26,3 +26,12 @@ export function getFollowingAfterScroll(isFollowing: boolean, metrics: ScrollMet
 
   return distanceFromBottom <= BOTTOM_THRESHOLD_PX;
 }
+
+const SCROLL_UP_KEYS = new Set(['ArrowUp', 'PageUp', 'Home']);
+
+/**
+ * Whether a key pressed on the focused log scrolls it up.
+ */
+export function isScrollUpKey(key: string) {
+  return SCROLL_UP_KEYS.has(key);
+}

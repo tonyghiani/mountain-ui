@@ -1,24 +1,23 @@
 import { getFollowingAfterScroll } from './follow';
 
 describe('getFollowingAfterScroll', () => {
-  it('keeps following when a shorter text replaces the old one and the browser clamps the scroll', () => {
-    // A 1000px log scrolled to the bottom is replaced by a 200px one: the browser clamps scrollTop to 100.
-    const metrics = { scrollTop: 100, scrollHeight: 200, clientHeight: 100 };
+  it.each([
+    { distanceFromBottom: 0, expected: true },
+    { distanceFromBottom: 8, expected: true },
+    { distanceFromBottom: 9, expected: false },
+    { distanceFromBottom: 500, expected: false }
+  ])(
+    'returns $expected when following and $distanceFromBottom px from the bottom',
+    ({ distanceFromBottom, expected }) => {
+      const metrics = {
+        scrollTop: 900 - distanceFromBottom,
+        scrollHeight: 1000,
+        clientHeight: 100
+      };
 
-    expect(getFollowingAfterScroll(true, metrics)).toBe(true);
-  });
-
-  it('keeps following when the new text is shorter than the view', () => {
-    const metrics = { scrollTop: 0, scrollHeight: 100, clientHeight: 100 };
-
-    expect(getFollowingAfterScroll(true, metrics)).toBe(true);
-  });
-
-  it('stops following when the user scrolls up away from the bottom', () => {
-    const metrics = { scrollTop: 500, scrollHeight: 1000, clientHeight: 100 };
-
-    expect(getFollowingAfterScroll(true, metrics)).toBe(false);
-  });
+      expect(getFollowingAfterScroll(true, metrics)).toBe(expected);
+    }
+  );
 
   it('does not start following when the user scrolls back to the bottom', () => {
     const metrics = { scrollTop: 900, scrollHeight: 1000, clientHeight: 100 };

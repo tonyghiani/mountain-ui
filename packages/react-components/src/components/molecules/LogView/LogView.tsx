@@ -1,12 +1,12 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import mnt from 'react-mnt';
-import { MntButton } from 'src/components/atoms';
+import { MntButton } from '../../atoms/Button';
 
-import { getFollowingAfterScroll } from './follow';
+import { getFollowingAfterScroll, isScrollUpKey } from './follow';
 
 interface LogViewProps {
   /**
-   * The log text. It renders as a single `<pre>`, so a text of about 1 MiB stays cheap to update.
+   * The log text. It renders as a single `<pre>` with no element per line, so a text of about 1 MiB stays one text node.
    */
   text: string;
   /**
@@ -72,19 +72,39 @@ export const MntLogView = ({
     onFollowChange?.(next);
   };
 
+  const hasNotice = Boolean(truncatedNotice);
+
   // Runs before paint so a growing log never flashes at its old scroll position.
-  // `text` is a dependency because every new text moves the bottom.
+  // `text`, `wrap` and `hasNotice` are dependencies because each one moves the bottom.
   useLayoutEffect(() => {
     if (following && textRef.current) {
       textRef.current.scrollTop = textRef.current.scrollHeight;
     }
-  }, [following, text]);
+  }, [following, text, wrap, hasNotice]);
+
+  const stopFollowing = () => {
+    if (following) {
+      setFollowing(false);
+    }
+  };
+
+  // A scroll event can arrive after a text update has already pinned the view back to the bottom,
+  // so wheel and keyboard intent stop following before the position is read.
+  const handleWheel = (event: React.WheelEvent<HTMLPreElement>) => {
+    if (event.deltaY < 0) {
+      stopFollowing();
+    }
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLPreElement>) => {
+    if (isScrollUpKey(event.key)) {
+      stopFollowing();
+    }
+  };
 
   const handleScroll = (event: React.UIEvent<HTMLPreElement>) => {
-    const nextFollowing = getFollowingAfterScroll(following, event.currentTarget);
-
-    if (nextFollowing !== following) {
-      setFollowing(nextFollowing);
+    if (!getFollowingAfterScroll(following, event.currentTarget)) {
+      stopFollowing();
     }
   };
 
@@ -96,7 +116,7 @@ export const MntLogView = ({
 
   return (
     <StyledLogView {...props}>
-      {Boolean(truncatedNotice) && <div className='mnt-log-view-notice'>{truncatedNotice}</div>}
+      {hasNotice && <div className='mnt-log-view-notice'>{truncatedNotice}</div>}
       <StyledLogText
         ref={textRef}
         className={wrap ? 'mnt-log-view-text-wrap' : undefined}
@@ -104,6 +124,8 @@ export const MntLogView = ({
         tabIndex={0}
         aria-label={ariaLabel}
         onScroll={handleScroll}
+        onWheel={handleWheel}
+        onKeyDown={handleKeyDown}
       >
         {text}
       </StyledLogText>
