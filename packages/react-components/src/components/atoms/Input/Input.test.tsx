@@ -23,13 +23,17 @@ describe('MntInput', () => {
     expect(screen.getByRole('button', { name: 'Clear' })).toBeTruthy();
   });
 
-  it('marks an error status invalid and describes the input by its caption', () => {
-    render(<MntInput label='Name' status='error' caption='Too long' />);
+  it('marks an error status invalid unless the caller says otherwise, described by the caption', () => {
+    const { rerender } = render(<MntInput label='Name' status='error' caption='Too long' />);
 
     const input = screen.getByRole('textbox', { name: 'Name' });
 
     expect(input.getAttribute('aria-invalid')).toBe('true');
     expect(getDescriptions(input)).toEqual(['Too long']);
+
+    rerender(<MntInput label='Name' status='error' caption='Too long' aria-invalid={false} />);
+
+    expect(input.getAttribute('aria-invalid')).toBe('false');
   });
 
   it('adds a late caption to a live region that is already mounted, so it is announced', () => {
