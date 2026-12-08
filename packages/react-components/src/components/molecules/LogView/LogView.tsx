@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import mnt from 'react-mnt';
 import { MntButton } from '../../atoms/Button';
 
@@ -82,6 +82,21 @@ export const MntLogView = ({
     }
   }, [following, text, wrap, hasNotice]);
 
+  // A resize moves the bottom without changing any prop.
+  useEffect(() => {
+    const element = textRef.current;
+    if (!following || !element || typeof ResizeObserver === 'undefined') {
+      return;
+    }
+
+    const observer = new ResizeObserver(() => {
+      element.scrollTop = element.scrollHeight;
+    });
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, [following]);
+
   const stopFollowing = () => {
     if (following) {
       setFollowing(false);
@@ -129,8 +144,9 @@ export const MntLogView = ({
       >
         {text}
       </StyledLogText>
+      {/* Solid, because the button floats over log text that a translucent fill would let through. */}
       {!following && (
-        <MntButton size='s' className='mnt-log-view-jump' onClick={handleJumpToEnd}>
+        <MntButton size='s' variant='solid' className='mnt-log-view-jump' onClick={handleJumpToEnd}>
           {jumpToEndLabel}
         </MntButton>
       )}

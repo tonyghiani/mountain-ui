@@ -42,6 +42,10 @@ function renderLog(props: Partial<React.ComponentProps<typeof MntLogView>> = {})
 }
 
 describe('MntLogView', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
   it('stays at the bottom when a shorter text replaces the old one while following', () => {
     const { log, rerender, onFollowChange } = renderLog();
 
@@ -77,5 +81,45 @@ describe('MntLogView', () => {
     expect(document.activeElement).toBe(log);
     expect(log.scrollTop).toBe(900);
     expect(screen.queryByRole('button', { name: 'Jump to end' })).toBeNull();
+  });
+
+  it('returns to the bottom on a container resize only while following', () => {
+    // Like the real observer, the stub only reports resizes of an element it is still observing.
+    const observed = new Map<Element, () => void>();
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(private callback: () => void) {}
+        observe(element: Element) {
+          observed.set(element, this.callback);
+        }
+        disconnect() {
+          observed.clear();
+        }
+      }
+    );
+    const { log } = renderLog();
+    // A shorter container leaves scrollTop where it was, away from the new bottom.
+    const resizeAwayFromBottom = () => {
+      log.scrollTop = 500;
+      observed.get(log)?.();
+    };
+
+    resizeAwayFromBottom();
+
+    expect(log.scrollTop).toBe(900);
+
+    fireEvent.wheel(log, { deltaY: -100 });
+    resizeAwayFromBottom();
+
+    expect(log.scrollTop).toBe(500);
+  });
+
+  it('renders where ResizeObserver does not exist', () => {
+    vi.stubGlobal('ResizeObserver', undefined);
+
+    const { log } = renderLog();
+
+    expect(log.textContent).toBe(lines(100));
   });
 });
