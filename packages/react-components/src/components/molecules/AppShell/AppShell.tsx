@@ -63,8 +63,8 @@ export const MntAppShell = ({
       <a href={`#${mainId}`} className='mnt-app-shell-skip-link' onClick={handleSkip}>
         {skipLinkLabel}
       </a>
-      {header && <header className='mnt-app-shell-header'>{header}</header>}
-      {navigation && (
+      {Boolean(header) && <header className='mnt-app-shell-header'>{header}</header>}
+      {Boolean(navigation) && (
         <nav className='mnt-app-shell-nav' aria-label={navigationLabel}>
           {navigation}
         </nav>
@@ -72,7 +72,7 @@ export const MntAppShell = ({
       <main id={mainId} ref={mainRef} tabIndex={-1} className='mnt-app-shell-main'>
         {children}
       </main>
-      {footer && <footer className='mnt-app-shell-footer'>{footer}</footer>}
+      {Boolean(footer) && <footer className='mnt-app-shell-footer'>{footer}</footer>}
     </StyledAppShell>
   );
 };

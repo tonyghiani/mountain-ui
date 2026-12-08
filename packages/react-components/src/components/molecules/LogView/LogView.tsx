@@ -96,7 +96,7 @@ export const MntLogView = ({
 
   return (
     <StyledLogView {...props}>
-      {truncatedNotice && <div className='mnt-log-view-notice'>{truncatedNotice}</div>}
+      {Boolean(truncatedNotice) && <div className='mnt-log-view-notice'>{truncatedNotice}</div>}
       <StyledLogText
         ref={textRef}
         className={wrap ? 'mnt-log-view-text-wrap' : undefined}
