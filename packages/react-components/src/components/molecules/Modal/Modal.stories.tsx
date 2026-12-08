@@ -1,7 +1,7 @@
 import React from 'react';
 import { useBoolean } from '@mountain-ui/react-hooks';
 import { Meta, StoryObj } from '@storybook/react';
-import { MntButton } from 'src/components/atoms';
+import { MntButton } from '../../atoms/Button';
 
 import { MntModal } from './Modal';
 
@@ -15,14 +15,14 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Main: Story = {
-  args: {},
-  render: () => {
+  args: { 'aria-label': 'Lorem ipsum' },
+  render: args => {
     const [isOpen, { on, off }] = useBoolean();
 
     return (
       <>
         <MntButton onClick={on}>Open modal!</MntButton>
-        <MntModal isOpen={isOpen} onClose={off}>
+        <MntModal {...args} isOpen={isOpen} onClose={off}>
           Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has
           been the industry&apos;s standard dummy text ever since the 1500s, when an unknown printer
           took a galley of type and scrambled it to make a type specimen book. It has survived not

@@ -1,7 +1,6 @@
 import React, { useEffect, useId, useRef } from 'react';
 
 import { MntButton } from '../../atoms/Button';
-import { MntSpinner } from '../../atoms/Spinner';
 import { MntModal, MntModalProps } from '../Modal';
 
 export type MntConfirmDialogColor = 'primary' | 'danger';
@@ -45,8 +44,6 @@ export interface MntConfirmDialogProps extends Omit<
 /**
  * ConfirmDialog component to ask for confirmation before an action, built on MntModal.
  * Focus starts on the cancel button; Escape and a click on the overlay cancel.
- * Mount it with `isOpen` false and set it to true to open it: MntModal does not open a dialog
- * that mounts already open.
  */
 export const MntConfirmDialog = ({
   isOpen,
@@ -65,7 +62,7 @@ export const MntConfirmDialog = ({
   const cancelButtonRef = useRef<HTMLButtonElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
 
-  // MntModal opens the native dialog during render, which focuses its close button first.
+  // Opening the native dialog focuses its first control, the close button.
   useEffect(() => {
     if (isOpen) cancelButtonRef.current?.focus();
   }, [isOpen]);
@@ -75,24 +72,14 @@ export const MntConfirmDialog = ({
     if (isConfirming) titleRef.current?.focus();
   }, [isConfirming]);
 
-  // MntModal listens to Escape on the whole page, even while closed.
   const handleClose = () => {
-    if (isOpen && !isConfirming) onCancel();
+    if (!isConfirming) onCancel();
   };
 
   return (
     <MntModal
       isOpen={isOpen}
       onClose={handleClose}
-      // A native modal dialog closes on Escape by itself, behind React's back. Preventing the
-      // keydown stops that close request; MntModal's page-wide Escape listener decides instead.
-      // Chromium ignores preventDefault on a repeated cancel event, so the keydown is the guard.
-      onKeyDown={event => {
-        if (event.key === 'Escape') {
-          event.preventDefault();
-        }
-      }}
-      onCancel={event => event.preventDefault()}
       role='alertdialog'
       aria-labelledby={titleId}
       aria-describedby={messageId}
@@ -114,14 +101,7 @@ export const MntConfirmDialog = ({
         >
           {cancelLabel}
         </MntButton>
-        <MntButton
-          variant='solid'
-          color={color}
-          disabled={isConfirming}
-          aria-busy={isConfirming || undefined}
-          leftIcon={isConfirming ? <MntSpinner size='s' aria-hidden='true' /> : undefined}
-          onClick={onConfirm}
-        >
+        <MntButton variant='solid' color={color} isLoading={isConfirming} onClick={onConfirm}>
           {confirmLabel}
         </MntButton>
       </div>
