@@ -9,6 +9,20 @@ const CheckboxInput = mnt('input')`
   mnt-checkbox-input
 `;
 
+/**
+ * Syncs the checkbox's mixed state, which the DOM exposes only as a property, not an attribute.
+ */
+function useIndeterminate(
+  inputRef: React.RefObject<HTMLInputElement | null>,
+  indeterminate: boolean
+) {
+  useEffect(() => {
+    if (inputRef.current) {
+      inputRef.current.indeterminate = indeterminate;
+    }
+  }, [inputRef, indeterminate]);
+}
+
 export interface MntCheckboxProps extends Omit<React.ComponentPropsWithoutRef<'input'>, 'type'> {
   /**
    * Shows the mixed state, for a checkbox that stands for a partly checked group.
@@ -46,11 +60,7 @@ export const MntCheckbox = forwardRef<HTMLInputElement, MntCheckboxProps>(
 
     useImperativeHandle(ref, () => inputRef.current as HTMLInputElement, []);
 
-    useEffect(() => {
-      if (inputRef.current) {
-        inputRef.current.indeterminate = indeterminate;
-      }
-    }, [indeterminate]);
+    useIndeterminate(inputRef, indeterminate);
 
     return (
       <CheckboxLabel className={containerClassName} data-testid={dataTestId}>

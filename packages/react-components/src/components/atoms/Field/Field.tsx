@@ -31,6 +31,7 @@ export interface MntFieldProps extends Omit<React.ComponentPropsWithoutRef<'div'
   /**
    * The one control this field labels, such as `MntInput`, `MntTextarea` or `MntSelect`.
    * It must pass `id`, `aria-describedby`, `aria-invalid` and `required` on to its form element.
+   * `MntCheckbox` carries its own label, so it does not go in a field.
    */
   children: React.ReactElement<MntFieldControlProps>;
   /**

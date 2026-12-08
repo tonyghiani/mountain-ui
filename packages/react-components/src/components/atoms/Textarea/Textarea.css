@@ -1,5 +1,5 @@
 @layer components {
   .mnt-textarea {
-    @apply block w-full min-h-11 resize-y rounded-lg border-0 bg-(--bg-input) text-dark font-medium shadow-input transition duration-200 placeholder:font-normal placeholder:text-gray-400 focus:shadow-input-focus focus:[--text-input:var(--color-blue-500)] focus:[--bg-input:var(--color-blue-50)] disabled:cursor-not-allowed disabled:opacity-60;
+    @apply block w-full min-h-11 resize-y rounded-lg border-0 bg-(--bg-input) text-dark font-medium shadow-input transition duration-200 placeholder:font-normal placeholder:text-gray-400 focus:shadow-input-focus focus:[--text-input:var(--color-blue-500)] focus:[--bg-input:var(--color-blue-50)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-transparent disabled:cursor-not-allowed disabled:opacity-60;
   }
 }
