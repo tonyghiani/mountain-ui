@@ -1,0 +1,29 @@
+@layer components {
+  .mnt-app-shell {
+    @apply relative grid h-dvh grid-cols-[auto_minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto];
+  }
+  .mnt-app-shell-skip-link {
+    @apply absolute start-2 top-2 z-50 -translate-y-[200%] rounded-md bg-light px-3 py-2 shadow-md focus:translate-y-0;
+  }
+  .mnt-app-shell-header {
+    @apply col-span-full row-start-1 border-b border-gray-200;
+  }
+  .mnt-app-shell-nav {
+    @apply col-start-1 row-start-2 flex w-60 flex-col gap-1 overflow-y-auto border-e border-gray-200 p-3 mnt-scrollbar;
+  }
+  .mnt-app-shell-main {
+    @apply col-start-2 row-start-2 overflow-auto outline-none mnt-scrollbar;
+  }
+  .mnt-app-shell-footer {
+    @apply col-span-full row-start-3 border-t border-gray-200;
+  }
+  .mnt-app-shell-nav-item {
+    @apply flex w-full items-center justify-between gap-2 rounded-md px-3 py-2 text-start text-secondaryBody text-(--c-text-primary) no-underline hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-blue-500;
+  }
+  .mnt-app-shell-nav-item[aria-current='page'] {
+    @apply bg-gray-200 font-semibold;
+  }
+  .mnt-app-shell-nav-badge {
+    @apply min-w-5 rounded-full bg-gray-300 px-1.5 text-center text-caption;
+  }
+}
