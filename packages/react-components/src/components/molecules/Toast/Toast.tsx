@@ -98,10 +98,12 @@ export const MntToastProvider = ({
   const idPrefix = useId();
   const toastCount = useRef(0);
 
+  // Stable so each toast's timer effect does not restart when the provider re-renders.
   const dismiss = useCallback((id: string) => {
     setToasts(current => current.filter(toast => toast.id !== id));
   }, []);
 
+  // Stable so the context value below stays stable.
   const show = useCallback(
     (options: MntToastOptions) => {
       toastCount.current += 1;
@@ -114,6 +116,7 @@ export const MntToastProvider = ({
     [idPrefix]
   );
 
+  // Stable so consumers of useMntToast do not re-render when the toast list changes.
   const api = useMemo(() => ({ show, dismiss }), [show, dismiss]);
 
   return (
@@ -152,7 +155,9 @@ const Toast = ({
   // Hover and focus pause it so there is time to read the toast or reach its dismiss button;
   // leaving restarts the full duration.
   useEffect(() => {
-    if (durationMs === null || isPaused) return;
+    if (durationMs === null || isPaused) {
+      return;
+    }
 
     const timeout = setTimeout(() => onDismiss(id), durationMs);
 
@@ -173,7 +178,7 @@ const Toast = ({
     >
       <div className='mnt-toast-body'>
         <p className='mnt-toast-title'>{title}</p>
-        {message && <p className='mnt-toast-message'>{message}</p>}
+        {!!message && <p className='mnt-toast-message'>{message}</p>}
       </div>
       <MntIconButton
         variant='text'

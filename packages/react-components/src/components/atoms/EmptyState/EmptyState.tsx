@@ -38,14 +38,14 @@ export const MntEmptyState = ({
   ...props
 }: MntEmptyStateProps) => (
   <EmptyStateContainer {...props}>
-    {icon && (
+    {!!icon && (
       <div className='mnt-empty-state-icon' aria-hidden='true'>
         {icon}
       </div>
     )}
     <p className='mnt-empty-state-title'>{title}</p>
-    {description && <p className='mnt-empty-state-description'>{description}</p>}
-    {action && <div className='mnt-empty-state-action'>{action}</div>}
+    {!!description && <p className='mnt-empty-state-description'>{description}</p>}
+    {!!action && <div className='mnt-empty-state-action'>{action}</div>}
   </EmptyStateContainer>
 );
 

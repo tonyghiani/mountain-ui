@@ -18,9 +18,9 @@ describe('MntToastProvider', () => {
     const { result } = renderToastHook();
 
     act(() => {
-      for (let index = 1; index <= 6; index++) {
-        result.current.show({ title: `Toast ${index}`, durationMs: null });
-      }
+      ['1', '2', '3', '4', '5', '6'].forEach(index =>
+        result.current.show({ title: `Toast ${index}`, durationMs: null })
+      );
     });
 
     expect(screen.queryByText('Toast 1')).not.toBeInTheDocument();

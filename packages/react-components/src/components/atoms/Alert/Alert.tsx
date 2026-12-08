@@ -69,10 +69,10 @@ export const MntAlert = ({
     <AlertContainer role={role} color={color} {...props}>
       <div className='mnt-alert-body'>
         <p className='mnt-alert-title'>{title}</p>
-        {children && <div>{children}</div>}
-        {actions && <div className='mnt-alert-actions'>{actions}</div>}
+        {!!children && <div>{children}</div>}
+        {!!actions && <div className='mnt-alert-actions'>{actions}</div>}
       </div>
-      {onDismiss && (
+      {!!onDismiss && (
         <MntIconButton
           variant='text'
           size='s'
