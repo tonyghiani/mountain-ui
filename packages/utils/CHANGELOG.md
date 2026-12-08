@@ -40,6 +40,18 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 - **utils:** 🎸 add hasWindow utility ([0306407](https://github.com/tonyghiani/mountain-ui/commit/030640761f1f0138ed80cc9a526397b02f36f878))
 
+## 1.1.0
+
+### Minor Changes
+
+- [#28](https://github.com/tonyghiani/mountain-ui/pull/28) [`03f1ac1`](https://github.com/tonyghiani/mountain-ui/commit/03f1ac175bfb034eaa4d61d9f8433782845d3aac) Thanks [@tonyghiani](https://github.com/tonyghiani)! - Add two hooks and three formatters.
+
+  - `useEventSource` subscribes to a server-sent events stream, parses each event's data as JSON, and reconnects with backoff after the stream closes, passing `cursor=<lastEventId>` so the server can replay missed events.
+  - `useClipboard` copies text with the Clipboard API and exposes `isCopied`, which resets after a delay, and `error` when the copy fails.
+  - `formatRelativeTime` formats a date relative to now ("3 minutes ago", "in 2 hours", "just now").
+  - `formatDuration` formats milliseconds as "45s", "3m 05s", "1h 02m" or "2d 4h".
+  - `truncateMiddle` shortens a string to a maximum length with "…" in the middle.
+
 # 0.2.0 (2021-04-23)
 
 ### Features

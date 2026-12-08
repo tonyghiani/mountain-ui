@@ -288,6 +288,34 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 - **react-hooks:** 🐛 remove log ([454e846](https://github.com/tonyghiani/mountain-ui/commit/454e846991f6d835cb3244aa2be772fd4bdcf0d2))
 
+## 2.0.0
+
+### Major Changes
+
+- [#28](https://github.com/tonyghiani/mountain-ui/pull/28) [`8120f60`](https://github.com/tonyghiani/mountain-ui/commit/8120f60bf942807bb562a76f79450774a1a72e76) Thanks [@tonyghiani](https://github.com/tonyghiani)! - Require React 19. The `react` and `react-dom` peer ranges move from `>=17` to `>=19`.
+
+### Minor Changes
+
+- [#28](https://github.com/tonyghiani/mountain-ui/pull/28) [`03f1ac1`](https://github.com/tonyghiani/mountain-ui/commit/03f1ac175bfb034eaa4d61d9f8433782845d3aac) Thanks [@tonyghiani](https://github.com/tonyghiani)! - Add two hooks and three formatters.
+
+  - `useEventSource` subscribes to a server-sent events stream, parses each event's data as JSON, and reconnects with backoff after the stream closes, passing `cursor=<lastEventId>` so the server can replay missed events.
+  - `useClipboard` copies text with the Clipboard API and exposes `isCopied`, which resets after a delay, and `error` when the copy fails.
+  - `formatRelativeTime` formats a date relative to now ("3 minutes ago", "in 2 hours", "just now").
+  - `formatDuration` formats milliseconds as "45s", "3m 05s", "1h 02m" or "2d 4h".
+  - `truncateMiddle` shortens a string to a maximum length with "…" in the middle.
+
+### Patch Changes
+
+- [#28](https://github.com/tonyghiani/mountain-ui/pull/28) [`5a44f58`](https://github.com/tonyghiani/mountain-ui/commit/5a44f58fd741e57901efa2a8c04e239fc2947d84) Thanks [@tonyghiani](https://github.com/tonyghiani)! - Fix `useDarkMode` and the published hook types.
+
+  - `useDarkMode` follows the system preference until its setter is called, and stores only that explicit choice. A system change no longer overrides it. A value stored by an earlier version still counts as a choice, including one it wrote on its own after a system change or with the hook mounted twice; remove the storage key to follow the system again.
+  - `useDarkMode` returns the typed tuple `[boolean, (isDark: boolean) => void]` and removes its media query listener on unmount.
+  - `useLocalStorage` no longer writes `"undefined"` for a key that has no value and no initial value.
+  - The published type of `useKeyDown` no longer imports `ts-key-enum`.
+
+- Updated dependencies [[`03f1ac1`](https://github.com/tonyghiani/mountain-ui/commit/03f1ac175bfb034eaa4d61d9f8433782845d3aac)]:
+  - @mountain-ui/utils@1.1.0
+
 # 0.1.0 (2021-05-13)
 
 ### Features

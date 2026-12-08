@@ -329,6 +329,90 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 - **react-components:** 🐛 pass letter-spacing ([834ef9c](https://github.com/tonyghiani/mountain-ui/commit/834ef9c80240113392add2c8fbf441fd4e565584))
 
+## 2.0.0
+
+### Major Changes
+
+- [#28](https://github.com/tonyghiani/mountain-ui/pull/28) [`8120f60`](https://github.com/tonyghiani/mountain-ui/commit/8120f60bf942807bb562a76f79450774a1a72e76) Thanks [@tonyghiani](https://github.com/tonyghiani)! - Require React 19. The `react` and `react-dom` peer ranges move from `>=17` to `>=19`.
+
+- [#28](https://github.com/tonyghiani/mountain-ui/pull/28) [`c55373c`](https://github.com/tonyghiani/mountain-ui/commit/c55373c98db6f50204f1f10b2bcb91288d351b89) Thanks [@tonyghiani](https://github.com/tonyghiani)! - Move to Tailwind CSS 4 with a CSS entry point.
+
+  `@mountain-ui/react-components` now ships its theme tokens and component classes in `styles.css`, and `withMntConfig` is gone. `@mountain-ui/icons` now needs Tailwind CSS 4 as well. `@mountain-ui/doc-tools` moves to `react-mnt` 1.2.
+
+  To migrate:
+
+  1. Upgrade to Tailwind CSS 4.
+  2. Remove `withMntConfig` from your `tailwind.config.*`, and delete the file if it only wrapped `withMntConfig`.
+  3. Import the styles right after Tailwind in your main CSS file:
+
+     ```css
+     @import 'tailwindcss';
+     @import '@mountain-ui/react-components/styles.css';
+     ```
+
+### Minor Changes
+
+- [#28](https://github.com/tonyghiani/mountain-ui/pull/28) [`2764d25`](https://github.com/tonyghiani/mountain-ui/commit/2764d2511262867eb3c2aa7ed5f77d620994fbef) Thanks [@tonyghiani](https://github.com/tonyghiani)! - Add `MntAppShell` and `MntLogView`.
+
+  `MntAppShell` lays out a page with `header`, `navigation`, `footer` and main content landmarks, a "Skip to content" link, and a scrolling main area. `MntAppShell.NavItem` renders a link or a button with `isActive` and an optional `badge` count.
+
+  `MntLogView` renders a large log text in one `<pre>` and follows its end as it grows. Scrolling up stops following and "Jump to end" resumes it; `isFollowing` and `onFollowChange` make it controlled.
+
+- [#28](https://github.com/tonyghiani/mountain-ui/pull/28) [`a8114ec`](https://github.com/tonyghiani/mountain-ui/commit/a8114ec17bad008e67827216776f76498caf78d9) Thanks [@tonyghiani](https://github.com/tonyghiani)! - Add data display components and states.
+
+  - `MntTable` renders rows in semantic table markup, with typed columns, a loading state that keeps existing rows, an empty state, keyboard-activated rows and a required caption.
+  - `MntDescriptionList` renders term and description pairs in a stacked or a two-column layout.
+  - `MntTag` gets the `neutral`, `info` and `danger` statuses. `error` stays and matches `danger`.
+  - `MntButton` and `MntIconButton` get `isLoading`, which shows a spinner, sets `aria-busy` and disables the button without changing its width.
+
+- [#28](https://github.com/tonyghiani/mountain-ui/pull/28) [`847db7c`](https://github.com/tonyghiani/mountain-ui/commit/847db7c8397c30338c86a654ad9f98db072b645e) Thanks [@tonyghiani](https://github.com/tonyghiani)! - Add feedback and overlay components: `MntAlert`, `MntSpinner`, `MntEmptyState`, `MntConfirmDialog`, and toasts with `MntToastProvider` and `useMntToast`.
+
+- [#28](https://github.com/tonyghiani/mountain-ui/pull/28) [`b1507d2`](https://github.com/tonyghiani/mountain-ui/commit/b1507d2c2dfc557c5825964839a11a2017b7b8ba) Thanks [@tonyghiani](https://github.com/tonyghiani)! - Add form controls: `MntTextarea`, `MntSelect` and `MntCheckbox` on native elements with the `MntInput` look, and `MntField`, which labels one control and links it to a hint and an error through `aria-describedby` and `aria-invalid`.
+
+### Patch Changes
+
+- [#28](https://github.com/tonyghiani/mountain-ui/pull/28) [`35a4822`](https://github.com/tonyghiani/mountain-ui/commit/35a482207347b72e9969993473b7f95453d9ca26) Thanks [@tonyghiani](https://github.com/tonyghiani)! - Make buttons, tags, tables and accordions usable with a keyboard and a screen reader.
+
+  - `styles.css` no longer sets `outline: none` on every `input`, `button`, `select` and `textarea`. Your own native controls show the browser's focus ring again.
+  - `MntButton` and `MntIconButton` show an outline on keyboard focus, and keep their accessible name while loading.
+  - `MntAccordion.Summary` is a `<button>` with `aria-expanded` and `aria-controls`, so don't put headings or other interactive elements inside it; wrap it in a heading instead. Its props are now button props. An `onClick` on the accordion or the summary runs along with the toggle instead of replacing it; to keep the accordion from toggling, control it with `expanded`.
+  - A collapsed `MntAccordion.Detail` is `inert`. An expanded one has `height: auto`, so content that grows or reflows is no longer clipped; the open and close animation now needs `interpolate-size` support in the browser. A `style` on the detail merges with the height instead of replacing it. An expanded detail has 4px of padding, so focus rings inside it are not clipped; a padding class of yours replaces it.
+  - A disabled `solid` button has dark text, and an `aria-busy` you pass to a button is no longer dropped.
+  - `MntTag` renders a button when it has `onClick`, accepts a `statusLabel` for screen readers, and has darker colours so its text reaches 4.5:1.
+  - `MntTable` no longer calls `onRowClick` for clicks on a button, link or form control inside a row.
+  - `MntHeading` renders an `<h1>` when it has no `variant`.
+
+- [#28](https://github.com/tonyghiani/mountain-ui/pull/28) [`a64dee1`](https://github.com/tonyghiani/mountain-ui/commit/a64dee1a267bbb0e56432c032bff65b829aa24e3) Thanks [@tonyghiani](https://github.com/tonyghiani)! - Fix `MntInput` accessibility. The field has a boundary and shows focus in forced-colours mode, the focus indicator gains a 1px outer ring, adornment `children` are no longer inside the `<label>`, the label is linked to the input even without an `id`, and `status='error'` sets `aria-invalid`. The `caption` describes the input and sits in a polite live region, so the `<p>` is now always rendered. Sizes `m` and `l` apply the body text size, and a disabled input looks disabled.
+
+  The placeholder, focus, success and warning colours are darker to reach 4.5:1 contrast. `MntTextarea` and `MntSelect` share the success and warning colours.
+
+- [#28](https://github.com/tonyghiani/mountain-ui/pull/28) [`6eec347`](https://github.com/tonyghiani/mountain-ui/commit/6eec347417792d7c7a1afeed22e9d63e82539850) Thanks [@tonyghiani](https://github.com/tonyghiani)! - Fix `MntModal` and `MntConfirmDialog`:
+
+  - `MntModal` opens when mounted with `isOpen` true.
+  - Escape reaches only the modal it is pressed in; closed modals no longer call `onClose`.
+  - `MntModal` requires `aria-label` or `aria-labelledby`; the `mnt-modal` default label is gone.
+  - A `ref` passed to `MntModal` no longer replaces its internal one.
+  - New `closeLabel` prop for the close button.
+  - The confirm button of `MntConfirmDialog` uses `isLoading`.
+  - `MntConfirmDialog` announces `loadingLabel` (default `Loading`) to screen readers while confirming.
+  - The close button is disabled without `onClose`, and while `MntConfirmDialog` is confirming.
+  - `MntModal` reopens if anything but `isOpen` closes it, including a `<form method="dialog">`
+    submit and a `close()` call through the ref.
+
+- [#28](https://github.com/tonyghiani/mountain-ui/pull/28) [`4840c8a`](https://github.com/tonyghiani/mountain-ui/commit/4840c8a8836cc69015583911ab7eb04930dc0de9) Thanks [@tonyghiani](https://github.com/tonyghiani)! - Fix the published types and the accessibility of `MntBreadcrumbs`, `MntCodeBlock` and `MntLogView`.
+
+  The types of `MntGrid` imported a build alias that doesn't exist outside this repository, so they failed to resolve in a consumer's project.
+
+  `MntBreadcrumbs` is named "Breadcrumb" by default, skips `false` and `null` children, and hides the separator from screen readers. The separator is now a `<span class="mnt-breadcrumbs-separator">` instead of a `::before` on the `li`, and the `data-separator` attribute is gone.
+
+  `MntCodeBlock` comments and deleted lines reach 4.5:1. The scrollable code is a named region: `aria-label` and `aria-labelledby` now apply to it instead of the outer `div`.
+
+  `MntLogView` stays at the bottom when its container resizes while following. Its "Jump to end" button is solid, so the log text no longer shows through it. The focus rings of `MntLogView` and `MntCodeBlock` are no longer clipped.
+
+- Updated dependencies [[`5a44f58`](https://github.com/tonyghiani/mountain-ui/commit/5a44f58fd741e57901efa2a8c04e239fc2947d84), [`03f1ac1`](https://github.com/tonyghiani/mountain-ui/commit/03f1ac175bfb034eaa4d61d9f8433782845d3aac), [`8120f60`](https://github.com/tonyghiani/mountain-ui/commit/8120f60bf942807bb562a76f79450774a1a72e76)]:
+  - @mountain-ui/react-hooks@2.0.0
+  - @mountain-ui/utils@1.1.0
+
 # 0.1.0 (2021-04-12)
 
 ### Bug Fixes

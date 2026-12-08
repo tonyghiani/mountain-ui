@@ -178,6 +178,27 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 - **icons:** 🐛 match dep version ([8774e8f](https://github.com/tonyghiani/mountain-ui/commit/8774e8f696890795e3696023df929835f0d48568))
 
+## 2.0.0
+
+### Major Changes
+
+- [#28](https://github.com/tonyghiani/mountain-ui/pull/28) [`8120f60`](https://github.com/tonyghiani/mountain-ui/commit/8120f60bf942807bb562a76f79450774a1a72e76) Thanks [@tonyghiani](https://github.com/tonyghiani)! - Require React 19. The `react` and `react-dom` peer ranges move from `>=17` to `>=19`.
+
+- [#28](https://github.com/tonyghiani/mountain-ui/pull/28) [`c55373c`](https://github.com/tonyghiani/mountain-ui/commit/c55373c98db6f50204f1f10b2bcb91288d351b89) Thanks [@tonyghiani](https://github.com/tonyghiani)! - Move to Tailwind CSS 4 with a CSS entry point.
+
+  `@mountain-ui/react-components` now ships its theme tokens and component classes in `styles.css`, and `withMntConfig` is gone. `@mountain-ui/icons` now needs Tailwind CSS 4 as well. `@mountain-ui/doc-tools` moves to `react-mnt` 1.2.
+
+  To migrate:
+
+  1. Upgrade to Tailwind CSS 4.
+  2. Remove `withMntConfig` from your `tailwind.config.*`, and delete the file if it only wrapped `withMntConfig`.
+  3. Import the styles right after Tailwind in your main CSS file:
+
+     ```css
+     @import 'tailwindcss';
+     @import '@mountain-ui/react-components/styles.css';
+     ```
+
 # 0.1.0 (2021-04-23)
 
 ### Bug Fixes
