@@ -1,6 +1,6 @@
 @layer components {
   .mnt-confirm-dialog-title {
-    @apply text-h5 font-bold text-(--c-text-primary) outline-none;
+    @apply text-h5 font-bold text-(--c-text-primary) outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600;
   }
   .mnt-confirm-dialog-message {
     @apply mt-2 text-body text-(--c-text-secondary);

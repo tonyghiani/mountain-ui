@@ -86,6 +86,7 @@ describe('MntTable', () => {
             <span role='switch' aria-checked='false' tabIndex={0}>
               Watch {peak.name}
             </span>
+            <dialog open>Confirm {peak.name}</dialog>
           </>
         )
       }
@@ -102,6 +103,7 @@ describe('MntTable', () => {
 
     fireEvent.click(screen.getByText('Open Monviso'));
     fireEvent.click(screen.getByText('Watch Monviso'));
+    fireEvent.click(screen.getByText('Confirm Monviso'));
 
     expect(onOpen).toHaveBeenCalledTimes(1);
     expect(onRowClick).not.toHaveBeenCalled();

@@ -48,4 +48,20 @@ describe('MntConfirmDialog', () => {
     expect(screen.getByRole('alertdialog')).toHaveProperty('open', true);
     expect(screen.getByRole('status').textContent).toBe(isConfirming ? 'Loading' : '');
   });
+
+  it('returns focus to cancel when the dialog stays open after confirming', () => {
+    const props = {
+      isOpen: true,
+      title: 'Delete the run?',
+      message: 'This cannot be undone.',
+      confirmLabel: 'Delete',
+      onConfirm: vi.fn(),
+      onCancel: vi.fn()
+    };
+    const { rerender } = render(<MntConfirmDialog {...props} isConfirming />);
+
+    rerender(<MntConfirmDialog {...props} isConfirming={false} />);
+
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Cancel' }));
+  });
 });

@@ -74,8 +74,13 @@ export const MntConfirmDialog = ({
   }, [isOpen]);
 
   // Confirming disables the focused button, which would drop focus out of the dialog.
+  // A dialog that stays open afterwards, say on a failed action, gets focus back on a button.
   useEffect(() => {
-    if (isConfirming) titleRef.current?.focus();
+    if (isConfirming) {
+      titleRef.current?.focus();
+    } else if (document.activeElement === titleRef.current) {
+      cancelButtonRef.current?.focus();
+    }
   }, [isConfirming]);
 
   return (
