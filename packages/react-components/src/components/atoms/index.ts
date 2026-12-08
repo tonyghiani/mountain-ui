@@ -1,3 +1,5 @@
+export * from './Alert';
+
 export * from './Button';
 
 export * from './Checkbox';
@@ -5,6 +7,8 @@ export * from './Checkbox';
 export * from './Code';
 
 export * from './DescriptionList';
+
+export * from './EmptyState';
 
 export * from './Field';
 
@@ -15,6 +19,8 @@ export * from './Layout';
 export * from './List';
 
 export * from './Select';
+
+export * from './Spinner';
 
 export * from './Table';
 

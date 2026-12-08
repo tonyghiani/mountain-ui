@@ -1,0 +1,26 @@
+@layer components {
+  .mnt-alert {
+    @apply flex items-start gap-3 rounded-lg border-s-4 border-solid p-4 text-body;
+  }
+  .mnt-alert-info {
+    @apply border-blue-500 bg-blue-50 text-blue-900;
+  }
+  .mnt-alert-success {
+    @apply border-green-500 bg-green-50 text-green-900;
+  }
+  .mnt-alert-warning {
+    @apply border-yellow-500 bg-yellow-50 text-yellow-900;
+  }
+  .mnt-alert-danger {
+    @apply border-red-500 bg-red-50 text-red-900;
+  }
+  .mnt-alert-body {
+    @apply flex flex-1 flex-col gap-1 min-w-0;
+  }
+  .mnt-alert-title {
+    @apply font-semibold;
+  }
+  .mnt-alert-actions {
+    @apply flex flex-wrap gap-2 mt-2;
+  }
+}

@@ -1,0 +1,11 @@
+@layer components {
+  .mnt-confirm-dialog-title {
+    @apply text-h5 font-bold text-(--c-text-primary) outline-none;
+  }
+  .mnt-confirm-dialog-message {
+    @apply mt-2 text-body text-(--c-text-secondary);
+  }
+  .mnt-confirm-dialog-actions {
+    @apply mt-6 flex flex-wrap justify-end gap-2;
+  }
+}
