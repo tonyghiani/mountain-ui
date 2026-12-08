@@ -46,5 +46,6 @@ describe('MntConfirmDialog', () => {
       isConfirming
     );
     expect(screen.getByRole('alertdialog')).toHaveProperty('open', true);
+    expect(screen.getByRole('status').textContent).toBe(isConfirming ? 'Loading' : '');
   });
 });

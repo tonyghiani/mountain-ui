@@ -10,5 +10,6 @@ Fix `MntModal` and `MntConfirmDialog`:
 - A `ref` passed to `MntModal` no longer replaces its internal one.
 - New `closeLabel` prop for the close button.
 - The confirm button of `MntConfirmDialog` uses `isLoading`.
+- `MntConfirmDialog` announces `loadingLabel` (default `Loading`) to screen readers while confirming.
 - The close button is disabled without `onClose`, and while `MntConfirmDialog` is confirming.
 - `MntModal` reopens if the browser closes it while `isOpen` is still true.

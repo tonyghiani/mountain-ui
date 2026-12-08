@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useRef } from 'react';
 
 import { MntButton } from '../../atoms/Button';
+import { MntVisuallyHidden } from '../../atoms/VisuallyHidden';
 import { MntModal, MntModalProps } from '../Modal';
 
 export type MntConfirmDialogColor = 'primary' | 'danger';
@@ -37,6 +38,10 @@ export interface MntConfirmDialogProps extends Omit<
    * Shows the confirm button as loading and disables both buttons, the close button, Escape and the overlay
    */
   isConfirming?: boolean;
+  /**
+   * Announced to screen readers while confirming
+   */
+  loadingLabel?: string;
   onConfirm: () => void;
   onCancel: () => void;
 }
@@ -53,6 +58,7 @@ export const MntConfirmDialog = ({
   cancelLabel = 'Cancel',
   color = 'primary',
   isConfirming = false,
+  loadingLabel = 'Loading',
   onConfirm,
   onCancel,
   ...props
@@ -101,6 +107,8 @@ export const MntConfirmDialog = ({
           {confirmLabel}
         </MntButton>
       </div>
+      {/* Mounted while idle too: a live region added already filled is often not announced. */}
+      <MntVisuallyHidden role='status'>{isConfirming && loadingLabel}</MntVisuallyHidden>
     </MntModal>
   );
 };

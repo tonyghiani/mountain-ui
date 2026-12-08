@@ -119,11 +119,14 @@ export const MntModal = ({
   );
 };
 
-type AccessibleName =
+type TAccessibleName =
   | { 'aria-label': string; 'aria-labelledby'?: string }
   | { 'aria-label'?: string; 'aria-labelledby': string };
 
-export type MntModalProps = React.ComponentPropsWithRef<typeof StyledDialog> & AccessibleName;
+/**
+ * Props of MntModal: those of the dialog element, with `aria-label` or `aria-labelledby` required.
+ */
+export type MntModalProps = React.ComponentPropsWithRef<typeof StyledDialog> & TAccessibleName;
 
 MntModal.displayName = 'MntModal';
 
