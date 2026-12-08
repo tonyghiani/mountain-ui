@@ -5,6 +5,26 @@ settings:
   excludeLinksFromLockfile: false
 
 catalogs:
+  react:
+    '@types/react':
+      specifier: ^19.0.0
+      version: 19.3.3
+    '@types/react-dom':
+      specifier: ^19.0.0
+      version: 19.3.0
+    react:
+      specifier: ^19.0.0
+      version: 19.3.1
+    react-dom:
+      specifier: ^19.0.0
+      version: 19.3.1
+  tailwind:
+    '@tailwindcss/vite':
+      specifier: ^4.1.0
+      version: 4.3.5
+    tailwindcss:
+      specifier: ^4.1.0
+      version: 4.3.5
   tooling:
     typescript:
       specifier: ^5.8.0
@@ -116,11 +136,11 @@ importers:
   packages/icons:
     devDependencies:
       '@mountain-ui/doc-tools':
-        specifier: ^1.0.7
-        version: 1.0.7(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: workspace:^
+        version: link:../doc-tools
       '@mountain-ui/utils':
-        specifier: ^1.0.4
-        version: 1.0.4
+        specifier: workspace:^
+        version: link:../utils
       '@storybook/addon-a11y':
         specifier: ^11.0.2
         version: 11.0.2(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
@@ -170,11 +190,11 @@ importers:
   packages/react-components:
     dependencies:
       '@mountain-ui/react-hooks':
-        specifier: ^1.1.0
-        version: 1.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: workspace:^
+        version: link:../react-hooks
       '@mountain-ui/utils':
-        specifier: ^1.0.4
-        version: 1.0.4
+        specifier: workspace:^
+        version: link:../utils
       prism-react-renderer:
         specifier: 2.4.0
         version: 2.4.0(react@19.3.1)
@@ -243,12 +263,12 @@ importers:
   packages/react-hooks:
     dependencies:
       '@mountain-ui/utils':
-        specifier: ^1.0.4
-        version: 1.0.4
+        specifier: workspace:^
+        version: link:../utils
     devDependencies:
       '@mountain-ui/doc-tools':
-        specifier: ^1.0.7
-        version: 1.0.7(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: workspace:^
+        version: link:../doc-tools
       '@storybook/addon-a11y':
         specifier: ^11.0.2
         version: 11.0.2(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
@@ -1130,21 +1150,6 @@ packages:
     peerDependencies:
       '@types/react': '>=16'
       react: '>=16'
-
-  '@mountain-ui/doc-tools@1.0.7':
-    resolution: {integrity: sha512-WqmQtyrHmdT/P8JUQGaCACkcPEn8XsteIy4Kglet5e8xJU6GsmXVMr0pWrYZ8umS9n5ifuyDw4enRZIxMmFXqg==}
-    peerDependencies:
-      react: '>=17'
-      react-dom: '>=17'
-
-  '@mountain-ui/react-hooks@1.1.0':
-    resolution: {integrity: sha512-6S9yCZbWSo0QsKqAip8RXfl3V+cYaxtxt+18ukofH0XkWJePdFsV5SeRf0OoKZFDIL8toB2c9mXZfC6tWhabGA==}
-    peerDependencies:
-      react: '>=17'
-      react-dom: '>=17'
-
-  '@mountain-ui/utils@1.0.4':
-    resolution: {integrity: sha512-7aYNawbZRTisYu4zkv0bhROegiSiI9j5SUGLjB4aPWbR0/9KVvdWlRAnJV3ZAT7zMS5aJHLkfIvHbbli6dR1ng==}
 
   '@napi-rs/wasm-runtime@0.2.4':
     resolution: {integrity: sha512-9zESzOO5aDByvhIAsOy9TbpZ0Ur2AJbUI7UT73kcUTS2mxAMHOBaa1st/jAymNoCtvrit99kkzT1FZuXVcgfIQ==}
@@ -5659,12 +5664,6 @@ packages:
   react-is@19.3.1:
     resolution: {integrity: sha512-RRieF6IyxQBkcK6pP8xOHprLTPW6QjRkbGdImtqNme+/hYVwCZkLQLdlZGOhUqXwkS9IEynaGvPJtv6XB/cz0Q==}
 
-  react-mnt@1.1.8:
-    resolution: {integrity: sha512-T6f54RewUff1SUANVqYT4aCC/MOd/w78GVXD/xZWAGKHX6HKUJfibrA74+vTIk/6HN0Fga4jbKhiNpyLE5iXVw==}
-    peerDependencies:
-      react: '>=17'
-      react-dom: '>=17'
-
   react-mnt@1.2.0:
     resolution: {integrity: sha512-aO/p0Qxr2sZkLfo6N2XoEco4J8RZWJTjz+5ul4J75qdsBhThoW4RLptfNUjOEoZKHQgT/aagJ14i34uoZx4sKw==}
     peerDependencies:
@@ -7716,22 +7715,6 @@ snapshots:
       '@types/mdx': 2.0.14
       '@types/react': 19.3.3
       react: 19.3.1
-
-  '@mountain-ui/doc-tools@1.0.7(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-      react-mnt: 1.1.8(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-
-  '@mountain-ui/react-hooks@1.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      '@mountain-ui/utils': 1.0.4
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-
-  '@mountain-ui/utils@1.0.4':
-    dependencies:
-      deepmerge: 4.3.1
 
   '@napi-rs/wasm-runtime@0.2.4':
     dependencies:
@@ -12557,12 +12540,6 @@ snapshots:
   react-is@18.3.1: {}
 
   react-is@19.3.1: {}
-
-  react-mnt@1.1.8(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
-    dependencies:
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-      react-props-check: 1.1.4
 
   react-mnt@1.2.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:

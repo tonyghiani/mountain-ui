@@ -52,8 +52,8 @@
     }
   },
   "devDependencies": {
-    "@mountain-ui/doc-tools": "^1.0.7",
-    "@mountain-ui/utils": "^1.0.4",
+    "@mountain-ui/doc-tools": "workspace:^",
+    "@mountain-ui/utils": "workspace:^",
     "@storybook/addon-a11y": "^11.0.2",
     "@storybook/addon-docs": "^11.0.2",
     "@storybook/addon-links": "^11.0.2",

@@ -62,8 +62,8 @@
     }
   },
   "dependencies": {
-    "@mountain-ui/react-hooks": "^1.1.0",
-    "@mountain-ui/utils": "^1.0.4",
+    "@mountain-ui/react-hooks": "workspace:^",
+    "@mountain-ui/utils": "workspace:^",
     "prism-react-renderer": "2.4.0",
     "react-mnt": "^1.2.0",
     "react-range": "^1.10.0"
