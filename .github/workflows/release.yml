@@ -5,6 +5,11 @@ on:
     branches:
       - master
 
+# Two runs versioning at once would race to push to master.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
   release:
     name: Release
@@ -46,7 +51,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.RELEASE_GITHUB_TOKEN }}
         run: |
           # `changeset version` exits 1 when there is nothing to version.
-          if compgen -G '.changeset/*.md' > /dev/null; then
+          if compgen -G '.changeset/*.md' | grep -qv 'README.md'; then
             pnpm exec changeset version
             git add .changeset 'packages/*/package.json' 'packages/*/CHANGELOG.md'
             git commit -m "chore(release): version packages [skip ci]"
