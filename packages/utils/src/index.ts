@@ -1,5 +1,8 @@
 export { default as debounce } from './debounce';
 export { default as deepMerge } from './deepMerge';
+export { default as formatDuration } from './formatDuration';
+export { default as formatRelativeTime } from './formatRelativeTime';
+export * from './formatRelativeTime';
 export { default as hasWindow } from './hasWindow';
 export { default as isBareObject } from './isBareObject';
 export { default as isFunction } from './isFunction';
@@ -8,3 +11,4 @@ export { default as pipe } from './pipe';
 export { default as sleep } from './sleep';
 export { default as toLowerCaseFirst } from './toLowerCaseFirst';
 export { default as toUpperCaseFirst } from './toUpperCaseFirst';
+export { default as truncateMiddle } from './truncateMiddle';
