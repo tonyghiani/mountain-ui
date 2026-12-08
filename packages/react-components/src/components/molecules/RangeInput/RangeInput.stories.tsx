@@ -34,7 +34,9 @@ export const Main: Story = {
     draggableTrack: false,
     disabled: false,
     rtl: false,
-    direction: Direction.Right
+    direction: Direction.Right,
+    label: 'Value',
+    labelledBy: null
   },
   render: ({ values: initialValues, ...args }) => {
     const [values, setValues] = useState(initialValues);
