@@ -45,9 +45,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.RELEASE_GITHUB_TOKEN }}
         run: |
-          pnpm exec changeset version
-          git add .changeset 'packages/*/package.json' 'packages/*/CHANGELOG.md'
-          if ! git diff --staged --quiet; then
+          # `changeset version` exits 1 when there is nothing to version.
+          if compgen -G '.changeset/*.md' > /dev/null; then
+            pnpm exec changeset version
+            git add .changeset 'packages/*/package.json' 'packages/*/CHANGELOG.md'
             git commit -m "chore(release): version packages [skip ci]"
             git push origin HEAD:master
           fi
