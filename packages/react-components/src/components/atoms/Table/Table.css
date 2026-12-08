@@ -9,12 +9,13 @@
     & td {
       @apply px-4 py-3 border-b border-gray-100;
     }
+
+    & .mnt-table-message {
+      @apply py-8 text-center text-(--c-text-secondary);
+    }
   }
   .mnt-table-caption {
     @apply pb-3 text-start font-medium text-body;
-  }
-  .mnt-table-message {
-    @apply py-8! text-center! text-(--c-text-secondary);
   }
   .mnt-table-row-interactive {
     @apply cursor-pointer transition-colors ease-out duration-150 hover:bg-gray-50 focus-visible:bg-blue-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-600;

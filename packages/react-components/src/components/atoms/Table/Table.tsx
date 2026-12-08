@@ -80,36 +80,32 @@ export function MntTable<Row>({
   ...props
 }: MntTableProps<Row>) {
   const tableClasses = ['mnt-table', className].filter(Boolean).join(' ');
-  const hasRows = rows.length > 0;
 
   const renderBody = () => {
-    if (hasRows) {
+    // Rows already on screen stay visible while more load; aria-busy on the table covers it.
+    if (rows.length > 0) {
       return rows.map(row => (
         <TableRow key={getRowId(row)} row={row} columns={columns} onRowClick={onRowClick} />
       ));
     }
 
-    if (isLoading) {
-      return (
-        <tr>
-          <td className='mnt-table-message' colSpan={columns.length}>
-            <span className='mnt-table-spinner' role='status' aria-label={loadingLabel} />
-          </td>
-        </tr>
-      );
+    const message = isLoading ? (
+      <span className='mnt-table-spinner' role='status' aria-label={loadingLabel} />
+    ) : (
+      emptyState
+    );
+
+    if (!message) {
+      return null;
     }
 
-    if (emptyState) {
-      return (
-        <tr>
-          <td className='mnt-table-message' colSpan={columns.length}>
-            {emptyState}
-          </td>
-        </tr>
-      );
-    }
-
-    return null;
+    return (
+      <tr>
+        <td className='mnt-table-message' colSpan={columns.length}>
+          {message}
+        </td>
+      </tr>
+    );
   };
 
   return (

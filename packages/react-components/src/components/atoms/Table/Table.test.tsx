@@ -8,8 +8,8 @@ interface Peak {
   name: string;
 }
 
-const columns: MntTableColumn<Peak>[] = [{ id: 'name', header: 'Name', cell: peak => peak.name }];
-const peaks: Peak[] = [
+const COLUMNS: MntTableColumn<Peak>[] = [{ id: 'name', header: 'Name', cell: peak => peak.name }];
+const PEAKS: Peak[] = [
   { id: 'monte-rosa', name: 'Monte Rosa' },
   { id: 'monviso', name: 'Monviso' }
 ];
@@ -20,7 +20,7 @@ describe('MntTable', () => {
 
   it('keeps showing the rows while loading more, with the table marked busy', () => {
     render(
-      <MntTable caption='Peaks' columns={columns} rows={peaks} getRowId={getRowId} isLoading />
+      <MntTable caption='Peaks' columns={COLUMNS} rows={PEAKS} getRowId={getRowId} isLoading />
     );
 
     expect(screen.getByRole('table').getAttribute('aria-busy')).toBe('true');
@@ -32,7 +32,7 @@ describe('MntTable', () => {
     render(
       <MntTable
         caption='Peaks'
-        columns={columns}
+        columns={COLUMNS}
         rows={[]}
         getRowId={getRowId}
         isLoading
@@ -47,14 +47,14 @@ describe('MntTable', () => {
   it('activates a row on Enter, but not on Enter from a control inside it', () => {
     const onRowClick = vi.fn();
     const withButton: MntTableColumn<Peak>[] = [
-      ...columns,
+      ...COLUMNS,
       { id: 'action', header: 'Action', cell: peak => <button>Open {peak.name}</button> }
     ];
     render(
       <MntTable
         caption='Peaks'
         columns={withButton}
-        rows={peaks}
+        rows={PEAKS}
         getRowId={getRowId}
         onRowClick={onRowClick}
       />
@@ -64,6 +64,6 @@ describe('MntTable', () => {
     fireEvent.keyDown(screen.getByRole('button', { name: 'Open Monte Rosa' }), { key: 'Enter' });
 
     expect(onRowClick).toHaveBeenCalledTimes(1);
-    expect(onRowClick).toHaveBeenCalledWith(peaks[1]);
+    expect(onRowClick).toHaveBeenCalledWith(PEAKS[1]);
   });
 });

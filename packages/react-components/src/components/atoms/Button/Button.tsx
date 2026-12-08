@@ -78,53 +78,42 @@ export const BaseButton = mnt('button')<ButtonProps>`
   ${({ variant = 'shade' }) => BUTTON_VARIANTS[variant]}
 `;
 
-export function MntButton({
-  children,
-  disabled,
-  isLoading = false,
-  leftIcon,
-  rightIcon,
-  ...props
-}: MntButtonProps) {
+export function MntButton({ children, leftIcon, rightIcon, ...props }: MntButtonProps) {
   return (
-    <BaseButton
-      {...props}
-      isLoading={isLoading}
-      disabled={disabled || isLoading}
-      aria-busy={isLoading || undefined}
-    >
+    <LoadableButton {...props}>
       {leftIcon}
       <span>{children}</span>
       {rightIcon}
-      {isLoading && <ButtonSpinner />}
-    </BaseButton>
+    </LoadableButton>
   );
 }
 
-export function MntIconButton({
-  icon,
-  className,
-  disabled,
-  isLoading = false,
-  ...props
-}: MntIconButtonProps) {
+export function MntIconButton({ icon, className, ...props }: MntIconButtonProps) {
   const iconButtonClasses = ['px-0 py-0 p-2!', className].filter(Boolean).join(' ');
 
   return (
+    <LoadableButton className={iconButtonClasses} {...props}>
+      {icon}
+    </LoadableButton>
+  );
+}
+
+/**
+ * Applies the loading state shared by every button: disabled, busy and a spinner over the content.
+ */
+function LoadableButton({ children, disabled, isLoading = false, ...props }: MntButtonProps) {
+  return (
     <BaseButton
-      className={iconButtonClasses}
       {...props}
       isLoading={isLoading}
       disabled={disabled || isLoading}
       aria-busy={isLoading || undefined}
     >
-      {icon}
-      {isLoading && <ButtonSpinner />}
+      {children}
+      {isLoading && <span className='mnt-btn-spinner' aria-hidden='true' />}
     </BaseButton>
   );
 }
-
-const ButtonSpinner = () => <span className='mnt-btn-spinner' aria-hidden='true' />;
 
 export type MntButtonProps = React.ComponentPropsWithRef<typeof BaseButton>;
 export type MntIconButtonProps = Omit<MntButtonProps, 'leftIcon' | 'rightIcon'> & {
