@@ -42,6 +42,10 @@ function renderLog(props: Partial<React.ComponentProps<typeof MntLogView>> = {})
 }
 
 describe('MntLogView', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
   it('stays at the bottom when a shorter text replaces the old one while following', () => {
     const { log, rerender, onFollowChange } = renderLog();
 
@@ -77,5 +81,34 @@ describe('MntLogView', () => {
     expect(document.activeElement).toBe(log);
     expect(log.scrollTop).toBe(900);
     expect(screen.queryByRole('button', { name: 'Jump to end' })).toBeNull();
+  });
+
+  it('returns to the bottom when its container resizes while following', () => {
+    let resize = () => {};
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(callback: () => void) {
+          resize = callback;
+        }
+        observe() {}
+        disconnect() {}
+      }
+    );
+    const { log } = renderLog();
+
+    // A shorter container leaves scrollTop where it was, away from the new bottom.
+    log.scrollTop = 500;
+    resize();
+
+    expect(log.scrollTop).toBe(900);
+  });
+
+  it('renders where ResizeObserver does not exist', () => {
+    vi.stubGlobal('ResizeObserver', undefined);
+
+    const { log } = renderLog();
+
+    expect(log.textContent).toBe(lines(100));
   });
 });
