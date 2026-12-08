@@ -20,7 +20,7 @@ describe('MntInput', () => {
     );
 
     expect(screen.getByLabelText('Search', { exact: true }).tagName).toBe('INPUT');
-    expect(screen.getByRole('button', { name: 'Clear' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Clear' }).closest('label')).toBeNull();
   });
 
   it('marks an error status invalid unless the caller says otherwise, described by the caption', () => {

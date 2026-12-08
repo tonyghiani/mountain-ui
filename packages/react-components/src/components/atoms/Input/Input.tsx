@@ -103,7 +103,7 @@ export const MntInput = forwardRef<HTMLInputElement, MntInputProps>(
 
     return (
       <InputContainer className={containerClassName} status={status}>
-        {label && (
+        {Boolean(label) && (
           <MntText as='label' className='mb-2 text-(--text-input)' htmlFor={inputId}>
             {label}
           </MntText>
