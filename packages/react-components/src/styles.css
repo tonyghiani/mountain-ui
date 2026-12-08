@@ -23,9 +23,11 @@
 
 /* Molecules */
 @import './components/molecules/Accordion/Accordion.css';
+@import './components/molecules/AppShell/AppShell.css';
 @import './components/molecules/Breadcrumbs/Breadcrumbs.css';
 @import './components/molecules/CodeBlock/CodeBlock.css';
 @import './components/molecules/ConfirmDialog/ConfirmDialog.css';
+@import './components/molecules/LogView/LogView.css';
 @import './components/molecules/Modal/Modal.css';
 @import './components/molecules/RangeInput/RangeInput.css';
 @import './components/molecules/Toast/Toast.css';
