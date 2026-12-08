@@ -106,8 +106,9 @@ const isLinkItem = (props: MntAppShellNavItemProps): props is NavItemLinkProps =
  */
 MntAppShell.NavItem = function AppShellNavItem(itemProps: MntAppShellNavItemProps) {
   const { isActive, badge, children, className } = itemProps;
+  // Set only when active, so a consumer's own aria-current survives on inactive items.
   const shared = {
-    'aria-current': isActive ? ('page' as const) : undefined,
+    ...(isActive && { 'aria-current': 'page' as const }),
     className: ['mnt-app-shell-nav-item', className].filter(Boolean).join(' ')
   };
   const content = (

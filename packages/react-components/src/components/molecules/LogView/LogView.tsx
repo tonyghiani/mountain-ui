@@ -40,10 +40,8 @@ const StyledLogView = mnt('div')`
   mnt-log-view
 `;
 
-// `wrap` is a valid HTML attribute, so the styled prop gets another name to stay off the DOM.
-const StyledLogText = mnt('pre')<{ isWrapping: boolean }>`
+const StyledLogText = mnt('pre')`
   mnt-log-view-text
-  ${({ isWrapping }) => (isWrapping ? 'mnt-log-view-text-wrap' : '')}
 `;
 
 export type MntLogViewProps = LogViewProps &
@@ -90,12 +88,18 @@ export const MntLogView = ({
     }
   };
 
+  // The button unmounts once following resumes, so focus moves to the log instead of dropping to the body.
+  const handleJumpToEnd = () => {
+    setFollowing(true);
+    textRef.current?.focus();
+  };
+
   return (
     <StyledLogView {...props}>
       {truncatedNotice && <div className='mnt-log-view-notice'>{truncatedNotice}</div>}
       <StyledLogText
         ref={textRef}
-        isWrapping={wrap}
+        className={wrap ? 'mnt-log-view-text-wrap' : undefined}
         role='region'
         tabIndex={0}
         aria-label={ariaLabel}
@@ -104,7 +108,7 @@ export const MntLogView = ({
         {text}
       </StyledLogText>
       {!following && (
-        <MntButton size='s' className='mnt-log-view-jump' onClick={() => setFollowing(true)}>
+        <MntButton size='s' className='mnt-log-view-jump' onClick={handleJumpToEnd}>
           {jumpToEndLabel}
         </MntButton>
       )}

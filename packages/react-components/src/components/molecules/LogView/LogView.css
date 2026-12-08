@@ -1,15 +1,12 @@
 @layer components {
   .mnt-log-view {
-    @apply relative flex flex-col h-96 min-h-0;
+    @apply relative flex flex-col h-96 min-h-0 overflow-hidden rounded-lg;
   }
   .mnt-log-view-notice {
-    @apply px-3 py-2 text-secondaryBody text-(--c-text-secondary) bg-gray-100 rounded-t-lg;
+    @apply px-3 py-2 text-secondaryBody text-(--c-text-secondary) bg-gray-100;
   }
   .mnt-log-view-text {
-    @apply flex-1 min-h-0 m-0 p-3 overflow-auto font-code text-secondaryBody whitespace-pre bg-gray-50 rounded-lg mnt-scrollbar;
-  }
-  .mnt-log-view-notice + .mnt-log-view-text {
-    @apply rounded-t-none;
+    @apply flex-1 min-h-0 m-0 p-3 overflow-auto font-code text-secondaryBody whitespace-pre bg-gray-50 mnt-scrollbar;
   }
   .mnt-log-view-text:focus-visible {
     @apply outline-2 outline-offset-2 outline-blue-500;
