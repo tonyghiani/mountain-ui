@@ -2,8 +2,12 @@
   .mnt-input {
     @apply w-full relative focus-within:[--text-input:var(--color-blue-600)] focus-within:[--bg-input:var(--color-blue-50)];
   }
+  /*
+   * The outer ring keeps focus visible when a caller overrides --text-input and no colour changes.
+   * Forced colours drops both shadows, so a border marks the field and an outline marks focus there.
+   */
   .mnt-input-wrapper {
-    @apply w-full rounded-lg bg-(--bg-input) shadow-input focus-within:shadow-input-focus focus-within:outline-2 focus-within:outline-transparent flex items-center flex-nowrap gap-2 transition duration-200 has-[.mnt-input-node:disabled]:opacity-60;
+    @apply w-full rounded-lg bg-(--bg-input) shadow-input focus-within:shadow-input-focus focus-within:ring-1 focus-within:ring-(--text-input) forced-colors:border focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-transparent flex items-center flex-nowrap gap-2 transition duration-200 has-[.mnt-input-node:disabled]:opacity-60;
   }
   /* The wrapper draws the focus indicator, so the input draws no second ring inside it. */
   .mnt-input-node {

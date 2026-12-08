@@ -101,20 +101,6 @@ export const MntInput = forwardRef<HTMLInputElement, MntInputProps>(
     const { input, wrapper } = INPUT_SIZES[size];
     const wrapperClasses = [wrapper, className].filter(Boolean).join(' ');
 
-    const inputNode = (
-      <InputWrapper className={wrapperClasses}>
-        {children}
-        <StyledInput
-          ref={ref}
-          id={inputId}
-          className={input}
-          aria-describedby={descriptionIds || undefined}
-          aria-invalid={invalid ?? (status === 'error' || undefined)}
-          {...props}
-        />
-      </InputWrapper>
-    );
-
     return (
       <InputContainer className={containerClassName} status={status}>
         {label && (
@@ -122,7 +108,17 @@ export const MntInput = forwardRef<HTMLInputElement, MntInputProps>(
             {label}
           </MntText>
         )}
-        {inputNode}
+        <InputWrapper className={wrapperClasses}>
+          {children}
+          <StyledInput
+            ref={ref}
+            id={inputId}
+            className={input}
+            aria-describedby={descriptionIds || undefined}
+            aria-invalid={invalid ?? (status === 'error' || undefined)}
+            {...props}
+          />
+        </InputWrapper>
         {/* Always mounted: screen readers can miss a live region that appears with its text. */}
         <MntParagraph
           id={captionId}
