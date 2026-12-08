@@ -42,9 +42,11 @@ export const Status: Story = {
   },
   render: args => (
     <MntBox className='flex gap-4'>
+      <MntTag {...args} size='m' status='neutral' />
+      <MntTag {...args} size='m' status='info' />
       <MntTag {...args} size='m' status='success' />
       <MntTag {...args} size='m' status='warning' />
-      <MntTag {...args} size='m' status='error' />
+      <MntTag {...args} size='m' status='danger' />
     </MntBox>
   )
 };

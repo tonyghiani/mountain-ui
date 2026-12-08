@@ -6,8 +6,10 @@
 /* Atoms */
 @import './components/atoms/Button/Button.css';
 @import './components/atoms/Code/Code.css';
+@import './components/atoms/DescriptionList/DescriptionList.css';
 @import './components/atoms/Input/Input.css';
 @import './components/atoms/List/List.css';
+@import './components/atoms/Table/Table.css';
 @import './components/atoms/Tag/Tag.css';
 @import './components/atoms/Typography/Typography.css';
 @import './components/atoms/VisuallyHidden/VisuallyHidden.css';

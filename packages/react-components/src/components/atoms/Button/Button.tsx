@@ -40,6 +40,10 @@ interface ButtonProps {
    */
   disabled?: boolean;
   /**
+   * Shows a spinner over the content and disables the button, keeping its width
+   */
+  isLoading?: boolean;
+  /**
    * An icon to show on the left of the content
    */
   leftIcon?: React.ReactNode;
@@ -68,30 +72,59 @@ interface ButtonProps {
 export const BaseButton = mnt('button')<ButtonProps>`
   ${BUTTON_BASE_CLASS}
   ${({ color = 'primary' }) => BUTTON_COLORS[color]}
+  ${({ isLoading = false }) => isLoading && 'mnt-btn-loading'}
   ${({ rounded = false }) => rounded && 'rounded-full!'}
   ${({ size = 'm' }) => BUTTON_SIZES[size]}
   ${({ variant = 'shade' }) => BUTTON_VARIANTS[variant]}
 `;
 
-export function MntButton({ children, leftIcon, rightIcon, ...props }: MntButtonProps) {
+export function MntButton({
+  children,
+  disabled,
+  isLoading = false,
+  leftIcon,
+  rightIcon,
+  ...props
+}: MntButtonProps) {
   return (
-    <BaseButton {...props}>
+    <BaseButton
+      {...props}
+      isLoading={isLoading}
+      disabled={disabled || isLoading}
+      aria-busy={isLoading || undefined}
+    >
       {leftIcon}
       <span>{children}</span>
       {rightIcon}
+      {isLoading && <ButtonSpinner />}
     </BaseButton>
   );
 }
 
-export function MntIconButton({ icon, className, ...props }: MntIconButtonProps) {
+export function MntIconButton({
+  icon,
+  className,
+  disabled,
+  isLoading = false,
+  ...props
+}: MntIconButtonProps) {
   const iconButtonClasses = ['px-0 py-0 p-2!', className].filter(Boolean).join(' ');
 
   return (
-    <BaseButton className={iconButtonClasses} {...props}>
+    <BaseButton
+      className={iconButtonClasses}
+      {...props}
+      isLoading={isLoading}
+      disabled={disabled || isLoading}
+      aria-busy={isLoading || undefined}
+    >
       {icon}
+      {isLoading && <ButtonSpinner />}
     </BaseButton>
   );
 }
+
+const ButtonSpinner = () => <span className='mnt-btn-spinner' aria-hidden='true' />;
 
 export type MntButtonProps = React.ComponentPropsWithRef<typeof BaseButton>;
 export type MntIconButtonProps = Omit<MntButtonProps, 'leftIcon' | 'rightIcon'> & {
