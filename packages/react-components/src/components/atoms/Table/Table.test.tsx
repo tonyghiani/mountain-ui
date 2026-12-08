@@ -28,20 +28,23 @@ describe('MntTable', () => {
     expect(screen.queryByRole('status')).toBeNull();
   });
 
-  it('shows the spinner row while loading without rows', () => {
-    render(
-      <MntTable
-        caption='Peaks'
-        columns={COLUMNS}
-        rows={[]}
-        getRowId={getRowId}
-        isLoading
-        emptyState='No peaks'
-      />
-    );
+  it('shows the spinner row while loading without rows, then the empty state', () => {
+    const props = {
+      caption: 'Peaks',
+      columns: COLUMNS,
+      rows: [] as Peak[],
+      getRowId,
+      emptyState: 'No peaks'
+    };
+    const { rerender } = render(<MntTable {...props} isLoading />);
 
-    expect(screen.getByRole('status').getAttribute('aria-label')).toBe('Loading');
+    expect(screen.getByRole('status').textContent).toBe('Loading');
     expect(screen.queryByText('No peaks')).toBeNull();
+
+    rerender(<MntTable {...props} isLoading={false} />);
+
+    expect(screen.queryByRole('status')).toBeNull();
+    expect(screen.getByText('No peaks').tagName).toBe('TD');
   });
 
   it('activates a row on Enter, but not on Enter from a control inside it', () => {

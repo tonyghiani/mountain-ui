@@ -88,6 +88,13 @@ export const Loading: Story = {
   }
 };
 
+export const LoadingMore: Story = {
+  args: {
+    ...Main.args,
+    isLoading: true
+  }
+};
+
 export const Empty: Story = {
   args: {
     ...Main.args,

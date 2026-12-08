@@ -90,7 +90,10 @@ export function MntTable<Row>({
     }
 
     const message = isLoading ? (
-      <span className='mnt-table-spinner' role='status' aria-label={loadingLabel} />
+      <span role='status'>
+        <span className='mnt-table-spinner' aria-hidden='true' />
+        <span className='mnt-visually-hidden'>{loadingLabel}</span>
+      </span>
     ) : (
       emptyState
     );
