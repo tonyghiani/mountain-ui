@@ -47,21 +47,28 @@ describe('MntToastProvider', () => {
     expect(screen.getByText('Still here')).toBeInTheDocument();
   });
 
-  it('keeps a toast while the pointer is over it and restarts its timer on leave', () => {
-    vi.useFakeTimers();
-    const { result } = renderToastHook();
+  it.each([
+    { trigger: 'pointer', pause: fireEvent.mouseEnter, resume: fireEvent.mouseLeave },
+    { trigger: 'focus', pause: fireEvent.focus, resume: fireEvent.blur }
+  ])(
+    'keeps a toast while it has the $trigger and restarts its timer after',
+    ({ pause, resume }) => {
+      vi.useFakeTimers();
+      const { result } = renderToastHook();
 
-    act(() => {
-      result.current.show({ title: 'Saved', durationMs: 1_000 });
-    });
-    fireEvent.mouseEnter(screen.getByText('Saved'));
-    act(() => vi.advanceTimersByTime(2_000));
+      act(() => {
+        result.current.show({ title: 'Saved', durationMs: 1_000 });
+      });
+      const dismissButton = screen.getByRole('button', { name: 'Dismiss notification' });
+      pause(dismissButton);
+      act(() => vi.advanceTimersByTime(2_000));
 
-    expect(screen.getByText('Saved')).toBeInTheDocument();
+      expect(screen.getByText('Saved')).toBeInTheDocument();
 
-    fireEvent.mouseLeave(screen.getByText('Saved'));
-    act(() => vi.advanceTimersByTime(1_000));
+      resume(dismissButton);
+      act(() => vi.advanceTimersByTime(1_000));
 
-    expect(screen.queryByText('Saved')).not.toBeInTheDocument();
-  });
+      expect(screen.queryByText('Saved')).not.toBeInTheDocument();
+    }
+  );
 });

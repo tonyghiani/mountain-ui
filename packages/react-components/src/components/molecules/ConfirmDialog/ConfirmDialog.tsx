@@ -8,7 +8,7 @@ export type MntConfirmDialogColor = 'primary' | 'danger';
 
 export interface MntConfirmDialogProps extends Omit<
   MntModalProps,
-  'color' | 'isOpen' | 'onCancel' | 'onClose' | 'title'
+  'color' | 'isOpen' | 'onCancel' | 'onClose' | 'onKeyDown' | 'ref' | 'title'
 > {
   /**
    * Whether the dialog is open
@@ -45,6 +45,8 @@ export interface MntConfirmDialogProps extends Omit<
 /**
  * ConfirmDialog component to ask for confirmation before an action, built on MntModal.
  * Focus starts on the cancel button; Escape and a click on the overlay cancel.
+ * Mount it with `isOpen` false and set it to true to open it: MntModal does not open a dialog
+ * that mounts already open.
  */
 export const MntConfirmDialog = ({
   isOpen,
@@ -82,7 +84,14 @@ export const MntConfirmDialog = ({
     <MntModal
       isOpen={isOpen}
       onClose={handleClose}
-      // Escape closes a native modal dialog on its own; MntModal's Escape handler decides instead.
+      // A native modal dialog closes on Escape by itself, behind React's back. Preventing the
+      // keydown stops that close request; MntModal's page-wide Escape listener decides instead.
+      // Chromium ignores preventDefault on a repeated cancel event, so the keydown is the guard.
+      onKeyDown={event => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+        }
+      }}
       onCancel={event => event.preventDefault()}
       role='alertdialog'
       aria-labelledby={titleId}
