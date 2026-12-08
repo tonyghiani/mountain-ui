@@ -26,11 +26,11 @@ export const Main: Story = {
 export const Size: Story = {
   render: () => (
     <MntGrid className='grid-cols-5'>
-      <MntInput size='xs' placeholder='Input with xs size' />
-      <MntInput size='s' placeholder='Input with s size' />
-      <MntInput size='m' placeholder='Input with m size' />
-      <MntInput size='l' placeholder='Input with l size' />
-      <MntInput size='xl' placeholder='Input with xl size' />
+      <MntInput size='xs' aria-label='Input with xs size' placeholder='Input with xs size' />
+      <MntInput size='s' aria-label='Input with s size' placeholder='Input with s size' />
+      <MntInput size='m' aria-label='Input with m size' placeholder='Input with m size' />
+      <MntInput size='l' aria-label='Input with l size' placeholder='Input with l size' />
+      <MntInput size='xl' aria-label='Input with xl size' placeholder='Input with xl size' />
     </MntGrid>
   )
 };
@@ -38,10 +38,26 @@ export const Size: Story = {
 export const Status: Story = {
   render: () => (
     <MntGrid columns={4}>
-      <MntInput status='default' placeholder='Input with default status' />
-      <MntInput status='success' placeholder='Input with success status' />
-      <MntInput status='warning' placeholder='Input with warning status' />
-      <MntInput status='error' placeholder='Input with error status' />
+      <MntInput
+        status='default'
+        aria-label='Input with default status'
+        placeholder='Input with default status'
+      />
+      <MntInput
+        status='success'
+        aria-label='Input with success status'
+        placeholder='Input with success status'
+      />
+      <MntInput
+        status='warning'
+        aria-label='Input with warning status'
+        placeholder='Input with warning status'
+      />
+      <MntInput
+        status='error'
+        aria-label='Input with error status'
+        placeholder='Input with error status'
+      />
     </MntGrid>
   )
 };
@@ -77,7 +93,7 @@ export const CustomClasses: Story = {
     <MntGrid columns={4}>
       <MntInput
         value='Marco Antonio Ghiani'
-        containerClassName='[--text-input:theme(colors.purple.500)] [--bg-input:theme(colors.purple.50)]'
+        containerClassName='[--text-input:var(--color-purple-500)] [--bg-input:var(--color-purple-50)]'
         label='Name'
         caption='Oh no, your name seems too long!'
       />

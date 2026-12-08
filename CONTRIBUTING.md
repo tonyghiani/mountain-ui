@@ -38,6 +38,10 @@ When creating a new branch, we follow the [Gitflow](https://www.atlassian.com/gi
 
 We have not particular coding style, we just want to keep the code well organized and clean following good coding convention. If provided in form of script, run the formatting with prettier and follow the styling rules imposed by the linter.
 
+#### Styling a new component
+
+Components in `@mountain-ui/react-components` are styled with Tailwind CSS 4. When a component needs its own classes, add an `X.css` file next to `X.tsx` with the rules inside `@layer components`, and import it from `packages/react-components/src/styles.css`. The build inlines every import into the published `styles.css`.
+
 Once you are done and you think your code works well, submit a Pull Request.
 
 ### Pull Requests

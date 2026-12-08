@@ -1,4 +1,4 @@
-import React, { useContext, useRef } from 'react';
+import React, { useContext, useId } from 'react';
 import mnt from 'react-mnt';
 import { useToggle } from '@mountain-ui/react-hooks';
 
@@ -21,7 +21,7 @@ const StyledAccordion = mnt('div')<AccordionProps>`
   mnt-accordion
 `;
 
-const StyledAccordionSummary = mnt('div')`
+const StyledAccordionSummary = mnt('button')`
   mnt-accordion-summary
 `;
 type StyledAccordionSummaryClick = Pick<
@@ -40,8 +40,10 @@ export type MntAccordionDetailProps = Omit<
   'shouldOverflow'
 >;
 
-type MntAccordionContext = StyledAccordionSummaryClick &
-  Pick<AccordionProps, 'expanded' | 'maxHeight'>;
+interface MntAccordionContext extends Pick<AccordionProps, 'expanded' | 'maxHeight'> {
+  detailId: string;
+  onClick: NonNullable<MntAccordionSummaryProps['onClick']>;
+}
 
 const AccordionContext = React.createContext<MntAccordionContext | null>(null);
 
@@ -59,11 +61,17 @@ export const MntAccordion = ({
   ...props
 }: AccordionProps) => {
   const [isExpanded, toggleExpanded] = useToggle(defaultExpanded);
+  const detailId = useId();
 
-  const context = {
+  const context: MntAccordionContext = {
+    detailId,
     maxHeight,
     expanded: expanded ?? isExpanded,
-    onClick: (onClick ?? toggleExpanded) as StyledAccordionSummaryClick['onClick']
+    onClick: event => {
+      onClick?.(event);
+      // A controlled accordion ignores this state, so only the caller can expand it.
+      toggleExpanded();
+    }
   };
 
   return (
@@ -73,26 +81,48 @@ export const MntAccordion = ({
   );
 };
 
-MntAccordion.Summary = function AccordionSummary(props: MntAccordionSummaryProps) {
-  const { onClick } = useContext(AccordionContext);
+/**
+ * A button that toggles the accordion. Its content is the button's content, so it must not hold
+ * headings or other interactive elements. Wrap it in a heading to keep it in heading navigation.
+ * A custom `id` on the Detail needs the same value passed
+ * here as `aria-controls`.
+ */
+MntAccordion.Summary = function AccordionSummary({ onClick, ...props }: MntAccordionSummaryProps) {
+  const accordion = useContext(AccordionContext);
 
-  return <StyledAccordionSummary onClick={onClick} {...props} />;
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    onClick?.(event);
+    accordion.onClick(event);
+  };
+
+  return (
+    <StyledAccordionSummary
+      type='button'
+      aria-expanded={accordion.expanded}
+      aria-controls={accordion.detailId}
+      {...props}
+      onClick={handleClick}
+    />
+  );
 };
 
-MntAccordion.Detail = function AccordionDetail(props: MntAccordionDetailProps) {
-  const { expanded, maxHeight } = useContext(AccordionContext);
+MntAccordion.Detail = function AccordionDetail({
+  inert,
+  style,
+  ...props
+}: MntAccordionDetailProps) {
+  const { detailId, expanded, maxHeight } = useContext(AccordionContext);
 
-  const ref = useRef(null);
-
-  const maxCollapsedHeight = Math.min(maxHeight || Infinity, ref.current?.scrollHeight) || 'auto';
   const shouldOverflow = Boolean(expanded && maxHeight);
 
   return (
     <StyledAccordionDetail
-      ref={ref}
+      id={detailId}
       shouldOverflow={shouldOverflow}
-      style={{ height: expanded ? maxCollapsedHeight : 0 }}
       {...props}
+      // An expanded panel sizes itself, so content that grows or reflows is never clipped.
+      style={{ maxHeight: maxHeight ?? undefined, ...style, height: expanded ? 'auto' : 0 }}
+      inert={!expanded || inert}
     />
   );
 };

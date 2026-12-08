@@ -99,6 +99,20 @@ const TestIcon = () => (
   </span>
 );
 
+export const Loading: Story = {
+  render: () => {
+    return (
+      <MntGrid columns={3} justifyItems='center' alignItems='center'>
+        <MntButton isLoading>Save changes</MntButton>
+        <MntButton isLoading variant='solid'>
+          Save changes
+        </MntButton>
+        <MntIconButton isLoading icon={<TestIcon />} aria-label='Send' />
+      </MntGrid>
+    );
+  }
+};
+
 export const Icons: Story = {
   render: () => {
     return (

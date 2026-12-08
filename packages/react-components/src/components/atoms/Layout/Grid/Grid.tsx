@@ -1,5 +1,5 @@
 import mnt from 'react-mnt';
-import { AlignItems, alignItems, JustifyItems, justifyItems } from 'mnt-internals';
+import { AlignItems, alignItems, JustifyItems, justifyItems } from '../../../../internals';
 
 export const GRID_BASE_CLASS = 'grid gap-3';
 export const GRID_COLUMNS = {

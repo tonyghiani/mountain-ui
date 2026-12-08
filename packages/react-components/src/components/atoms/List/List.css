@@ -1,0 +1,8 @@
+@layer components {
+  .mnt-list {
+    @apply flex;
+  }
+  .mnt-list-item {
+    @apply flex items-start gap-4;
+  }
+}

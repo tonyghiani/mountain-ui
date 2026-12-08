@@ -2,6 +2,7 @@ import React from 'react';
 import mnt from 'react-mnt';
 
 import { MntText } from '../Typography';
+import { MntVisuallyHidden } from '../VisuallyHidden';
 
 const TAG_SIZES = {
   xs: {
@@ -13,7 +14,7 @@ const TAG_SIZES = {
     wrapper: 'h-8 px-4 py-2'
   },
   m: {
-    label: 'text-primary',
+    label: 'text-body',
     wrapper: 'h-9 px-4 py-2'
   },
   l: {
@@ -27,8 +28,14 @@ const TAG_SIZES = {
 } as const;
 
 export const TAG_STATUS = {
+  neutral: 'bg-gray-400',
+  info: 'bg-blue-400',
   success: 'bg-emerald-400',
   warning: 'bg-yellow-400',
+  danger: 'bg-red-400',
+  /**
+   * Same as danger, kept for existing callers
+   */
   error: 'bg-red-400'
 } as const;
 
@@ -44,7 +51,10 @@ export type MntTagSize = keyof typeof TAG_SIZES;
 export type MntTagStatus = keyof typeof TAG_STATUS;
 export type MntTagStatusSize = keyof typeof TAG_STATUS_SIZES;
 
-const TagContainer = mnt('div')`
+// A clickable tag has to be a button, so that a keyboard can reach and activate it.
+const TagContainer = mnt('div').params<object>(({ onClick }: React.ComponentProps<'div'>) =>
+  onClick ? { as: 'button', type: 'button' } : {}
+)`
   mnt-tag
   ${({ onClick }) => (onClick ? 'cursor-pointer' : 'cursor-default')}
 `;
@@ -58,6 +68,10 @@ export interface MntTagProps extends React.ComponentProps<typeof TagContainer> {
    * Tag status
    */
   status?: MntTagStatus;
+  /**
+   * Text for screen readers saying what the status dot means. Needs `status`.
+   */
+  statusLabel?: string;
 }
 
 interface TagStatusProps {
@@ -75,7 +89,14 @@ interface TagStatusProps {
  * Tag component for visually representing and categorizing items or content.
  * Enhances organization and provides a quick way to identify or filter specific elements within a UI.
  */
-export const MntTag = ({ children, className, size = 'm', status, ...props }: MntTagProps) => {
+export const MntTag = ({
+  children,
+  className,
+  size = 'm',
+  status,
+  statusLabel,
+  ...props
+}: MntTagProps) => {
   const { label, wrapper } = TAG_SIZES[size];
   const containerClasses = [wrapper, className].filter(Boolean).join(' ');
 
@@ -84,12 +105,13 @@ export const MntTag = ({ children, className, size = 'm', status, ...props }: Mn
       <MntText bold className={`text-light ${label}`}>
         {children}
       </MntText>
-      {!!status && <TagStatus status={status} size={size} />}
+      {!!status && <TagStatus status={status} size={size} aria-hidden='true' />}
+      {!!status && !!statusLabel && <MntVisuallyHidden>{statusLabel}</MntVisuallyHidden>}
     </TagContainer>
   );
 };
 
-const TagStatus = mnt('div')<TagStatusProps>`
+const TagStatus = mnt('span')<TagStatusProps>`
   mnt-tag-status
   ${({ size }) => TAG_STATUS_SIZES[size]}
   ${({ status }) => TAG_STATUS[status]}

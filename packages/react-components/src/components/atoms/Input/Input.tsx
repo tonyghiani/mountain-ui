@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useId } from 'react';
 import mnt from 'react-mnt';
 
 import { MntParagraph, MntText } from '../Typography';
@@ -20,11 +20,11 @@ const INPUT_SIZES = {
     wrapper: 'h-10 px-3 py-4'
   },
   m: {
-    input: 'text-primary',
+    input: 'text-body',
     wrapper: 'h-11 px-4 py-3'
   },
   l: {
-    input: 'text-primary',
+    input: 'text-body',
     wrapper: 'h-12 px-5 py-4'
   },
   xl: {
@@ -38,7 +38,7 @@ export type MntInputStatus = keyof typeof INPUT_STATUS;
 
 export type MntInputProps = Omit<React.ComponentProps<typeof StyledInput>, 'size'> & {
   /**
-   * Caption text for the input.
+   * Caption text for the input. It describes the input and is announced when it changes.
    */
   caption?: string;
   /**
@@ -54,7 +54,8 @@ export type MntInputProps = Omit<React.ComponentProps<typeof StyledInput>, 'size
    */
   size?: MntInputSize;
   /**
-   * Status of the input tag.
+   * Status of the input tag. The colour alone does not reach screen reader or colour blind users,
+   * so give any status other than `default` a `caption` that says what it means.
    */
   status?: MntInputStatus;
 };
@@ -79,6 +80,8 @@ const InputContainer = mnt('div')<Pick<MntInputProps, 'status'>>`
 export const MntInput = forwardRef<HTMLInputElement, MntInputProps>(
   (
     {
+      'aria-describedby': describedBy,
+      'aria-invalid': invalid,
       caption,
       children,
       className,
@@ -91,29 +94,39 @@ export const MntInput = forwardRef<HTMLInputElement, MntInputProps>(
     },
     ref
   ) => {
+    const generatedId = useId();
+    const inputId = id ?? generatedId;
+    const captionId = `${inputId}-caption`;
+    const descriptionIds = [describedBy, caption ? captionId : undefined].filter(Boolean).join(' ');
     const { input, wrapper } = INPUT_SIZES[size];
     const wrapperClasses = [wrapper, className].filter(Boolean).join(' ');
 
-    const inputNode = (
-      <InputWrapper className={wrapperClasses}>
-        {children}
-        <StyledInput ref={ref} id={id} className={input} {...props} />
-      </InputWrapper>
-    );
-
     return (
       <InputContainer className={containerClassName} status={status}>
-        {label ? (
-          <MntText as='label' className='mb-2 text-[--text-input]' htmlFor={id}>
+        {Boolean(label) && (
+          <MntText as='label' className='mb-2 text-(--text-input)' htmlFor={inputId}>
             {label}
-            {inputNode}
           </MntText>
-        ) : (
-          inputNode
         )}
-        {caption && (
-          <MntParagraph className='text-caption text-[--text-input]'>{caption}</MntParagraph>
-        )}
+        <InputWrapper className={wrapperClasses}>
+          {children}
+          <StyledInput
+            ref={ref}
+            id={inputId}
+            className={input}
+            aria-describedby={descriptionIds || undefined}
+            aria-invalid={invalid ?? (status === 'error' || undefined)}
+            {...props}
+          />
+        </InputWrapper>
+        {/* Always mounted: screen readers can miss a live region that appears with its text. */}
+        <MntParagraph
+          id={captionId}
+          aria-live='polite'
+          className='text-caption text-(--text-input)'
+        >
+          {caption}
+        </MntParagraph>
       </InputContainer>
     );
   }

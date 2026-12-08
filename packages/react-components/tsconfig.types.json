@@ -7,11 +7,14 @@
     "emitDeclarationOnly": true,
     "noEmit": false,
     "rootDir": "./src",
-    "paths": {
-      "mnt-internals": ["./src/internals"]
-    },
+    "paths": {},
     "noErrorTruncation": true
   },
   "include": ["src"],
-  "exclude": ["src/**/*.test.tsx", "src/**/*.stories.ts", "src/**/*.stories.tsx"]
+  "exclude": [
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/**/*.stories.ts",
+    "src/**/*.stories.tsx"
+  ]
 }

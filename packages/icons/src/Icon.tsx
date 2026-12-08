@@ -63,7 +63,7 @@ export const MntIcon = ({
     ICON_COLORS[color],
     ICON_SIZES[size],
     ICON_VARIANTS[props.variant],
-    withTransition && '[&>svg]:transition-all [&>svg]:ease [&>svg]:duration-300',
+    withTransition && '[&>svg]:transition-all [&>svg]:ease-in-out [&>svg]:duration-300',
     className
   ]
     .filter(Boolean)

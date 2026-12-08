@@ -1,0 +1,11 @@
+@layer components {
+  .mnt-breadcrumbs {
+    @apply flex;
+  }
+  .mnt-breadcrumbs > ol > li {
+    @apply inline;
+  }
+  .mnt-breadcrumbs-separator {
+    @apply mx-1.5;
+  }
+}

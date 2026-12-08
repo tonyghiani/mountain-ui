@@ -36,6 +36,34 @@ To install and use the @mountain-ui/react-components library, follow these steps
 
 3. Once installed, you can import and use the components in your project.
 
+## Styles setup
+
+The components are styled with [Tailwind CSS](https://tailwindcss.com) 4. Set up Tailwind in your project, then import the Mountain UI stylesheet right after it in your main CSS file:
+
+```css
+@import 'tailwindcss';
+@import '@mountain-ui/react-components/styles.css';
+```
+
+No JavaScript config is needed. The stylesheet adds the Mountain UI theme tokens (fonts, font sizes, colours, shadows), the component classes, and an `@source` for the built components, so Tailwind generates every class they use.
+
+To change a token, redefine it in your own `@theme` after the import. Yours wins because it comes later:
+
+```css
+@import 'tailwindcss';
+@import '@mountain-ui/react-components/styles.css';
+
+@theme {
+  --color-dark: hsl(220, 20%, 12%);
+}
+```
+
+Headings take their colour from `--c-heading` when you set it on `:root`, and fall back to `--color-dark`.
+
+### Upgrading from 1.x
+
+Version 2 needs Tailwind CSS 4. Remove `withMntConfig` from your `tailwind.config.*` (delete the file if it only wrapped `withMntConfig`), and add the two imports above.
+
 ## Usage Example
 
 Here's a simple example demonstrating how to use some of the components in your React application:

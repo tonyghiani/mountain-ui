@@ -90,6 +90,8 @@ For detailed information about each utility, refer to the sub-pages:
 
 - [debounce](./src/debounce)
 - [deepMerge](./src/deepMerge)
+- [formatDuration](./src/formatDuration)
+- [formatRelativeTime](./src/formatRelativeTime)
 - [hasWindow](./src/hasWindow)
 - [isBareObject](./src/isBareObject)
 - [isFunction](./src/isFunction)
@@ -98,3 +100,4 @@ For detailed information about each utility, refer to the sub-pages:
 - [sleep](./src/sleep)
 - [toLowerCaseFirst](./src/toLowerCaseFirst)
 - [toUpperCaseFirst](./src/toUpperCaseFirst)
+- [truncateMiddle](./src/truncateMiddle)

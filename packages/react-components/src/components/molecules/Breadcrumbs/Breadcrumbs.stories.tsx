@@ -20,7 +20,9 @@ export const Main: Story = {
     children: [
       <MntText key='home'>Home</MntText>,
       <MntText key='blog'>Blog</MntText>,
-      <MntText key='post'>A design system called Mountain UI</MntText>
+      <MntText key='post' aria-current='page'>
+        A design system called Mountain UI
+      </MntText>
     ]
   }
 };

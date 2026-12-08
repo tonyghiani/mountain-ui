@@ -1,0 +1,29 @@
+@layer components {
+  .mnt-toast-region {
+    @apply fixed bottom-4 end-4 z-50 flex w-full max-w-sm flex-col gap-2 px-4 sm:px-0;
+  }
+  .mnt-toast {
+    @apply flex items-start gap-3 rounded-lg border-s-4 border-solid bg-light p-4 shadow-lg text-body;
+  }
+  .mnt-toast-info {
+    @apply border-blue-500;
+  }
+  .mnt-toast-success {
+    @apply border-green-500;
+  }
+  .mnt-toast-warning {
+    @apply border-yellow-500;
+  }
+  .mnt-toast-danger {
+    @apply border-red-500;
+  }
+  .mnt-toast-body {
+    @apply flex flex-1 flex-col gap-1 min-w-0;
+  }
+  .mnt-toast-title {
+    @apply font-semibold text-(--c-text-primary);
+  }
+  .mnt-toast-message {
+    @apply text-secondaryBody text-(--c-text-secondary);
+  }
+}

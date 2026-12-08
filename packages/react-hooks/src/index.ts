@@ -1,11 +1,17 @@
 export { default as useBoolean } from './useBoolean';
 export * from './useBoolean';
 
+export { default as useClipboard } from './useClipboard';
+export * from './useClipboard';
+
 export { default as useDarkMode } from './useDarkMode';
 export * from './useDarkMode';
 
 export { default as useEventListener } from './useEventListener';
 export * from './useEventListener';
+
+export { default as useEventSource } from './useEventSource';
+export * from './useEventSource';
 
 export { default as useFontSize } from './useFontSize';
 export * from './useFontSize';

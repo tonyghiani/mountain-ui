@@ -1,0 +1,21 @@
+@layer components {
+  .mnt-log-view {
+    @apply relative flex flex-col h-96 min-h-0 overflow-hidden rounded-lg;
+  }
+  .mnt-log-view-notice {
+    @apply px-3 py-2 text-secondaryBody text-(--c-text-secondary) bg-gray-100;
+  }
+  .mnt-log-view-text {
+    @apply flex-1 min-h-0 m-0 p-3 overflow-auto font-code text-secondaryBody whitespace-pre bg-gray-50 mnt-scrollbar;
+  }
+  /* The ring sits inside because the container clips its overflow. */
+  .mnt-log-view-text:focus-visible {
+    @apply outline-2 -outline-offset-2 outline-blue-500;
+  }
+  .mnt-log-view-text-wrap {
+    @apply whitespace-pre-wrap break-words;
+  }
+  .mnt-log-view-jump {
+    @apply absolute bottom-3 end-3;
+  }
+}
