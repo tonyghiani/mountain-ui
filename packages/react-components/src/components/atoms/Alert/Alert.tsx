@@ -14,13 +14,6 @@ export const ALERT_COLORS = {
 
 export type MntAlertColor = keyof typeof ALERT_COLORS;
 
-const DISMISS_BUTTON_COLORS: Record<MntAlertColor, MntButtonColor> = {
-  info: 'primary',
-  success: 'success',
-  warning: 'warning',
-  danger: 'danger'
-};
-
 interface AlertContainerProps {
   color: MntAlertColor;
 }
@@ -70,6 +63,7 @@ export const MntAlert = ({
   ...props
 }: MntAlertProps) => {
   const role = color === 'warning' || color === 'danger' ? 'alert' : 'status';
+  const dismissButtonColor: MntButtonColor = color === 'info' ? 'primary' : color;
 
   return (
     <AlertContainer role={role} color={color} {...props}>
@@ -82,7 +76,7 @@ export const MntAlert = ({
         <MntIconButton
           variant='text'
           size='s'
-          color={DISMISS_BUTTON_COLORS[color]}
+          color={dismissButtonColor}
           icon={<DismissIcon />}
           onClick={onDismiss}
           aria-label={dismissLabel}

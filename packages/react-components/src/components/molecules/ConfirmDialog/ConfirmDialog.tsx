@@ -59,7 +59,7 @@ export const MntConfirmDialog = ({
   ...props
 }: MntConfirmDialogProps) => {
   const titleId = useId();
-  const messageId = useId();
+  const messageId = `${titleId}-message`;
   const cancelButtonRef = useRef<HTMLButtonElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
 
