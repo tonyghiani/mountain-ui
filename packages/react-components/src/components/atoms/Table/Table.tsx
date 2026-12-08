@@ -10,7 +10,8 @@ export type MntTableAlign = keyof typeof TABLE_ALIGNS;
 const ROW_CONTROLS_SELECTOR = [
   'a[href], button, input, select, textarea, label, summary',
   '[role="button"], [role="link"], [role="checkbox"], [role="switch"], [role="radio"]',
-  '[role="combobox"], [role="menuitem"], [role="tab"]'
+  '[role="combobox"], [role="option"], [role="slider"], [role="tab"]',
+  '[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]'
 ].join(', ');
 
 export interface MntTableColumn<Row> {
