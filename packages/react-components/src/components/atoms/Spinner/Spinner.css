@@ -1,0 +1,8 @@
+@layer components {
+  .mnt-spinner {
+    @apply inline-flex items-center justify-center;
+  }
+  .mnt-spinner-circle {
+    @apply inline-block rounded-full border-solid border-current border-r-transparent animate-spin;
+  }
+}
