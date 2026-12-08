@@ -47,7 +47,7 @@ function App() {
   const [value, { on, off, toggle }] = useBoolean(false);
 
   // Example usage of useDarkMode
-  const isDarkMode = useDarkMode();
+  const [isDarkMode] = useDarkMode();
 
   // Example usage of useEventListener
   useEventListener('DOMContentLoaded', () => {
