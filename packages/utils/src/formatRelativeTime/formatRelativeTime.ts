@@ -1,3 +1,4 @@
+/** Options for `formatRelativeTime`. */
 export interface FormatRelativeTimeOptions {
   /** Reference point the date is compared against. Defaults to the current time. */
   now?: Date;
@@ -7,15 +8,32 @@ export interface FormatRelativeTimeOptions {
 
 const JUST_NOW_THRESHOLD_SECONDS = 10;
 
+const MINUTE_SECONDS = 60;
+const HOUR_SECONDS = 60 * MINUTE_SECONDS;
+const DAY_SECONDS = 24 * HOUR_SECONDS;
+
 const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
-  ['year', 365 * 24 * 60 * 60],
-  ['month', 30 * 24 * 60 * 60],
-  ['week', 7 * 24 * 60 * 60],
-  ['day', 24 * 60 * 60],
-  ['hour', 60 * 60],
-  ['minute', 60],
+  ['year', 365 * DAY_SECONDS],
+  ['month', 30 * DAY_SECONDS],
+  ['week', 7 * DAY_SECONDS],
+  ['day', DAY_SECONDS],
+  ['hour', HOUR_SECONDS],
+  ['minute', MINUTE_SECONDS],
   ['second', 1]
 ];
+
+// Building an Intl formatter resolves the locale, which costs far more than formatting;
+// lists format many rows with the same locale, so keep one formatter per locale.
+const formatters = new Map<string | undefined, Intl.RelativeTimeFormat>();
+
+function getFormatter(locale: string | undefined) {
+  let formatter = formatters.get(locale);
+  if (!formatter) {
+    formatter = new Intl.RelativeTimeFormat(locale, { numeric: 'always' });
+    formatters.set(locale, formatter);
+  }
+  return formatter;
+}
 
 /**
  * Formats a date relative to `now` with `Intl.RelativeTimeFormat`, using the largest unit
@@ -39,7 +57,7 @@ function formatRelativeTime(
     UNITS.find(([, seconds]) => absSeconds >= seconds) ?? UNITS[UNITS.length - 1];
   const value = Math.trunc(diffSeconds / unitSeconds);
 
-  return new Intl.RelativeTimeFormat(locale, { numeric: 'always' }).format(value, unit);
+  return getFormatter(locale).format(value, unit);
 }
 
 export default formatRelativeTime;

@@ -37,8 +37,9 @@ class FakeEventSource {
   }
 
   addEventListener(type: string, listener: (event: MessageEvent) => void) {
-    if (!this.listeners.has(type)) this.listeners.set(type, new Set());
-    this.listeners.get(type)?.add(listener);
+    const typeListeners = this.listeners.get(type) ?? new Set();
+    typeListeners.add(listener);
+    this.listeners.set(type, typeListeners);
   }
 
   removeEventListener(type: string, listener: (event: MessageEvent) => void) {
@@ -67,14 +68,16 @@ class FakeEventSource {
   }
 }
 
-const renderEventSource = (options: Partial<UseEventSourceOptions> = {}) =>
-  renderHook((props: UseEventSourceOptions) => useEventSource(props), {
-    initialProps: {
-      url: 'https://example.test/stream?run=1',
-      eventTypes: ['log'],
-      onEvent: vi.fn(),
-      ...options
-    }
+const makeOptions = (overrides: Partial<UseEventSourceOptions> = {}): UseEventSourceOptions => ({
+  url: 'https://example.test/stream?run=1',
+  eventTypes: ['log'],
+  onEvent: vi.fn(),
+  ...overrides
+});
+
+const renderEventSource = (overrides: Partial<UseEventSourceOptions> = {}) =>
+  renderHook((options: UseEventSourceOptions) => useEventSource(options), {
+    initialProps: makeOptions(overrides)
   });
 
 describe('useEventSource hook', () => {
@@ -143,11 +146,7 @@ describe('useEventSource hook', () => {
     act(() => FakeEventSource.latest().open());
     act(() => FakeEventSource.latest().fail());
 
-    rerender({
-      url: 'https://example.test/stream?run=1',
-      eventTypes: ['log'],
-      onEvent: latestOnEvent
-    });
+    rerender(makeOptions({ onEvent: latestOnEvent }));
     expect(FakeEventSource.instances).toHaveLength(1);
 
     act(() => vi.advanceTimersByTime(1_000));
@@ -166,26 +165,15 @@ describe('useEventSource hook', () => {
 
   it('closes the stream and cancels a pending reconnect when disabled', () => {
     const { result, rerender } = renderEventSource();
-    const onEvent = vi.fn();
 
     act(() => FakeEventSource.latest().fail());
-    rerender({
-      url: 'https://example.test/stream?run=1',
-      eventTypes: ['log'],
-      onEvent,
-      enabled: false
-    });
+    rerender(makeOptions({ enabled: false }));
     act(() => vi.advanceTimersByTime(60_000));
 
     expect(FakeEventSource.instances).toHaveLength(1);
     expect(result.current.status).toBe('closed');
 
-    rerender({
-      url: 'https://example.test/stream?run=1',
-      eventTypes: ['log'],
-      onEvent,
-      enabled: true
-    });
+    rerender(makeOptions({ enabled: true }));
     expect(FakeEventSource.instances).toHaveLength(2);
     expect(FakeEventSource.openCount()).toBe(1);
   });

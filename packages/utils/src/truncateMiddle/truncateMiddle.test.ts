@@ -13,6 +13,6 @@ describe('truncateMiddle', () => {
     const result = truncateMiddle(text, maxLength);
 
     expect(result).toBe(expected);
-    expect(result.length).toBeLessThanOrEqual(Math.max(maxLength, 0));
+    expect(result.length).toBeLessThanOrEqual(maxLength);
   });
 });
