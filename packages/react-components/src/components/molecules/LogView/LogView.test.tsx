@@ -83,25 +83,36 @@ describe('MntLogView', () => {
     expect(screen.queryByRole('button', { name: 'Jump to end' })).toBeNull();
   });
 
-  it('returns to the bottom when its container resizes while following', () => {
-    let resize = () => {};
+  it('returns to the bottom on a container resize only while following', () => {
+    // Like the real observer, the stub only reports resizes of an element it is still observing.
+    const observed = new Map<Element, () => void>();
     vi.stubGlobal(
       'ResizeObserver',
       class {
-        constructor(callback: () => void) {
-          resize = callback;
+        constructor(private callback: () => void) {}
+        observe(element: Element) {
+          observed.set(element, this.callback);
         }
-        observe() {}
-        disconnect() {}
+        disconnect() {
+          observed.clear();
+        }
       }
     );
     const { log } = renderLog();
-
     // A shorter container leaves scrollTop where it was, away from the new bottom.
-    log.scrollTop = 500;
-    resize();
+    const resizeAwayFromBottom = () => {
+      log.scrollTop = 500;
+      observed.get(log)?.();
+    };
+
+    resizeAwayFromBottom();
 
     expect(log.scrollTop).toBe(900);
+
+    fireEvent.wheel(log, { deltaY: -100 });
+    resizeAwayFromBottom();
+
+    expect(log.scrollTop).toBe(500);
   });
 
   it('renders where ResizeObserver does not exist', () => {
