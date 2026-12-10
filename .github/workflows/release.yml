@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - master
+  # Retries a failed publish. Re-running an old run would try to version again.
+  workflow_dispatch:
 
 # Two runs versioning at once would race to push to master.
 concurrency:
@@ -14,6 +16,8 @@ jobs:
   release:
     name: Release
     runs-on: ubuntu-latest
+    # A manual run from another branch would publish unmerged code.
+    if: github.ref == 'refs/heads/master'
     permissions:
       # Push the version commit and tags.
       contents: write
