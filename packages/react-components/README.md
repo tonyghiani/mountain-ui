@@ -86,9 +86,9 @@ Without any setup the theme follows the system's `prefers-color-scheme`. Set `da
 <div data-theme="dark" class="bg-surface text-text">...</div>
 ```
 
-The stylesheet also redefines Tailwind's `dark:` variant to follow the same rules.
+The stylesheet also redefines Tailwind's `dark:` variant to follow the attribute and the system preference. It handles one theme nested inside the other, but not a third level, where only the tokens stay correct. A `@custom-variant dark` of your own declared after the import replaces it.
 
-To change a colour, set its variable for each theme. The dark selector covers an explicit `data-theme="dark"`; add the media query if you also rely on the system preference:
+To change a colour, set its `--c-*` variable rather than the Tailwind `--color-*` one, which not every component style reads. Set it for each theme: the first block alone would also apply in dark mode, and the media query covers a dark system with no attribute.
 
 ```css
 :root,

@@ -64,7 +64,7 @@ export const MntCodeBlock = ({
     <Highlight theme={THEME} code={code} language={syntax as Language}>
       {({ tokens, getLineProps, getTokenProps }: RenderProps) => {
         return (
-          <CodeBlockContainer data-theme='dark' {...props}>
+          <CodeBlockContainer {...props} data-theme='dark'>
             <span className='mnt-codeblock-syntax'>{syntax}</span>
             <pre
               className='mnt-codeblock-pre'
