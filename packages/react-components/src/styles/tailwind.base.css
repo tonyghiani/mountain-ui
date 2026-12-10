@@ -1,2 +1,9 @@
 @import 'tailwindcss';
 @import '../styles.css';
+
+/* Storybook paints the page and the docs previews white, whatever the theme. */
+body,
+.docs-story {
+  background-color: var(--c-surface) !important;
+  color: var(--c-text);
+}

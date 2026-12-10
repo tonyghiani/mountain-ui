@@ -64,17 +64,104 @@
   --shadow-input-focus: inset 0 0 0 3px var(--text-input);
 }
 
+/*
+ * Semantic colour utilities, such as bg-surface, text-text-muted and border-border.
+ * Inline, so each one reads the theme of the element it is on. Override the --c-* variables to change a colour.
+ */
+@theme inline {
+  --color-surface: var(--c-surface);
+  --color-surface-raised: var(--c-surface-raised);
+  --color-surface-sunken: var(--c-surface-sunken);
+  --color-text: var(--c-text);
+  --color-text-muted: var(--c-text-muted);
+  --color-border: var(--c-border);
+  --color-accent: var(--c-accent);
+  --color-ok: var(--c-ok);
+  --color-warn: var(--c-warn);
+  --color-danger: var(--c-danger);
+  --color-active: var(--c-active);
+}
+
+/*
+ * dark: follows the data-theme attribute, and the system preference where no attribute is set.
+ * It handles one theme nested in the other; the colour tokens follow the nearest attribute at any depth.
+ */
+@custom-variant dark {
+  &:where([data-theme='dark'], [data-theme='dark'] *):not(
+      :where([data-theme='dark'] [data-theme='light'], [data-theme='dark'] [data-theme='light'] *)
+    ) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:where(:not([data-theme], [data-theme] *)) {
+      @slot;
+    }
+  }
+}
+
+/* The elements that take the dark colours themselves: those marked dark, and an unmarked root on a dark system. */
+@custom-variant mnt-dark-root {
+  &:where([data-theme='dark']) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme])) {
+      @slot;
+    }
+  }
+}
+
 @layer base {
-  :root {
-    --c-text-primary: var(--color-dark);
-    --c-text-secondary: var(--color-gray-600);
-    --c-text-caption: var(--color-gray-500);
-    --c-heading1: var(--c-heading, var(--color-dark));
-    --c-heading2: var(--c-heading, var(--color-dark));
-    --c-heading3: var(--c-heading, var(--color-dark));
-    --c-heading4: var(--c-heading, var(--color-dark));
-    --c-heading5: var(--c-heading, var(--color-dark));
-    --c-heading6: var(--c-heading, var(--color-dark));
+  :root,
+  [data-theme='light'] {
+    color-scheme: light;
+
+    --c-surface: var(--color-light);
+    --c-surface-raised: hsl(0, 0%, 100%);
+    --c-surface-sunken: hsl(210, 20%, 95%);
+    --c-text: var(--color-dark);
+    --c-text-muted: hsl(215, 14%, 34%);
+    --c-border: hsl(220, 13%, 87%);
+    --c-accent: hsl(224, 76%, 44%);
+    --c-ok: hsl(143, 70%, 22%);
+    --c-warn: hsl(26, 90%, 29%);
+    --c-danger: hsl(0, 74%, 36%);
+    --c-active: hsl(272, 72%, 42%);
+  }
+
+  :root,
+  [data-theme] {
+    @variant mnt-dark-root {
+      color-scheme: dark;
+
+      --c-surface: var(--color-dark);
+      --c-surface-raised: hsl(210, 14%, 13%);
+      --c-surface-sunken: hsl(210, 16%, 6%);
+      --c-text: hsl(210, 20%, 93%);
+      --c-text-muted: hsl(215, 14%, 68%);
+      --c-border: hsl(210, 12%, 25%);
+      --c-accent: hsl(213, 94%, 70%);
+      --c-ok: hsl(142, 69%, 58%);
+      --c-warn: hsl(45, 93%, 58%);
+      --c-danger: hsl(0, 91%, 78%);
+      --c-active: hsl(270, 95%, 77%);
+    }
+  }
+
+  /* Declared on every themed element, because a var() resolves where it is declared. */
+  :root,
+  [data-theme] {
+    --c-text-primary: var(--c-text);
+    --c-text-secondary: var(--c-text-muted);
+    --c-text-caption: var(--c-text-muted);
+    --c-heading1: var(--c-heading, var(--c-text));
+    --c-heading2: var(--c-heading, var(--c-text));
+    --c-heading3: var(--c-heading, var(--c-text));
+    --c-heading4: var(--c-heading, var(--c-text));
+    --c-heading5: var(--c-heading, var(--c-text));
+    --c-heading6: var(--c-heading, var(--c-text));
   }
 }
 
@@ -95,7 +182,7 @@
 
 @utility mnt-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: var(--color-gray-400) transparent;
+  scrollbar-color: var(--c-text-muted) transparent;
 
   &::-webkit-scrollbar {
     background-color: transparent;
@@ -104,14 +191,14 @@
   }
 
   &::-webkit-scrollbar-thumb {
-    background-color: var(--color-gray-400);
+    background-color: var(--c-text-muted);
     background-clip: content-box;
     border-radius: var(--radius-lg);
     border: 6px solid transparent;
   }
 
   &::-webkit-scrollbar-thumb:hover {
-    background-color: var(--color-gray-300);
+    background-color: var(--c-border);
   }
 }
 

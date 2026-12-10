@@ -4,27 +4,27 @@
     @apply relative grid h-dvh grid-cols-1 grid-rows-[auto_auto_minmax(0,1fr)_auto] md:grid-cols-[auto_minmax(0,1fr)] md:grid-rows-[auto_minmax(0,1fr)_auto];
   }
   .mnt-app-shell-skip-link {
-    @apply absolute start-2 top-2 z-50 -translate-y-[200%] rounded-md bg-light px-3 py-2 shadow-md focus:translate-y-0 focus-visible:outline-2 focus-visible:outline-blue-500;
+    @apply absolute start-2 top-2 z-50 -translate-y-[200%] rounded-md bg-surface-raised text-text px-3 py-2 shadow-md focus:translate-y-0 focus-visible:outline-2 focus-visible:outline-accent;
   }
   .mnt-app-shell-header {
-    @apply col-span-full row-start-1 border-b border-gray-200;
+    @apply col-span-full row-start-1 border-b border-border;
   }
   .mnt-app-shell-nav {
-    @apply row-start-2 flex gap-1 overflow-x-auto border-b border-gray-200 p-3 mnt-scrollbar md:col-start-1 md:w-60 md:flex-col md:overflow-x-visible md:overflow-y-auto md:border-b-0 md:border-e;
+    @apply row-start-2 flex gap-1 overflow-x-auto border-b border-border p-3 mnt-scrollbar md:col-start-1 md:w-60 md:flex-col md:overflow-x-visible md:overflow-y-auto md:border-b-0 md:border-e;
   }
   .mnt-app-shell-main {
     @apply row-start-3 overflow-auto outline-none mnt-scrollbar md:col-start-2 md:row-start-2;
   }
   .mnt-app-shell-footer {
-    @apply col-span-full row-start-4 border-t border-gray-200 md:row-start-3;
+    @apply col-span-full row-start-4 border-t border-border md:row-start-3;
   }
   .mnt-app-shell-nav-item {
-    @apply flex shrink-0 items-center justify-between gap-2 rounded-md px-3 py-2 text-start text-secondaryBody text-(--c-text-primary) no-underline hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-blue-500 md:w-full;
+    @apply flex shrink-0 items-center justify-between gap-2 rounded-md px-3 py-2 text-start text-secondaryBody text-(--c-text-primary) no-underline hover:bg-text/5 focus-visible:outline-2 focus-visible:outline-accent md:w-full;
   }
   .mnt-app-shell-nav-item[aria-current='page'] {
-    @apply bg-gray-200 font-semibold;
+    @apply bg-text/10 font-semibold;
   }
   .mnt-app-shell-nav-badge {
-    @apply min-w-5 rounded-full bg-gray-300 px-1.5 text-center text-caption;
+    @apply min-w-5 rounded-full bg-text/10 px-1.5 text-center text-caption;
   }
 }

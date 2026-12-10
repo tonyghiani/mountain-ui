@@ -3,7 +3,7 @@
     @apply overflow-hidden;
   }
   .mnt-accordion-summary {
-    @apply block w-full text-start cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-600;
+    @apply block w-full text-start cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent;
   }
   .mnt-accordion-detail {
     @apply [interpolate-size:allow-keywords] will-change-[height] transition-height ease-in-out duration-150;

@@ -3,16 +3,16 @@
     @apply flex items-start gap-3 rounded-lg border-s-4 border-solid p-4 text-body;
   }
   .mnt-alert-info {
-    @apply border-blue-500 bg-blue-50 text-blue-900;
+    @apply border-accent bg-accent/10 text-text;
   }
   .mnt-alert-success {
-    @apply border-green-500 bg-green-50 text-green-900;
+    @apply border-ok bg-ok/10 text-text;
   }
   .mnt-alert-warning {
-    @apply border-yellow-500 bg-yellow-50 text-yellow-900;
+    @apply border-warn bg-warn/10 text-text;
   }
   .mnt-alert-danger {
-    @apply border-red-500 bg-red-50 text-red-900;
+    @apply border-danger bg-danger/10 text-text;
   }
   .mnt-alert-body {
     @apply flex flex-1 flex-col gap-1 min-w-0;

@@ -4,7 +4,7 @@
   }
   .mnt-modal:modal {
     /* Tailwind 4's preflight zeroes every margin, which drops the browser's centring of a modal dialog. */
-    @apply relative m-auto md:max-w-(--breakpoint-md) rounded-xl shadow-lg mnt-scrollbar;
+    @apply relative m-auto md:max-w-(--breakpoint-md) rounded-xl bg-surface-raised text-text shadow-lg mnt-scrollbar;
   }
   .mnt-modal::backdrop {
     @apply bg-dark/50 supports-[backdrop-filter]:backdrop-blur-sm;

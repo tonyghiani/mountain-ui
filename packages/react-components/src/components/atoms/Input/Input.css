@@ -1,6 +1,6 @@
 @layer components {
   .mnt-input {
-    @apply w-full relative has-[.mnt-input-node:focus]:[--text-input:var(--color-blue-600)] has-[.mnt-input-node:focus]:[--bg-input:var(--color-blue-50)];
+    @apply w-full relative has-[.mnt-input-node:focus]:[--text-input:var(--c-accent)] has-[.mnt-input-node:focus]:[--bg-input:color-mix(in_oklab,var(--c-accent)_8%,var(--c-surface))];
   }
   /*
    * Focus styles follow the input itself, so a focused adornment button shows only its own outline.
@@ -12,18 +12,18 @@
   }
   /* The wrapper draws the focus indicator, so the input draws no second ring inside it. */
   .mnt-input-node {
-    @apply w-full text-dark font-medium border-0 bg-transparent outline-none placeholder:font-normal placeholder:text-gray-600 disabled:cursor-not-allowed;
+    @apply w-full text-text font-medium border-0 bg-transparent outline-none placeholder:font-normal placeholder:text-text-muted disabled:cursor-not-allowed;
   }
   .mnt-input-default {
-    @apply [--text-input:var(--color-gray-500)] [--bg-input:var(--color-gray-50)];
+    @apply [--text-input:var(--c-text-muted)] [--bg-input:var(--c-surface-raised)];
   }
   .mnt-input-success {
-    @apply [--text-input:var(--color-green-700)] [--bg-input:var(--color-emerald-50)];
+    @apply [--text-input:var(--c-ok)] [--bg-input:color-mix(in_oklab,var(--c-ok)_8%,var(--c-surface))];
   }
   .mnt-input-warning {
-    @apply [--text-input:var(--color-yellow-700)] [--bg-input:var(--color-yellow-50)];
+    @apply [--text-input:var(--c-warn)] [--bg-input:color-mix(in_oklab,var(--c-warn)_8%,var(--c-surface))];
   }
   .mnt-input-error {
-    @apply [--text-input:var(--color-red-600)] [--bg-input:var(--color-red-50)];
+    @apply [--text-input:var(--c-danger)] [--bg-input:color-mix(in_oklab,var(--c-danger)_8%,var(--c-surface))];
   }
 }

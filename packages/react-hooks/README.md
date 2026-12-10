@@ -69,6 +69,26 @@ function App() {
 export default App;
 ```
 
+## Driving the Mountain UI theme
+
+[`@mountain-ui/react-components`](../react-components#light-and-dark-themes) switches theme with a `data-theme` attribute. Write the value of `useDarkMode` to it:
+
+```jsx
+const [isDarkMode, setDarkMode] = useDarkMode();
+
+useEffect(() => {
+  document.documentElement.dataset.theme = isDarkMode ? 'dark' : 'light';
+}, [isDarkMode]);
+
+return <button onClick={() => setDarkMode(!isDarkMode)}>Toggle theme</button>;
+```
+
+To follow the system preference alone, leave the attribute off: the stylesheet already does that. `usePrefersDarkMode` returns the same preference to your code:
+
+```jsx
+const prefersDarkMode = usePrefersDarkMode();
+```
+
 ## Custom Hooks
 
 For detailed information about each custom hook, refer to the sub-pages:
