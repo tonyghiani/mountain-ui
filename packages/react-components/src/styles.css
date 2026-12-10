@@ -127,7 +127,7 @@
     --c-accent: hsl(224, 76%, 44%);
     --c-ok: hsl(143, 70%, 22%);
     --c-warn: hsl(26, 90%, 29%);
-    --c-danger: hsl(0, 74%, 40%);
+    --c-danger: hsl(0, 74%, 36%);
     --c-active: hsl(272, 72%, 42%);
   }
 
@@ -145,7 +145,7 @@
       --c-accent: hsl(213, 94%, 70%);
       --c-ok: hsl(142, 69%, 58%);
       --c-warn: hsl(45, 93%, 58%);
-      --c-danger: hsl(0, 91%, 74%);
+      --c-danger: hsl(0, 91%, 78%);
       --c-active: hsl(270, 95%, 77%);
     }
   }
