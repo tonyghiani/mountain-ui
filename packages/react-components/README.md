@@ -80,7 +80,7 @@ The components colour themselves with semantic tokens, each with a light and a d
 
 Each token is also a Tailwind colour, so `bg-surface`, `text-text-muted` and `border-border` work in your own markup.
 
-Without any setup the theme follows the system's `prefers-color-scheme`. Set `data-theme="dark"` or `data-theme="light"` on any element to choose the theme for everything inside it. The attribute changes the tokens but paints nothing, so give that element a background and text colour:
+Without any setup the theme follows the system's `prefers-color-scheme`. Set `data-theme="dark"` or `data-theme="light"` on any element to choose the theme for everything inside it. Any other value counts as light and turns the system preference off. The attribute changes the tokens but paints nothing, so give that element a background and text colour:
 
 ```html
 <div data-theme="dark" class="bg-surface text-text">...</div>
@@ -109,21 +109,24 @@ To change a colour, set its `--c-*` variable rather than the Tailwind `--color-*
 
 ### Theme switch
 
-`useDarkMode` from [`@mountain-ui/react-hooks`](../react-hooks) follows the system preference until the user picks a theme, then remembers the choice. Render its value into the attribute:
+`useDarkMode` from [`@mountain-ui/react-hooks`](../react-hooks) follows the system preference until the user picks a theme, then remembers the choice. Write its value to the attribute on `<html>`, so the page background and scrollbars follow too:
 
 ```jsx
+import { useEffect } from 'react';
 import { MntButton } from '@mountain-ui/react-components';
 import { useDarkMode } from '@mountain-ui/react-hooks';
 
-function App() {
+function ThemeSwitch() {
   const [isDarkMode, setDarkMode] = useDarkMode();
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = isDarkMode ? 'dark' : 'light';
+  }, [isDarkMode]);
+
   return (
-    <div data-theme={isDarkMode ? 'dark' : 'light'} className='min-h-screen bg-surface text-text'>
-      <MntButton onClick={() => setDarkMode(!isDarkMode)}>
-        Switch to {isDarkMode ? 'light' : 'dark'} theme
-      </MntButton>
-    </div>
+    <MntButton onClick={() => setDarkMode(!isDarkMode)}>
+      Switch to {isDarkMode ? 'light' : 'dark'} theme
+    </MntButton>
   );
 }
 ```

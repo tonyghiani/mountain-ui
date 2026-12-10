@@ -35,13 +35,34 @@ describe('styles.css', () => {
 
   it.each(['text', 'text-muted'])('keeps %s readable on the surface in both themes', token => {
     const source = readFileSync(STYLES_PATH, 'utf8');
-    const [lightText, darkText] = getThemeColors(source, token);
-    const [lightSurface, darkSurface] = getThemeColors(source, 'surface');
+    const [lightText, darkText] = getThemeColors(source, token).map(toRgb);
+    const [lightSurface, darkSurface] = getThemeColors(source, 'surface').map(toRgb);
 
     // WCAG AA for normal text.
     expect(getContrast(lightText, lightSurface)).toBeGreaterThanOrEqual(4.5);
     expect(getContrast(darkText, darkSurface)).toBeGreaterThanOrEqual(4.5);
   });
+
+  // The strongest tint a button's text sits on: hovered, inside an alert of the same colour.
+  it.each(['accent', 'ok', 'warn', 'danger', 'active'])(
+    'keeps a hovered %s shade button readable inside an alert',
+    token => {
+      const source = readFileSync(STYLES_PATH, 'utf8');
+      const colors = getThemeColors(source, token).map(toRgb);
+      const surfaces = getThemeColors(source, 'surface').map(toRgb);
+      const buttonAlpha = getPercentage(
+        'atoms/Button/Button.css',
+        /mnt-btn-shade \{[^}]*hover:\[--mnt-btn-bg-alpha:(\d+)%\]/
+      );
+      const alertAlpha = getPercentage('atoms/Alert/Alert.css', /bg-danger\/(\d+)/);
+
+      colors.forEach((color, theme) => {
+        const alert = blend(color, surfaces[theme], alertAlpha);
+
+        expect(getContrast(color, blend(color, alert, buttonAlpha))).toBeGreaterThanOrEqual(4.5);
+      });
+    }
+  );
 });
 
 // A palette step or a fixed colour looks the same in both themes, so one of the two breaks.
@@ -79,23 +100,40 @@ function getThemeColors(source: string, token: string) {
   });
 }
 
-/** WCAG 2 contrast ratio of two `hsl(h, s%, l%)` colours. */
-function getContrast(first: string, second: string) {
+function getPercentage(componentFile: string, pattern: RegExp) {
+  return (
+    Number(readFileSync(resolve(COMPONENTS_PATH, componentFile), 'utf8').match(pattern)![1]) / 100
+  );
+}
+
+/** Converts an `hsl(h, s%, l%)` colour to RGB channels between 0 and 1. */
+function toRgb(color: string) {
+  const [hue, saturation, lightness] = color.match(/[\d.]+/g)!.map(Number);
+  const chroma = (saturation / 100) * Math.min(lightness / 100, 1 - lightness / 100);
+
+  return [0, 8, 4].map(offset => {
+    const k = (offset + hue / 30) % 12;
+
+    return lightness / 100 - chroma * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+  });
+}
+
+/** The colour seen when `top` covers `bottom` at the given opacity. */
+function blend(top: number[], bottom: number[], alpha: number) {
+  return top.map((channel, index) => alpha * channel + (1 - alpha) * bottom[index]);
+}
+
+/** WCAG 2 contrast ratio of two RGB colours. */
+function getContrast(first: number[], second: number[]) {
   const [darker, lighter] = [getLuminance(first), getLuminance(second)].sort((a, b) => a - b);
 
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-function getLuminance(color: string) {
-  const [hue, saturation, lightness] = color.match(/[\d.]+/g)!.map(Number);
-  const chroma = (saturation / 100) * Math.min(lightness / 100, 1 - lightness / 100);
-
-  const [red, green, blue] = [0, 8, 4].map(offset => {
-    const k = (offset + hue / 30) % 12;
-    const channel = lightness / 100 - chroma * Math.max(-1, Math.min(k - 3, 9 - k, 1));
-
-    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
-  });
+function getLuminance(rgb: number[]) {
+  const [red, green, blue] = rgb.map(channel =>
+    channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+  );
 
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
 }

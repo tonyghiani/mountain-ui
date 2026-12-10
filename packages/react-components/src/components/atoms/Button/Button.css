@@ -21,7 +21,7 @@
     @apply text-text-muted [--mnt-btn-bg:var(--c-text-muted)];
   }
   .mnt-btn-shade {
-    @apply [--mnt-btn-bg-alpha:20%] hover:[--mnt-btn-bg-alpha:30%];
+    @apply [--mnt-btn-bg-alpha:12%] hover:[--mnt-btn-bg-alpha:18%];
   }
   .mnt-btn-solid {
     @apply text-surface!;
@@ -32,7 +32,7 @@
     }
   }
   .mnt-btn-outline {
-    @apply [--mnt-btn-bg-alpha:10%] hover:[--mnt-btn-bg-alpha:30%] shadow-outline-button;
+    @apply [--mnt-btn-bg-alpha:10%] hover:[--mnt-btn-bg-alpha:18%] shadow-outline-button;
   }
   .mnt-btn-gradient {
     @apply bg-linear-to-br hover:bg-linear-to-r from-(--mnt-btn-bg) to-[color-mix(in_oklab,var(--mnt-btn-bg)_75%,var(--c-text))] text-surface!;
