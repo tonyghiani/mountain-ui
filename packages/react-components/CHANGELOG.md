@@ -329,6 +329,17 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 - **react-components:** 🐛 pass letter-spacing ([834ef9c](https://github.com/tonyghiani/mountain-ui/commit/834ef9c80240113392add2c8fbf441fd4e565584))
 
+## 2.1.0
+
+### Minor Changes
+
+- [#33](https://github.com/tonyghiani/mountain-ui/pull/33) [`abbebb7`](https://github.com/tonyghiani/mountain-ui/commit/abbebb7d1c67beeef1b6906e3b8094802c0bb345) Thanks [@tonyghiani](https://github.com/tonyghiani)! - Add semantic colour tokens (`surface`, `surface-raised`, `surface-sunken`, `text`, `text-muted`, `border`, `accent`, `ok`, `warn`, `danger`, `active`) with a light and a dark theme, and move every component onto them.
+
+  - **Check this when upgrading:** the theme now follows `prefers-color-scheme`, so users with a dark system get dark components. To keep your app light, set `data-theme="light"` on `<html>`.
+  - `data-theme="dark"` or `data-theme="light"` on any element sets the theme inside it, and Tailwind's `dark:` variant now follows the same rules.
+  - Some light colours changed: role colours are darker for contrast, inline code is now light, and `MntCodeBlock` stays dark.
+  - `--c-text-primary`, `--c-text-secondary`, `--c-text-caption` and `--c-heading*` now point at the new tokens. Each element with `data-theme`, including `MntCodeBlock`, declares them again, so an override on `:root` does not reach inside it. `--c-heading` still does, and applies to both themes, so pick a colour that reads on both or set it per theme.
+
 ## 2.0.0
 
 ### Major Changes
