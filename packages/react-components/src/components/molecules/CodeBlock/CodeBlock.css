@@ -1,15 +1,15 @@
 @layer components {
   .mnt-codeblock {
-    @apply relative overflow-hidden rounded-xl border-4 border-solid border-sky-950 shadow-xl;
+    @apply relative overflow-hidden rounded-xl border-4 border-solid border-surface-sunken shadow-xl;
   }
   .mnt-codeblock-syntax {
-    @apply absolute top-1 right-1 px-2 py-0.5 rounded-md uppercase text-caption text-light font-bold bg-sky-700;
+    @apply absolute top-1 right-1 px-2 py-0.5 rounded-md uppercase text-caption text-surface font-bold bg-accent;
   }
   .mnt-codeblock-pre {
-    @apply mnt-scrollbar overflow-auto m-0 p-4 bg-sky-950;
+    @apply mnt-scrollbar overflow-auto m-0 p-4 bg-surface-sunken;
   }
   /* The ring sits inside because the container clips its overflow. */
   .mnt-codeblock-pre:focus-visible {
-    @apply outline-2 -outline-offset-2 outline-sky-400;
+    @apply outline-2 -outline-offset-2 outline-accent;
   }
 }

@@ -49,6 +49,7 @@ export type MntCodeBlockProps = React.ComponentPropsWithRef<typeof CodeBlockCont
  * Enhances code presentation, readability, and formatting within a UI, ideal for showcasing programming snippets or examples.
  * `aria-label` or `aria-labelledby` name the scrollable code region, which defaults to "<syntax> code".
  * Give each block its own name when a page shows several.
+ * It stays dark in both themes, because its syntax colours are made for a dark background.
  */
 export const MntCodeBlock = ({
   children,
@@ -63,7 +64,7 @@ export const MntCodeBlock = ({
     <Highlight theme={THEME} code={code} language={syntax as Language}>
       {({ tokens, getLineProps, getTokenProps }: RenderProps) => {
         return (
-          <CodeBlockContainer {...props}>
+          <CodeBlockContainer data-theme='dark' {...props}>
             <span className='mnt-codeblock-syntax'>{syntax}</span>
             <pre
               className='mnt-codeblock-pre'

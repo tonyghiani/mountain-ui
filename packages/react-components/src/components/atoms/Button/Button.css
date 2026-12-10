@@ -1,41 +1,41 @@
 @layer components {
   .mnt-btn {
-    @apply relative flex-center gap-2 w-fit border-0 rounded-lg font-medium text-body py-2 px-4 cursor-pointer transition ease-out duration-150 bg-(--mnt-btn-bg)/(--mnt-btn-bg-alpha) [--mnt-btn-bg-alpha:100%] disabled:text-gray-700 disabled:bg-gray-100 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600;
+    @apply relative flex-center gap-2 w-fit border-0 rounded-lg font-medium text-body py-2 px-4 cursor-pointer transition ease-out duration-150 bg-(--mnt-btn-bg)/(--mnt-btn-bg-alpha) [--mnt-btn-bg-alpha:100%] disabled:text-text-muted disabled:bg-surface-sunken disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
   }
   .mnt-btn-primary {
-    @apply text-blue-700 [--mnt-btn-bg:var(--color-blue-600)] from-blue-600 to-blue-400;
+    @apply text-accent [--mnt-btn-bg:var(--c-accent)] from-accent to-[color-mix(in_oklab,var(--c-accent)_75%,var(--c-text))];
   }
   .mnt-btn-accent {
-    @apply text-purple-700 [--mnt-btn-bg:var(--color-purple-600)] from-purple-600 to-purple-400;
+    @apply text-active [--mnt-btn-bg:var(--c-active)] from-active to-[color-mix(in_oklab,var(--c-active)_75%,var(--c-text))];
   }
   .mnt-btn-success {
-    @apply text-green-600 [--mnt-btn-bg:var(--color-green-600)] from-green-600 to-green-400;
+    @apply text-ok [--mnt-btn-bg:var(--c-ok)] from-ok to-[color-mix(in_oklab,var(--c-ok)_75%,var(--c-text))];
   }
   .mnt-btn-warning {
-    @apply text-yellow-600 [--mnt-btn-bg:var(--color-yellow-500)] from-yellow-600 to-yellow-400;
+    @apply text-warn [--mnt-btn-bg:var(--c-warn)] from-warn to-[color-mix(in_oklab,var(--c-warn)_75%,var(--c-text))];
   }
   .mnt-btn-danger {
-    @apply text-red-700 [--mnt-btn-bg:var(--color-red-600)] from-red-600 to-red-400;
+    @apply text-danger [--mnt-btn-bg:var(--c-danger)] from-danger to-[color-mix(in_oklab,var(--c-danger)_75%,var(--c-text))];
   }
   .mnt-btn-disabled {
-    @apply text-gray-600 [--mnt-btn-bg:var(--color-gray-500)] from-gray-600 to-gray-400;
+    @apply text-text-muted [--mnt-btn-bg:var(--c-text-muted)] from-text-muted to-[color-mix(in_oklab,var(--c-text-muted)_75%,var(--c-text))];
   }
   .mnt-btn-shade {
     @apply [--mnt-btn-bg-alpha:20%] hover:[--mnt-btn-bg-alpha:30%];
   }
   .mnt-btn-solid {
-    @apply text-light!;
+    @apply text-surface!;
 
-    /* A disabled button turns gray, where light text cannot be read. A loading one keeps its color. */
+    /* A disabled button turns sunken, where surface text cannot be read. A loading one keeps its color. */
     &:disabled:not(.mnt-btn-loading) {
-      @apply text-gray-700!;
+      @apply text-text-muted!;
     }
   }
   .mnt-btn-outline {
     @apply [--mnt-btn-bg-alpha:10%] hover:[--mnt-btn-bg-alpha:30%] shadow-outline-button;
   }
   .mnt-btn-gradient {
-    @apply bg-linear-to-br hover:bg-linear-to-r text-light!;
+    @apply bg-linear-to-br hover:bg-linear-to-r text-surface!;
   }
   .mnt-btn-link {
     @apply bg-transparent! hover:underline underline-offset-4;
@@ -46,7 +46,7 @@
   /*
    * The content stays in place, only transparent, so the button keeps its width and accessible name.
    * A loading button is disabled but keeps its own background, so the spinner stays readable
-   * on variants with light text such as solid.
+   * on variants with surface-coloured text such as solid.
    */
   .mnt-btn-loading {
     @apply cursor-wait! disabled:bg-(--mnt-btn-bg)/(--mnt-btn-bg-alpha) [&>:not(.mnt-btn-spinner)]:opacity-0;

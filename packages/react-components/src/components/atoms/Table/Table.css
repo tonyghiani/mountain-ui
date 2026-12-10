@@ -3,11 +3,11 @@
     @apply relative w-full border-collapse font-normal text-secondaryBody text-(--c-text-primary);
 
     & th {
-      @apply px-4 py-3 font-medium text-(--c-text-secondary) border-b-2 border-gray-200;
+      @apply px-4 py-3 font-medium text-(--c-text-secondary) border-b-2 border-border;
     }
 
     & td {
-      @apply px-4 py-3 border-b border-gray-100;
+      @apply px-4 py-3 border-b border-border;
     }
 
     & .mnt-table-message {
@@ -18,7 +18,7 @@
     @apply pb-3 text-start font-medium text-body;
   }
   .mnt-table-row-interactive {
-    @apply cursor-pointer transition-colors ease-out duration-150 hover:bg-gray-50 focus-visible:bg-blue-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-600;
+    @apply cursor-pointer transition-colors ease-out duration-150 hover:bg-text/5 focus-visible:bg-accent/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent;
   }
   .mnt-table-spinner {
     @apply inline-block size-6 rounded-full border-2 border-current border-r-transparent animate-spin motion-reduce:animate-none;

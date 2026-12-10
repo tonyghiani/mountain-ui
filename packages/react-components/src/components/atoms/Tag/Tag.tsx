@@ -28,15 +28,15 @@ const TAG_SIZES = {
 } as const;
 
 export const TAG_STATUS = {
-  neutral: 'bg-gray-400',
-  info: 'bg-blue-400',
-  success: 'bg-emerald-400',
-  warning: 'bg-yellow-400',
-  danger: 'bg-red-400',
+  neutral: 'bg-text-muted',
+  info: 'bg-accent',
+  success: 'bg-ok',
+  warning: 'bg-warn',
+  danger: 'bg-danger',
   /**
    * Same as danger, kept for existing callers
    */
-  error: 'bg-red-400'
+  error: 'bg-danger'
 } as const;
 
 const TAG_STATUS_SIZES = {
@@ -102,7 +102,7 @@ export const MntTag = ({
 
   return (
     <TagContainer className={containerClasses} {...props}>
-      <MntText bold className={`text-light ${label}`}>
+      <MntText bold className={`text-surface ${label}`}>
         {children}
       </MntText>
       {!!status && <TagStatus status={status} size={size} aria-hidden='true' />}

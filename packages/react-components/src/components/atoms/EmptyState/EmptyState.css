@@ -3,7 +3,7 @@
     @apply flex flex-col items-center justify-center gap-2 p-8 text-center;
   }
   .mnt-empty-state-icon {
-    @apply text-4xl text-gray-400;
+    @apply text-4xl text-text-muted;
   }
   .mnt-empty-state-title {
     @apply text-h6 font-semibold text-(--c-text-primary);

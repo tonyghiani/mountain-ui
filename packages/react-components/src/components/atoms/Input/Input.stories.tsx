@@ -93,7 +93,7 @@ export const CustomClasses: Story = {
     <MntGrid columns={4}>
       <MntInput
         value='Marco Antonio Ghiani'
-        containerClassName='[--text-input:var(--color-purple-500)] [--bg-input:var(--color-purple-50)]'
+        containerClassName='[--text-input:var(--c-active)] [--bg-input:var(--c-surface-sunken)]'
         label='Name'
         caption='Oh no, your name seems too long!'
       />

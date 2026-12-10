@@ -3,15 +3,15 @@
     @apply flex flex-col gap-1.5 w-full;
   }
   .mnt-field-label {
-    @apply text-secondaryBody font-medium text-dark;
+    @apply text-secondaryBody font-medium text-text;
   }
   .mnt-field-required {
-    @apply ml-0.5 text-red-600;
+    @apply ml-0.5 text-danger;
   }
   .mnt-field-hint {
     @apply text-caption text-(--c-text-caption);
   }
   .mnt-field-error {
-    @apply text-caption text-red-600;
+    @apply text-caption text-danger;
   }
 }
