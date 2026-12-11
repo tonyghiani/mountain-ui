@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
+import { JSDOM } from 'jsdom';
 import { compile } from 'tailwindcss';
 
 import { inlineCssImports } from '../scripts/inline_css_imports';
@@ -31,6 +32,30 @@ describe('styles.css', () => {
     const compiler = await compile(css, { base: dirname(STYLES_PATH), loadStylesheet });
 
     expect(compiler.build([])).toContain('.mnt-btn-shade {');
+  });
+
+  // jsdom matches no prefers-color-scheme query, so this covers what classes and attributes decide.
+  it.each([
+    ['class="dark"', '', 'dark'],
+    ['class="dark"', 'class="light"', 'light'],
+    ['class="light"', 'class="dark"', 'dark'],
+    ['data-theme="dark"', 'class="light"', 'light'],
+    ['', 'class="dark" data-theme="light"', 'light'],
+    ['', 'class="light" data-theme="dark"', 'dark']
+  ])('themes <div %s><div %s> as %s', async (outer, inner, theme) => {
+    const css = `@import 'tailwindcss';\n${inlineCssImports(STYLES_PATH)}`;
+    const compiler = await compile(css, { base: dirname(STYLES_PATH), loadStylesheet });
+    const { window } = new JSDOM(`<style>${compiler.build(['dark:underline'])}</style>
+      <div data-theme="dark" id="dark"></div>
+      <div data-theme="light" id="light"></div>
+      <div ${outer}><div ${inner}><p class="dark:underline" id="probe"></p></div></div>`);
+    const getStyle = (id: string) => window.getComputedStyle(window.document.getElementById(id)!);
+    const probe = getStyle('probe');
+
+    expect(probe.getPropertyValue('--c-accent')).toBe(
+      getStyle(theme).getPropertyValue('--c-accent')
+    );
+    expect(probe.getPropertyValue('text-decoration-line') === 'underline').toBe(theme === 'dark');
   });
 
   it.each(['text', 'text-muted'])('keeps %s readable on the surface in both themes', token => {

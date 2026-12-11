@@ -83,18 +83,32 @@
 }
 
 /*
- * dark: follows the data-theme attribute, and the system preference where no attribute is set.
- * It handles one theme nested in the other; the colour tokens follow the nearest attribute at any depth.
+ * An element picks a theme with data-theme="dark" | "light" or the class dark | light.
+ * Where the two disagree on one element, the attribute wins.
+ *
+ * dark: follows both, and the system preference where neither is set.
+ * It handles one theme nested in the other; the colour tokens follow the nearest theme at any depth.
  */
 @custom-variant dark {
-  &:where([data-theme='dark'], [data-theme='dark'] *):not(
-      :where([data-theme='dark'] [data-theme='light'], [data-theme='dark'] [data-theme='light'] *)
+  &:where(
+      [data-theme='dark'],
+      [data-theme='dark'] *,
+      .dark:not([data-theme='light']),
+      .dark:not([data-theme='light']) *
+    ):not(
+      :where(
+        :is([data-theme='dark'], .dark:not([data-theme='light']))
+          :is([data-theme='light'], .light:not([data-theme='dark'])),
+        :is([data-theme='dark'], .dark:not([data-theme='light']))
+          :is([data-theme='light'], .light:not([data-theme='dark']))
+          *
+      )
     ) {
     @slot;
   }
 
   @media (prefers-color-scheme: dark) {
-    &:where(:not([data-theme], [data-theme] *)) {
+    &:where(:not([data-theme], [data-theme] *, .light, .light *, .dark, .dark *)) {
       @slot;
     }
   }
@@ -102,12 +116,12 @@
 
 /* The elements that take the dark colours themselves: those marked dark, and an unmarked root on a dark system. */
 @custom-variant mnt-dark-root {
-  &:where([data-theme='dark']) {
+  &:where([data-theme='dark'], .dark:not([data-theme='light'])) {
     @slot;
   }
 
   @media (prefers-color-scheme: dark) {
-    &:where(:root:not([data-theme])) {
+    &:where(:root:not([data-theme], .light, .dark)) {
       @slot;
     }
   }
@@ -115,7 +129,8 @@
 
 @layer base {
   :root,
-  [data-theme='light'] {
+  [data-theme='light'],
+  .light:not([data-theme='dark']) {
     color-scheme: light;
 
     --c-surface: var(--color-light);
@@ -132,7 +147,8 @@
   }
 
   :root,
-  [data-theme] {
+  [data-theme],
+  .dark {
     @variant mnt-dark-root {
       color-scheme: dark;
 
@@ -152,7 +168,9 @@
 
   /* Declared on every themed element, because a var() resolves where it is declared. */
   :root,
-  [data-theme] {
+  [data-theme],
+  .light,
+  .dark {
     --c-text-primary: var(--c-text);
     --c-text-secondary: var(--c-text-muted);
     --c-text-caption: var(--c-text-muted);
