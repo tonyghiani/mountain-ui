@@ -34,30 +34,6 @@ describe('styles.css', () => {
     expect(compiler.build([])).toContain('.mnt-btn-shade {');
   });
 
-  // jsdom matches no prefers-color-scheme query, so this covers what classes and attributes decide.
-  it.each([
-    ['class="dark"', '', 'dark'],
-    ['class="dark"', 'class="light"', 'light'],
-    ['class="light"', 'class="dark"', 'dark'],
-    ['data-theme="dark"', 'class="light"', 'light'],
-    ['', 'class="dark" data-theme="light"', 'light'],
-    ['', 'class="light" data-theme="dark"', 'dark']
-  ])('themes <div %s><div %s> as %s', async (outer, inner, theme) => {
-    const css = `@import 'tailwindcss';\n${inlineCssImports(STYLES_PATH)}`;
-    const compiler = await compile(css, { base: dirname(STYLES_PATH), loadStylesheet });
-    const { window } = new JSDOM(`<style>${compiler.build(['dark:underline'])}</style>
-      <div data-theme="dark" id="dark"></div>
-      <div data-theme="light" id="light"></div>
-      <div ${outer}><div ${inner}><p class="dark:underline" id="probe"></p></div></div>`);
-    const getStyle = (id: string) => window.getComputedStyle(window.document.getElementById(id)!);
-    const probe = getStyle('probe');
-
-    expect(probe.getPropertyValue('--c-accent')).toBe(
-      getStyle(theme).getPropertyValue('--c-accent')
-    );
-    expect(probe.getPropertyValue('text-decoration-line') === 'underline').toBe(theme === 'dark');
-  });
-
   it.each(['text', 'text-muted'])('keeps %s readable on the surface in both themes', token => {
     const source = readFileSync(STYLES_PATH, 'utf8');
     const [lightText, darkText] = getThemeColors(source, token).map(toRgb);
@@ -88,6 +64,40 @@ describe('styles.css', () => {
       });
     }
   );
+});
+
+// jsdom matches no prefers-color-scheme query, so this covers what classes and attributes decide.
+describe('theme selection', () => {
+  let themedCss: string;
+
+  beforeAll(async () => {
+    const css = `@import 'tailwindcss';\n${inlineCssImports(STYLES_PATH)}`;
+    const compiler = await compile(css, { base: dirname(STYLES_PATH), loadStylesheet });
+    themedCss = compiler.build(['dark:underline']);
+  });
+
+  it.each([
+    ['class="dark"', '', 'dark'],
+    ['class="dark"', 'class="light"', 'light'],
+    ['class="light"', 'class="dark"', 'dark'],
+    ['data-theme="dark"', 'class="light"', 'light'],
+    ['', 'class="dark" data-theme="light"', 'light'],
+    ['', 'class="light" data-theme="dark"', 'dark'],
+    // Tokens and dark: have to agree when both classes are set.
+    ['', 'class="dark light"', 'dark']
+  ])('themes <div %s><div %s> as %s', (outer, inner, theme) => {
+    const { window } = new JSDOM(`<style>${themedCss}</style>
+      <div data-theme="dark" id="dark"></div>
+      <div data-theme="light" id="light"></div>
+      <div ${outer}><div ${inner}><p class="dark:underline" id="probe"></p></div></div>`);
+    const getStyle = (id: string) => window.getComputedStyle(window.document.getElementById(id)!);
+    const probe = getStyle('probe');
+
+    expect(probe.getPropertyValue('--c-accent')).toBe(
+      getStyle(theme).getPropertyValue('--c-accent')
+    );
+    expect(probe.getPropertyValue('text-decoration-line') === 'underline').toBe(theme === 'dark');
+  });
 });
 
 // A palette step or a fixed colour looks the same in both themes, so one of the two breaks.

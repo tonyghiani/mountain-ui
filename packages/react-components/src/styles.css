@@ -130,7 +130,7 @@
 @layer base {
   :root,
   [data-theme='light'],
-  .light:not([data-theme='dark']) {
+  .light:where(:not([data-theme='dark'])) {
     color-scheme: light;
 
     --c-surface: var(--color-light);
