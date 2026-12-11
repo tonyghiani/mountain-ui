@@ -178,6 +178,20 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 - **icons:** 🐛 match dep version ([8774e8f](https://github.com/tonyghiani/mountain-ui/commit/8774e8f696890795e3696023df929835f0d48568))
 
+## 2.1.0
+
+### Minor Changes
+
+- [#34](https://github.com/tonyghiani/mountain-ui/pull/34) [`eda7cb9`](https://github.com/tonyghiani/mountain-ui/commit/eda7cb942bc7aa670d46c49c75d16afd01409c8b) Thanks [@tonyghiani](https://github.com/tonyghiani)! - Support dark mode in every component.
+
+  - `class="dark"` or `class="light"` on any element now sets the theme inside it, as `data-theme` does. The attribute wins when the two disagree on one element.
+  - **Check this when upgrading:**
+    - If your markup already uses a `dark` or `light` class for something else, those elements now change theme, and a `--c-*` override on `:root` no longer reaches inside them.
+    - To switch by class, add `.dark` and `.light` to your own `--c-*` overrides, as in the README.
+    - A toggle that only adds and removes `dark` cannot force light on a dark system. Set `light` when you remove `dark`.
+  - The `MntSelect` arrow is lighter in dark mode.
+  - `MntIcon` colours and the doc-tools `Button`, `Card` and `Code` have dark values.
+
 ## 2.0.0
 
 ### Major Changes
