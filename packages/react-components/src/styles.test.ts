@@ -1,9 +1,7 @@
-// @vitest-environment node
 import { readdirSync, readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
-import { JSDOM } from 'jsdom';
 import { compile } from 'tailwindcss';
 
 import { inlineCssImports } from '../scripts/inline_css_imports';
@@ -66,7 +64,6 @@ describe('styles.css', () => {
   );
 });
 
-// jsdom matches no prefers-color-scheme query, so this covers what classes and attributes decide.
 describe('theme selection', () => {
   let themedCss: string;
 
@@ -76,28 +73,40 @@ describe('theme selection', () => {
     themedCss = compiler.build(['dark:underline']);
   });
 
-  it.each([
-    ['class="dark"', '', 'dark'],
-    ['class="dark"', 'class="light"', 'light'],
-    ['class="light"', 'class="dark"', 'dark'],
-    ['data-theme="dark"', 'class="light"', 'light'],
-    ['', 'class="dark" data-theme="light"', 'light'],
-    ['', 'class="light" data-theme="dark"', 'dark'],
-    // Tokens and dark: have to agree when both classes are set.
-    ['', 'class="dark light"', 'dark']
-  ])('themes <div %s><div %s> as %s', (outer, inner, theme) => {
-    const { window } = new JSDOM(`<style>${themedCss}</style>
-      <div data-theme="dark" id="dark"></div>
-      <div data-theme="light" id="light"></div>
-      <div ${outer}><div ${inner}><p class="dark:underline" id="probe"></p></div></div>`);
-    const getStyle = (id: string) => window.getComputedStyle(window.document.getElementById(id)!);
-    const probe = getStyle('probe');
-
-    expect(probe.getPropertyValue('--c-accent')).toBe(
-      getStyle(theme).getPropertyValue('--c-accent')
-    );
-    expect(probe.getPropertyValue('text-decoration-line') === 'underline').toBe(theme === 'dark');
+  afterEach(() => {
+    document.documentElement.removeAttribute('class');
   });
+
+  it.each([
+    ['light', '', 'class="dark"', '', 'dark'],
+    ['light', '', 'class="dark"', 'class="light"', 'light'],
+    ['light', '', 'class="light"', 'class="dark"', 'dark'],
+    ['light', '', 'data-theme="dark"', 'class="light"', 'light'],
+    ['light', '', '', 'class="dark" data-theme="light"', 'light'],
+    ['light', '', '', 'class="light" data-theme="dark"', 'dark'],
+    // Tokens and dark: have to agree when both classes are set.
+    ['light', '', '', 'class="dark light"', 'dark'],
+    ['dark', '', '', '', 'dark'],
+    ['dark', 'light', '', '', 'light']
+  ])(
+    'themes a %s system with <html class="%s"><div %s><div %s> as %s',
+    (system, rootClass, outer, inner, theme) => {
+      // jsdom takes the preferred colour scheme from this meta tag.
+      document.head.innerHTML = `<meta name="color-scheme" content="${system}"><style>${themedCss}</style>`;
+      document.documentElement.className = rootClass;
+      document.body.innerHTML = `
+        <div data-theme="dark" id="dark"></div>
+        <div data-theme="light" id="light"></div>
+        <div ${outer}><div ${inner}><p class="dark:underline" id="probe"></p></div></div>`;
+      const getStyle = (id: string) => getComputedStyle(document.getElementById(id)!);
+      const probe = getStyle('probe');
+
+      expect(probe.getPropertyValue('--c-accent')).toBe(
+        getStyle(theme).getPropertyValue('--c-accent')
+      );
+      expect(probe.getPropertyValue('text-decoration-line') === 'underline').toBe(theme === 'dark');
+    }
+  );
 });
 
 // A palette step or a fixed colour looks the same in both themes, so one of the two breaks.

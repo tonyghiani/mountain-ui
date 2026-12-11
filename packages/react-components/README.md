@@ -86,7 +86,7 @@ Without any setup the theme follows the system's `prefers-color-scheme`. To choo
 <div class="dark bg-surface text-text">...</div>
 ```
 
-`data-theme="dark"` and `data-theme="light"` do the same, and win when an element also has the opposite class. Any other `data-theme` value, without a `dark` class, leaves the element on the theme around it; on `<html>` that is light, whatever the system says.
+`data-theme="dark"` and `data-theme="light"` do the same, and win when an element also has the opposite class. On `<html>` without a `dark` class, any other `data-theme` value counts as light and turns the system preference off.
 
 With [next-themes](https://github.com/pacocoursey/next-themes), use `attribute="class"`. If your own code only adds and removes `dark`, add `light` when you remove it, or a dark system keeps the components dark.
 
@@ -102,7 +102,7 @@ To change a colour, set its `--c-*` variable rather than the Tailwind `--color-*
 }
 
 [data-theme='dark'],
-.dark {
+.dark:where(:not([data-theme='light'])) {
   --c-accent: hsl(262, 90%, 75%);
 }
 
