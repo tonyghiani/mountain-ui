@@ -5,12 +5,12 @@ export const ICON_COLORS = {
   light: 'text-light',
   dark: 'text-dark',
   current: 'text-current',
-  primary: 'text-sky-600',
-  accent: 'text-purple-600',
-  success: 'text-green-500',
-  warning: 'text-yellow-500',
-  danger: 'text-red-600',
-  disabled: 'text-gray-600'
+  primary: 'text-sky-600 dark:text-sky-400',
+  accent: 'text-purple-600 dark:text-purple-400',
+  success: 'text-green-500 dark:text-green-400',
+  warning: 'text-yellow-500 dark:text-yellow-400',
+  danger: 'text-red-600 dark:text-red-400',
+  disabled: 'text-gray-600 dark:text-gray-400'
 } as const;
 export const ICON_SIZES = {
   xs: 'text-sm',

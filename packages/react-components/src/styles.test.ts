@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { readdirSync, readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -61,6 +60,51 @@ describe('styles.css', () => {
 
         expect(getContrast(color, blend(color, alert, buttonAlpha))).toBeGreaterThanOrEqual(4.5);
       });
+    }
+  );
+});
+
+describe('theme selection', () => {
+  let themedCss: string;
+
+  beforeAll(async () => {
+    const css = `@import 'tailwindcss';\n${inlineCssImports(STYLES_PATH)}`;
+    const compiler = await compile(css, { base: dirname(STYLES_PATH), loadStylesheet });
+    themedCss = compiler.build(['dark:underline']);
+  });
+
+  afterEach(() => {
+    document.documentElement.removeAttribute('class');
+  });
+
+  it.each([
+    ['light', '', 'class="dark"', '', 'dark'],
+    ['light', '', 'class="dark"', 'class="light"', 'light'],
+    ['light', '', 'class="light"', 'class="dark"', 'dark'],
+    ['light', '', 'data-theme="dark"', 'class="light"', 'light'],
+    ['light', '', '', 'class="dark" data-theme="light"', 'light'],
+    ['light', '', '', 'class="light" data-theme="dark"', 'dark'],
+    // Tokens and dark: have to agree when both classes are set.
+    ['light', '', '', 'class="dark light"', 'dark'],
+    ['dark', '', '', '', 'dark'],
+    ['dark', 'light', '', '', 'light']
+  ])(
+    'themes a %s system with <html class="%s"><div %s><div %s> as %s',
+    (system, rootClass, outer, inner, theme) => {
+      // jsdom takes the preferred colour scheme from this meta tag.
+      document.head.innerHTML = `<meta name="color-scheme" content="${system}"><style>${themedCss}</style>`;
+      document.documentElement.className = rootClass;
+      document.body.innerHTML = `
+        <div data-theme="dark" id="dark"></div>
+        <div data-theme="light" id="light"></div>
+        <div ${outer}><div ${inner}><p class="dark:underline" id="probe"></p></div></div>`;
+      const getStyle = (id: string) => getComputedStyle(document.getElementById(id)!);
+      const probe = getStyle('probe');
+
+      expect(probe.getPropertyValue('--c-accent')).toBe(
+        getStyle(theme).getPropertyValue('--c-accent')
+      );
+      expect(probe.getPropertyValue('text-decoration-line') === 'underline').toBe(theme === 'dark');
     }
   );
 });
