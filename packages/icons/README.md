@@ -20,3 +20,7 @@ The icons are styled with Tailwind CSS 4 classes, and the `light` and `dark` col
 
 @source '../node_modules/@mountain-ui/icons/dist';
 ```
+
+## Dark mode
+
+The `primary`, `accent`, `success`, `warning`, `danger` and `disabled` colours switch to a lighter shade through Tailwind's `dark:` variant. With the Mountain UI stylesheet that follows the [theme class or attribute](../react-components#light-and-dark-themes); with Tailwind alone it follows the system preference. `light` and `dark` are fixed colours and `current` inherits.

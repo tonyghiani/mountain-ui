@@ -80,28 +80,34 @@ The components colour themselves with semantic tokens, each with a light and a d
 
 Each token is also a Tailwind colour, so `bg-surface`, `text-text-muted` and `border-border` work in your own markup.
 
-Without any setup the theme follows the system's `prefers-color-scheme`. Set `data-theme="dark"` or `data-theme="light"` on any element to choose the theme for everything inside it. Any other value counts as light and turns the system preference off. The attribute changes the tokens but paints nothing, so give that element a background and text colour:
+Without any setup the theme follows the system's `prefers-color-scheme`. To choose it yourself, put the class `dark` or `light` on any element, and everything inside it follows. The theme changes the tokens but paints nothing, so give that element a background and text colour:
 
 ```html
-<div data-theme="dark" class="bg-surface text-text">...</div>
+<div class="dark bg-surface text-text">...</div>
 ```
 
-The stylesheet also redefines Tailwind's `dark:` variant to follow the attribute and the system preference. It handles one theme nested inside the other, but not a third level, where only the tokens stay correct. A `@custom-variant dark` of your own declared after the import replaces it.
+`data-theme="dark"` and `data-theme="light"` do the same, and win when an element also has the opposite class. Any other `data-theme` value, without a `dark` class, leaves the element on the theme around it; on `<html>` that is light, whatever the system says.
 
-To change a colour, set its `--c-*` variable rather than the Tailwind `--color-*` one, which not every component style reads. Set it for each theme: the first block alone would also apply in dark mode, and the media query covers a dark system with no attribute.
+With [next-themes](https://github.com/pacocoursey/next-themes), use `attribute="class"`. If your own code only adds and removes `dark`, add `light` when you remove it, or a dark system keeps the components dark.
+
+The stylesheet also redefines Tailwind's `dark:` variant to follow the class, the attribute and the system preference. It handles one theme nested inside the other, but not a third level, where only the tokens stay correct. A `@custom-variant dark` of your own declared after the import replaces it.
+
+To change a colour, set its `--c-*` variable rather than the Tailwind `--color-*` one, which not every component style reads. Set it for each theme: the first block alone would also apply in dark mode, and the media query covers a dark system with no theme chosen.
 
 ```css
 :root,
-[data-theme='light'] {
+[data-theme='light'],
+.light {
   --c-accent: hsl(262, 70%, 45%);
 }
 
-[data-theme='dark'] {
+[data-theme='dark'],
+.dark {
   --c-accent: hsl(262, 90%, 75%);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
+  :root:not([data-theme], .light) {
     --c-accent: hsl(262, 90%, 75%);
   }
 }
@@ -131,7 +137,7 @@ function ThemeSwitch() {
 }
 ```
 
-If you only follow the system, you need no hook: leave the attribute off. `usePrefersDarkMode` tells you which theme that is when your code needs to know.
+If you only follow the system, you need no hook: set neither the attribute nor a class. `usePrefersDarkMode` tells you which theme that is when your code needs to know.
 
 ### Upgrading from 1.x
 

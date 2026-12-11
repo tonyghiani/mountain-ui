@@ -32,6 +32,10 @@ yarn install
 yarn storybook
 ```
 
+## Dark mode
+
+`Button`, `Card` and `Code` have dark colours behind Tailwind's `dark:` variant. It follows the system preference, or the [theme class or attribute](../react-components#light-and-dark-themes) when you use the Mountain UI stylesheet. The other components inherit their colour.
+
 ## Run tests
 
 ```sh
