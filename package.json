@@ -13,6 +13,7 @@
   "license": "MIT",
   "author": "Marco Antonio Ghiani <marcoantonio.ghiani01@gmail.com>",
   "workspaces": [
+    "apps/*",
     "packages/*"
   ],
   "scripts": {
