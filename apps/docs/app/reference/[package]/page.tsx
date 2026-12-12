@@ -1,9 +1,12 @@
-import { MntContainer, MntParagraph } from '@mountain-ui/react-components';
+import { MntContainer, MntHeading } from '@mountain-ui/react-components';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { DocsPageHeader } from '../../../components/docs_page_header';
+import { isPackageSlug } from '../../../content/manifest';
 import { PACKAGE_SUMMARIES } from '../../../content/navigation';
+import { getPackageEntries } from '../../../content/registry';
 
 interface IPackageReferencePageProps {
   params: Promise<{ package: string }>;
@@ -27,9 +30,11 @@ export default async function PackageReferencePage({ params }: IPackageReference
   const { package: packageSlug } = await params;
   const summary = PACKAGE_SUMMARIES.find(item => item.slug === packageSlug);
 
-  if (!summary) {
+  if (!summary || !isPackageSlug(packageSlug)) {
     notFound();
   }
+
+  const entries = getPackageEntries(packageSlug);
 
   return (
     <MntContainer size='wide' className='docs-page' data-testid='package-reference-page'>
@@ -38,10 +43,18 @@ export default async function PackageReferencePage({ params }: IPackageReference
         title={`${summary.name} reference`}
         description={summary.description}
       />
-      <MntParagraph>
-        The generated API index and curated {summary.name.toLowerCase()} guides are assembled from
-        this package&apos;s documentation manifest.
-      </MntParagraph>
+      <div className='docs-api-index'>
+        {entries.map(entry => (
+          <Link
+            key={entry.route}
+            href={`/reference/${entry.route}`}
+            className='docs-api-index-link'
+          >
+            <MntHeading variant='h2'>{entry.title}</MntHeading>
+            <p>{entry.summary}</p>
+          </Link>
+        ))}
+      </div>
     </MntContainer>
   );
 }

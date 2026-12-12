@@ -3,12 +3,14 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "build": "next build",
-    "dev": "next dev",
+    "build": "pnpm generate:api && next build",
+    "dev": "pnpm generate:api && next dev",
+    "generate:api": "node scripts/generate_api.mjs",
     "lint": "oxlint .",
     "lint:package": "sort-package-json",
+    "pretest": "pnpm generate:api",
     "test": "vitest run --passWithNoTests",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "pnpm generate:api && next typegen && tsc --noEmit"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
@@ -28,7 +30,9 @@
     "@types/node": "^22.10.1",
     "@types/react": "catalog:react",
     "@types/react-dom": "catalog:react",
+    "react-docgen-typescript": "^2.4.0",
     "tailwindcss": "catalog:tailwind",
+    "typedoc": "^0.28.20",
     "typescript": "catalog:tooling",
     "vitest": "^5.1.2"
   },

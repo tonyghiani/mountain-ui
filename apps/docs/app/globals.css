@@ -281,6 +281,52 @@
     font-weight: 600;
   }
 
+  .docs-api-index {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .docs-api-index-link {
+    display: grid;
+    gap: 0.5rem;
+    border: 1px solid var(--c-border);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    background: var(--c-surface-raised);
+    color: var(--c-text);
+    text-decoration: none;
+  }
+
+  .docs-api-index-link:hover {
+    border-color: var(--c-accent);
+  }
+
+  .docs-api-reference,
+  .docs-api-signature {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .docs-api-reference {
+    gap: 2.5rem;
+  }
+
+  .docs-api-table {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .docs-api-table code {
+    overflow-wrap: anywhere;
+  }
+
+  .docs-source-location {
+    color: var(--c-text-muted);
+    font-family: var(--font-code);
+    font-size: 0.75rem;
+    overflow-wrap: anywhere;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .docs-package-card {
       transition: none;
