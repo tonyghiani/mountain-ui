@@ -81,6 +81,12 @@ export function ApiReferenceView({ reference }: IApiReferenceViewProps) {
           {member.signatures.map(signature => (
             <SignatureDetails key={signature.name} signature={signature} />
           ))}
+          {member.props.length > 0 && (
+            <ApiPropertyTable
+              caption={`${reference.name}.${member.name} props`}
+              properties={member.props}
+            />
+          )}
         </section>
       ))}
 

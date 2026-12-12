@@ -116,17 +116,23 @@ function getSource(reflection) {
   return source ? { file: source.fileName, line: source.line } : null;
 }
 
-function normalizeReflection(reflection, reflectionsById, componentDoc) {
+function normalizeReflection(reflection, reflectionsById, componentDocsByName) {
+  const componentDoc = componentDocsByName.get(reflection.name);
   const members = (reflection.children ?? [])
     .filter(member => member.name !== 'displayName' && member.signatures?.length)
-    .map(member => ({
-      name: member.name,
-      description: getSummary(member.comment),
-      signatures: member.signatures.map(signature =>
-        serializeSignature(signature, reflectionsById)
-      ),
-      source: getSource(member)
-    }));
+    .map(member => {
+      const compoundDoc = componentDocsByName.get(`${reflection.name}.${member.name}`);
+
+      return {
+        name: member.name,
+        description: compoundDoc?.description || getSummary(member.signatures[0]?.comment),
+        signatures: member.signatures.map(signature =>
+          serializeSignature(signature, reflectionsById)
+        ),
+        props: compoundDoc?.props ?? [],
+        source: getSource(member)
+      };
+    });
 
   return {
     name: reflection.name,
@@ -226,27 +232,26 @@ async function generatePackageApi(packageSlug, packageDirectory) {
   const componentDocs = await getComponentDocs(packageSlug, packageRoot);
   const componentDocsByName = new Map(
     componentDocs
-      .filter(document => publicNames.has(document.displayName))
-      .map(document => [document.displayName, document])
+      .filter(document => {
+        const parentName = document.displayName.split('.')[0];
+        return publicNames.has(parentName);
+      })
+      .map(document => [
+        document.displayName,
+        {
+          description: document.description,
+          props: Object.values(document.props)
+            .filter(prop => !isInheritedComponentProp(prop) || INHERITED_PROPS.has(prop.name))
+            .map(normalizeComponentProp)
+        }
+      ])
   );
 
   return Object.fromEntries(
-    reflections.map(reflection => {
-      const componentDoc = componentDocsByName.get(reflection.name);
-      const normalizedComponentDoc = componentDoc
-        ? {
-            description: componentDoc.description,
-            props: Object.values(componentDoc.props)
-              .filter(prop => !isInheritedComponentProp(prop) || INHERITED_PROPS.has(prop.name))
-              .map(normalizeComponentProp)
-          }
-        : undefined;
-
-      return [
-        reflection.name,
-        normalizeReflection(reflection, reflectionsById, normalizedComponentDoc)
-      ];
-    })
+    reflections.map(reflection => [
+      reflection.name,
+      normalizeReflection(reflection, reflectionsById, componentDocsByName)
+    ])
   );
 }
 

@@ -32,6 +32,7 @@ export interface IApiMember {
   name: string;
   description: string;
   signatures: IApiSignature[];
+  props: IApiProperty[];
   source: IApiSource | null;
 }
 
