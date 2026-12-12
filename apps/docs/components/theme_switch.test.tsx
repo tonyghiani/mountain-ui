@@ -9,7 +9,7 @@ const ACT_ENVIRONMENT = globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean };
 ACT_ENVIRONMENT.IS_REACT_ACT_ENVIRONMENT = true;
 
 describe('ThemeSwitch', () => {
-  it('hydrates without a mismatch when dark mode is stored', async () => {
+  it('hydrates a stored preference and toggles it without a mismatch', async () => {
     const container = document.createElement('div');
     container.innerHTML = renderToString(<ThemeSwitch />);
     document.body.append(container);
@@ -27,8 +27,17 @@ describe('ThemeSwitch', () => {
         String(call[0]).toLowerCase().includes('hydrat')
       );
       expect(hydrationErrors).toEqual([]);
-      expect(container.querySelector('button')?.getAttribute('aria-pressed')).toBe('true');
-      expect(container.querySelector('button')?.textContent).toBe('Dark theme');
+      const button = container.querySelector('button');
+      expect(button?.getAttribute('aria-pressed')).toBe('true');
+      expect(button?.textContent).toBe('Dark theme');
+
+      await act(async () => {
+        button?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      });
+
+      expect(button?.getAttribute('aria-pressed')).toBe('false');
+      expect(window.localStorage.getItem('prefers-dark-mode')).toBe('false');
+      expect(document.body.classList.contains('dark')).toBe(false);
     } finally {
       await act(async () => root?.unmount());
       consoleError.mockRestore();
