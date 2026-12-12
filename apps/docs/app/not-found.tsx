@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { DocsPageHeader } from '../components/docs_page_header';
 
+/** Renders the exported 404 page. Next.js requires this default route export. */
 export default function NotFound() {
   return (
     <MntContainer size='article' className='docs-page' data-testid='not-found-page'>

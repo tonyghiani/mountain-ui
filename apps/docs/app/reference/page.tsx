@@ -5,11 +5,13 @@ import Link from 'next/link';
 import { DocsPageHeader } from '../../components/docs_page_header';
 import { PACKAGE_SUMMARIES } from '../../content/navigation';
 
+/** Describes the public API reference index. */
 export const metadata: Metadata = {
   title: 'Reference',
   description: 'API references for every public Mountain UI package.'
 };
 
+/** Renders the API package index. Next.js requires this default route export. */
 export default function ReferencePage() {
   return (
     <MntContainer size='wide' className='docs-page' data-testid='reference-page'>

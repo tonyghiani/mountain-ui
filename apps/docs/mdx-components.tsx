@@ -3,6 +3,7 @@ import type { MDXComponents } from 'mdx/types';
 
 import { CodeBlock } from './components/code_block';
 
+/** Maps MDX elements to Mountain UI typography and code primitives. */
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
     h1: props => <MntHeading {...props} variant='h1' />,

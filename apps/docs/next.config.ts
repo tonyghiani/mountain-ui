@@ -14,4 +14,5 @@ const nextConfig: NextConfig = {
 
 const withMDX = createMDX({});
 
+/** Exports the static documentation application with MDX support. */
 export default withMDX(nextConfig);

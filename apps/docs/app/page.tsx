@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { PACKAGE_SUMMARIES } from '../content/navigation';
 
+/** Renders the documentation landing page. Next.js requires this default route export. */
 export default function HomePage() {
   return (
     <div data-testid='home-page'>

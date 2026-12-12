@@ -1,6 +1,6 @@
 'use client';
 
-import { MntAppShell, MntHeading, MntParagraph } from '@mountain-ui/react-components';
+import { MntAppShell, MntParagraph, MntText } from '@mountain-ui/react-components';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
@@ -32,7 +32,7 @@ export function DocsShell({ children }: IDocsShellProps) {
         <span className='docs-brand-mark' aria-hidden='true'>
           ▲
         </span>
-        <MntHeading variant='h6'>Mountain UI</MntHeading>
+        <MntText bold>Mountain UI</MntText>
       </Link>
       <ThemeSwitch />
     </div>

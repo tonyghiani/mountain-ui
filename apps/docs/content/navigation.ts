@@ -1,3 +1,4 @@
+/** One destination in the primary documentation navigation. */
 export interface INavigationItem {
   href: string;
   label: string;
@@ -12,6 +13,7 @@ export const NAVIGATION_ITEMS: INavigationItem[] = [
   { href: '/explore', label: 'Explore the range' }
 ];
 
+/** Public package information shared by landing and reference routes. */
 export interface IPackageSummary {
   name: string;
   slug: string;

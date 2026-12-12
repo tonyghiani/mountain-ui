@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 
 import { NAVIGATION_ITEMS, PACKAGE_SUMMARIES } from '../content/navigation';
 
+/** Emits the sitemap during the static export. */
 export const dynamic = 'force-static';
 
 /** Describes every currently static documentation route for search engines. */

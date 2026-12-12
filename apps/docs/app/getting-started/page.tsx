@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { CodeBlock } from '../../components/code_block';
 import { DocsPageHeader } from '../../components/docs_page_header';
 
+/** Describes the Mountain UI installation guide. */
 export const metadata: Metadata = {
   title: 'Getting started',
   description: 'Install Mountain UI and connect its Tailwind CSS theme to a React application.'
@@ -25,6 +26,7 @@ export function SaveAction() {
   );
 }`;
 
+/** Renders the installation guide. Next.js requires this default route export. */
 export default function GettingStartedPage() {
   return (
     <MntContainer size='article' className='docs-page' data-testid='getting-started-page'>

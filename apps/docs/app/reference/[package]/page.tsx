@@ -9,10 +9,12 @@ interface IPackageReferencePageProps {
   params: Promise<{ package: string }>;
 }
 
-export function generateStaticParams() {
+/** Enumerates package routes included in the static export. */
+export function generateStaticParams(): { package: string }[] {
   return PACKAGE_SUMMARIES.map(item => ({ package: item.slug }));
 }
 
+/** Resolves package-specific metadata during the static export. */
 export async function generateMetadata({ params }: IPackageReferencePageProps): Promise<Metadata> {
   const { package: packageSlug } = await params;
   const summary = PACKAGE_SUMMARIES.find(item => item.slug === packageSlug);
@@ -20,6 +22,7 @@ export async function generateMetadata({ params }: IPackageReferencePageProps): 
   return { title: summary ? `${summary.name} reference` : 'Reference' };
 }
 
+/** Renders one package reference. Next.js requires this default route export. */
 export default async function PackageReferencePage({ params }: IPackageReferencePageProps) {
   const { package: packageSlug } = await params;
   const summary = PACKAGE_SUMMARIES.find(item => item.slug === packageSlug);
