@@ -20,7 +20,9 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./*"],
+      "@mountain-ui-package-docs/*": ["../../packages/*/docs/manifest"],
+      "@mountain-ui/docs-manifest": ["./content/manifest"]
     }
   },
   "include": [

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Meta, StoryObj } from '@storybook/react';
 
-import { DarkModeExample } from '../../../react-components/docs/examples/dark_mode_example';
+import { DarkModeExample } from '../../docs/examples/dark_mode_example';
 
 const meta = {
   title: 'Hooks/useDarkMode',

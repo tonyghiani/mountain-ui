@@ -1,4 +1,4 @@
-import type { IPackageDocsManifest } from '../../../apps/docs/content/manifest';
+import type { IPackageDocsManifest } from '@mountain-ui/docs-manifest';
 
 /** Public utility documentation aggregated into the central docs registry. */
 export const UTILITY_DOCS_MANIFEST: IPackageDocsManifest = {

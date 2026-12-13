@@ -3,6 +3,7 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
+      "@mountain-ui/docs-manifest": ["../../apps/docs/content/manifest"],
       "mnt-internals": ["./src/internals"],
       "@mountain-ui/react-hooks": ["../react-hooks/src"],
       "@mountain-ui/react-hooks/*": ["../react-hooks/*"],

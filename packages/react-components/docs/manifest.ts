@@ -1,4 +1,4 @@
-import type { IPackageDocsManifest } from '../../../apps/docs/content/manifest';
+import type { IPackageDocsManifest } from '@mountain-ui/docs-manifest';
 
 import { AppShellExample } from './examples/app_shell_example';
 import { ModalExample } from './examples/modal_example';

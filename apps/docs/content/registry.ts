@@ -1,7 +1,7 @@
-import { ICON_DOCS_MANIFEST } from '../../../packages/icons/docs/manifest';
-import { COMPONENT_DOCS_MANIFEST } from '../../../packages/react-components/docs/manifest';
-import { HOOK_DOCS_MANIFEST } from '../../../packages/react-hooks/docs/manifest';
-import { UTILITY_DOCS_MANIFEST } from '../../../packages/utils/docs/manifest';
+import { ICON_DOCS_MANIFEST } from '@mountain-ui-package-docs/icons';
+import { COMPONENT_DOCS_MANIFEST } from '@mountain-ui-package-docs/react-components';
+import { HOOK_DOCS_MANIFEST } from '@mountain-ui-package-docs/react-hooks';
+import { UTILITY_DOCS_MANIFEST } from '@mountain-ui-package-docs/utils';
 import { getApiReference } from '../lib/api_reference';
 import type { IPackageDocsManifest, IResolvedDocumentationEntry, TPackageSlug } from './manifest';
 

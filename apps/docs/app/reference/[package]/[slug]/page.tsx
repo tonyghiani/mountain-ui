@@ -8,7 +8,7 @@ import { ExamplePreview } from '../../../../components/example_preview';
 import { DOCUMENTATION_ENTRIES, getDocumentationEntry } from '../../../../content/registry';
 import { isPackageSlug } from '../../../../content/manifest';
 import { getApiReference } from '../../../../lib/api_reference';
-import { getExampleSource } from '../../../../lib/examples';
+import { readExampleSource } from '../../../../lib/examples';
 
 interface IApiReferencePageProps {
   params: Promise<{ package: string; slug: string }>;
@@ -51,7 +51,7 @@ export default async function ApiReferencePage({ params }: IApiReferencePageProp
   const examples = await Promise.all(
     (entry.examples ?? []).map(async example => ({
       ...example,
-      source: await getExampleSource(example.sourcePath)
+      source: await readExampleSource(example.sourcePath)
     }))
   );
 

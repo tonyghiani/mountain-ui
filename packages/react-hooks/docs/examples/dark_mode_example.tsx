@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { MntButton, MntParagraph } from '@mountain-ui/react-components';
 import { useDarkMode, useIsClient } from '@mountain-ui/react-hooks';
 
 /** Demonstrates persisted theme state without a server/client hydration mismatch. */
@@ -12,14 +11,15 @@ export function DarkModeExample() {
 
   return (
     <div data-testid='dark-mode-example'>
-      <MntParagraph>Dark theme is {isDarkTheme ? 'enabled' : 'disabled'}.</MntParagraph>
-      <MntButton
+      <p>Dark theme is {isDarkTheme ? 'enabled' : 'disabled'}.</p>
+      <button
+        type='button'
+        className='rounded-md bg-accent px-3 py-2 text-surface focus-visible:outline-2 focus-visible:outline-accent'
         aria-pressed={isDarkTheme}
         onClick={() => setDarkMode(!isDarkMode)}
-        variant='solid'
       >
         Dark theme
-      </MntButton>
+      </button>
     </div>
   );
 }
