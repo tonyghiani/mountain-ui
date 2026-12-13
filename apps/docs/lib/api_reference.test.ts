@@ -6,15 +6,25 @@ describe('getApiReference', () => {
     const navigationProp = reference?.props.find(property => property.name === 'navigation');
     const classNameProp = reference?.props.find(property => property.name === 'className');
     const navigationMember = reference?.members.find(member => member.name === 'NavItem');
+    const memberProps = navigationMember?.props ?? [];
+    const refProp = memberProps.find(property => property.name === 'ref');
+    const clickProp = memberProps.find(property => property.name === 'onClick');
 
     expect(navigationProp).toMatchObject({ type: 'ReactNode', isInherited: false });
     expect(classNameProp).toMatchObject({ type: 'string', isInherited: true });
-    expect(navigationMember).toMatchObject({
-      props: expect.arrayContaining([
+    expect(memberProps).toEqual(
+      expect.arrayContaining([
         expect.objectContaining({ name: 'isActive', type: 'boolean' }),
-        expect.objectContaining({ name: 'href', type: 'string' })
+        expect.objectContaining({ name: 'href', type: 'string' }),
+        expect.objectContaining({ name: 'children', type: expect.stringContaining('ReactNode') })
       ])
-    });
+    );
+    expect(refProp?.type).toEqual(expect.stringContaining('HTMLAnchorElement'));
+    expect(refProp?.type).toEqual(expect.stringContaining('HTMLButtonElement'));
+    expect(refProp?.type).not.toContain('HTMLDivElement');
+    expect(clickProp?.type).toEqual(expect.stringContaining('HTMLAnchorElement'));
+    expect(clickProp?.type).toEqual(expect.stringContaining('HTMLButtonElement'));
+    expect(clickProp?.type).not.toContain('HTMLDivElement');
   });
 
   it('exposes hook, utility, and icon call signatures', () => {
@@ -38,7 +48,10 @@ describe('getApiReference', () => {
       returnType: 'string'
     });
     expect(icon?.props).toEqual(
-      expect.arrayContaining([expect.objectContaining({ name: 'size' })])
+      expect.arrayContaining([
+        expect.objectContaining({ name: 'size' }),
+        expect.objectContaining({ name: 'color', isInherited: false })
+      ])
     );
   });
 });

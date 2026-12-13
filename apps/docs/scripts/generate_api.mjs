@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import docgen from 'react-docgen-typescript';
 import { Application } from 'typedoc';
+import ts from 'typescript';
 
 const APP_ROOT = fileURLToPath(new URL('..', import.meta.url));
 const REPO_ROOT = path.resolve(APP_ROOT, '../..');
@@ -171,7 +172,7 @@ async function findComponentFiles(directory) {
 
 function isInheritedComponentProp(prop) {
   return (
-    prop.declarations?.some(declaration => declaration.fileName.includes('node_modules')) ??
+    prop.declarations?.every(declaration => declaration.fileName.includes('node_modules')) ??
     prop.parent?.fileName.includes('node_modules') ??
     false
   );
@@ -208,6 +209,74 @@ function getComponentDocs(packageSlug, packageRoot) {
   return findComponentFiles(sourceDirectory).then(files => parser.parse(files));
 }
 
+function getCompoundPropOverrides(componentDocs, packageRoot) {
+  const compoundDocs = componentDocs.filter(document => document.displayName.includes('.'));
+  if (compoundDocs.length === 0) {
+    return new Map();
+  }
+
+  const configPath = path.join(packageRoot, 'tsconfig.json');
+  const configFile = ts.readConfigFile(configPath, ts.sys.readFile);
+  const parsedConfig = ts.parseJsonConfigFileContent(configFile.config, ts.sys, packageRoot);
+  const filePaths = [...new Set(compoundDocs.map(document => document.filePath))];
+  const program = ts.createProgram(filePaths, parsedConfig.options);
+  const checker = program.getTypeChecker();
+
+  return new Map(
+    compoundDocs.map(document => {
+      const [parentName, memberName] = document.displayName.split('.');
+      const sourceFile = program.getSourceFile(document.filePath);
+      const moduleSymbol = sourceFile && checker.getSymbolAtLocation(sourceFile);
+      const exportSymbol = moduleSymbol
+        ? checker.getExportsOfModule(moduleSymbol).find(symbol => symbol.name === parentName)
+        : undefined;
+      const exportType =
+        exportSymbol && checker.getTypeOfSymbolAtLocation(exportSymbol, sourceFile);
+      const memberSymbol = exportType?.getProperty(memberName);
+      const memberType =
+        memberSymbol && checker.getTypeOfSymbolAtLocation(memberSymbol, sourceFile);
+      const signature = memberType?.getCallSignatures()[0];
+      const parameter = signature?.getParameters()[0];
+      const parameterType = parameter && checker.getTypeOfSymbolAtLocation(parameter, sourceFile);
+
+      if (!parameterType) {
+        throw new Error(`Could not extract compound component props: ${document.displayName}`);
+      }
+
+      const props = checker
+        .getPropertiesOfType(parameterType)
+        .map(property => {
+          const declarations = property.declarations ?? [];
+          const isInherited =
+            declarations.length > 0 &&
+            declarations.every(declaration =>
+              declaration.getSourceFile().fileName.includes('node_modules')
+            );
+          const docgenProp = document.props[property.name];
+
+          return {
+            name: property.name,
+            type: checker.typeToString(
+              checker.getTypeOfSymbolAtLocation(property, sourceFile),
+              sourceFile,
+              ts.TypeFormatFlags.NoTruncation
+            ),
+            required: !(property.flags & ts.SymbolFlags.Optional),
+            description:
+              ts.displayPartsToString(property.getDocumentationComment(checker)) ||
+              docgenProp?.description ||
+              '',
+            defaultValue: docgenProp?.defaultValue?.value ?? null,
+            isInherited
+          };
+        })
+        .filter(prop => !prop.isInherited || INHERITED_PROPS.has(prop.name));
+
+      return [document.displayName, props];
+    })
+  );
+}
+
 async function generatePackageApi(packageSlug, packageDirectory) {
   const packageRoot = path.join(REPO_ROOT, 'packages', packageDirectory);
   const application = await Application.bootstrapWithPlugins({
@@ -230,6 +299,7 @@ async function generatePackageApi(packageSlug, packageDirectory) {
   const reflectionsById = new Map(reflections.map(reflection => [reflection.id, reflection]));
   const publicNames = new Set(reflections.map(reflection => reflection.name));
   const componentDocs = await getComponentDocs(packageSlug, packageRoot);
+  const compoundPropOverrides = getCompoundPropOverrides(componentDocs, packageRoot);
   const componentDocsByName = new Map(
     componentDocs
       .filter(document => {
@@ -240,9 +310,11 @@ async function generatePackageApi(packageSlug, packageDirectory) {
         document.displayName,
         {
           description: document.description,
-          props: Object.values(document.props)
-            .filter(prop => !isInheritedComponentProp(prop) || INHERITED_PROPS.has(prop.name))
-            .map(normalizeComponentProp)
+          props:
+            compoundPropOverrides.get(document.displayName) ??
+            Object.values(document.props)
+              .filter(prop => !isInheritedComponentProp(prop) || INHERITED_PROPS.has(prop.name))
+              .map(normalizeComponentProp)
         }
       ])
   );
