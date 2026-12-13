@@ -7,7 +7,10 @@ export interface INavigationItem {
 /** Primary destinations shown in the documentation shell. */
 export const NAVIGATION_ITEMS: INavigationItem[] = [
   { href: '/getting-started', label: 'Getting started' },
-  { href: '/reference', label: 'Reference' },
+  { href: '/reference/components', label: 'Components' },
+  { href: '/reference/hooks', label: 'Hooks' },
+  { href: '/reference/utils', label: 'Utilities' },
+  { href: '/reference/icons', label: 'Icons' },
   { href: '/examples', label: 'Examples' },
   { href: '/use-cases', label: 'Use cases' },
   { href: '/explore', label: 'Explore the range' }

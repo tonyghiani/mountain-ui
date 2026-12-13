@@ -14,7 +14,18 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'component',
       summary: 'Collapsible content panels with animated height transitions.',
       useCases: ['expandable-sections'],
-      related: []
+      related: [],
+      examples: []
+    },
+    {
+      slug: 'alert',
+      title: 'Alert',
+      apiName: 'MntAlert',
+      kind: 'component',
+      summary: 'Callout box with info, success, warning, or danger severity.',
+      useCases: ['notifications', 'status-messages'],
+      related: [],
+      examples: []
     },
     {
       slug: 'app-shell',
@@ -41,7 +52,8 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'component',
       summary: 'Hierarchical navigation trails showing the current location.',
       useCases: ['site-navigation'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'button',
@@ -50,7 +62,8 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'component',
       summary: 'Action trigger with solid, shade, outline, gradient, link, and text variants.',
       useCases: ['primary-actions'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'checkbox',
@@ -59,7 +72,8 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'component',
       summary: 'Boolean input with indeterminate state and accessible labeling.',
       useCases: ['form-selection'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'code',
@@ -68,7 +82,8 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'component',
       summary: 'Inline code formatting with theme-aware colors.',
       useCases: ['code-snippets'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'code-block',
@@ -77,7 +92,8 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'component',
       summary: 'Syntax-highlighted code blocks with line numbers and copy support.',
       useCases: ['documentation-examples'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'confirm-dialog',
@@ -86,7 +102,18 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'component',
       summary: 'Modal confirmation with destructive and cancel actions.',
       useCases: ['destructive-actions'],
-      related: ['components/modal']
+      related: ['components/modal'],
+      examples: []
+    },
+    {
+      slug: 'container',
+      title: 'Container',
+      apiName: 'MntContainer',
+      kind: 'component',
+      summary: 'Centered content wrapper with configurable max-width.',
+      useCases: ['layout-constraint'],
+      related: [],
+      examples: []
     },
     {
       slug: 'description-list',
@@ -95,7 +122,8 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'component',
       summary: 'Term and definition pairs for metadata and property listings.',
       useCases: ['metadata-display'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'empty-state',
@@ -104,7 +132,8 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'component',
       summary: 'Placeholder UI shown when no content is available.',
       useCases: ['no-results'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'field',
@@ -113,7 +142,18 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'component',
       summary: 'Form field wrapper with label, caption, and error messaging.',
       useCases: ['form-layout'],
-      related: []
+      related: [],
+      examples: []
+    },
+    {
+      slug: 'grid',
+      title: 'Grid',
+      apiName: 'MntGrid',
+      kind: 'component',
+      summary: 'CSS Grid-based layout with configurable columns and alignment.',
+      useCases: ['page-layout'],
+      related: [],
+      examples: []
     },
     {
       slug: 'heading',
@@ -122,7 +162,8 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'component',
       summary: 'Section headings at levels h1 through h6 with responsive sizing.',
       useCases: ['page-titles'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'input',
@@ -131,7 +172,8 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'component',
       summary: 'Text input with status variants and accessible labeling.',
       useCases: ['text-entry'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'list',
@@ -140,7 +182,8 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'component',
       summary: 'Semantic ordered and unordered lists with item components.',
       useCases: ['itemized-content'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'log-view',
@@ -149,7 +192,8 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'component',
       summary: 'Scrollable log stream with follow and timed append behavior.',
       useCases: ['streaming-logs'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'modal',
@@ -176,7 +220,8 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'component',
       summary: 'Body text with responsive sizing and theme-aware colors.',
       useCases: ['body-copy'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'range-input',
@@ -185,7 +230,8 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'component',
       summary: 'Slider input with thumb, track, and value display.',
       useCases: ['numeric-selection'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'select',
@@ -194,7 +240,8 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'component',
       summary: 'Native select dropdown with single and multiple selection.',
       useCases: ['single-choice'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'spinner',
@@ -203,7 +250,8 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'component',
       summary: 'Loading indicator for asynchronous operations.',
       useCases: ['loading-states'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'table',
@@ -212,7 +260,8 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'component',
       summary: 'Semantic data table with captions, alignment, and busy states.',
       useCases: ['data-display'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'tag',
@@ -221,7 +270,8 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'component',
       summary: 'Small label for status, category, or metadata.',
       useCases: ['status-labels'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'text',
@@ -230,7 +280,8 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'component',
       summary: 'Inline text with bold, underline, truncate, and gradient options.',
       useCases: ['inline-copy'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'textarea',
@@ -239,7 +290,8 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'component',
       summary: 'Multi-line text input with status variants and accessible labeling.',
       useCases: ['long-form-entry'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'toast',
@@ -248,7 +300,8 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'component',
       summary: 'Timed notifications with four color variants and sticky behavior.',
       useCases: ['notifications'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'visually-hidden',
@@ -257,7 +310,8 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'component',
       summary: 'Content hidden visually but available to assistive technologies.',
       useCases: ['screen-reader-only'],
-      related: []
+      related: [],
+      examples: []
     }
   ]
 };

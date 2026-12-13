@@ -11,7 +11,8 @@ export const UTILITY_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'utility',
       summary: 'Delay function execution until after a pause in calls.',
       useCases: ['search-input'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'format-duration',
@@ -20,7 +21,8 @@ export const UTILITY_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'utility',
       summary: 'Format milliseconds using the two largest whole duration units.',
       useCases: ['duration-formatting'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'format-relative-time',
@@ -29,7 +31,8 @@ export const UTILITY_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'utility',
       summary: 'Format a timestamp as a human-readable relative time string.',
       useCases: ['timestamps'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'has-window',
@@ -38,7 +41,8 @@ export const UTILITY_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'utility',
       summary: 'Detect whether the global window object is available.',
       useCases: ['ssr-detection'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'is-bare-object',
@@ -47,7 +51,8 @@ export const UTILITY_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'utility',
       summary: 'Check whether a value is a plain object created by Object or object literal.',
       useCases: ['type-guards'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'is-function',
@@ -56,7 +61,8 @@ export const UTILITY_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'utility',
       summary: 'Check whether a value is a function.',
       useCases: ['type-guards'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'is-string',
@@ -65,7 +71,8 @@ export const UTILITY_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'utility',
       summary: 'Check whether a value is a string.',
       useCases: ['type-guards'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'pipe',
@@ -74,7 +81,8 @@ export const UTILITY_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'utility',
       summary: 'Compose functions left-to-right, passing the output of each as input to the next.',
       useCases: ['function-composition'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'sleep',
@@ -83,7 +91,8 @@ export const UTILITY_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'utility',
       summary: 'Pause execution for a specified number of milliseconds.',
       useCases: ['delayed-actions'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'to-lower-case-first',
@@ -92,7 +101,8 @@ export const UTILITY_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'utility',
       summary: 'Lowercase the first character of a string.',
       useCases: ['text-formatting'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'to-upper-case-first',
@@ -101,7 +111,8 @@ export const UTILITY_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'utility',
       summary: 'Uppercase the first character of a string.',
       useCases: ['text-formatting'],
-      related: []
+      related: [],
+      examples: []
     },
     {
       slug: 'truncate-middle',
@@ -110,7 +121,8 @@ export const UTILITY_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'utility',
       summary: 'Truncate a string in the middle, preserving the start and end.',
       useCases: ['ellipsized-text'],
-      related: []
+      related: [],
+      examples: []
     }
   ]
 };

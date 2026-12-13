@@ -11,7 +11,8 @@ export const ICON_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'icon',
       summary: 'Shared SVG icon primitive for sizing, color, transitions, and accessible labeling.',
       useCases: ['icon-integration'],
-      related: []
+      related: [],
+      examples: []
     }
   ]
 };
