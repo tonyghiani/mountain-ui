@@ -3,5 +3,6 @@
     "no-unused-vars": "error",
     "prefer-const": "error",
     "no-undef": "off"
-  }
+  },
+  "ignorePatterns": ["apps/docs/public/pagefind/**"]
 }

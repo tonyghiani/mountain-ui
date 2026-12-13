@@ -12,7 +12,7 @@ export function FieldExample() {
       <MntField label='Email address'>
         <MntInput type='email' placeholder='name@example.com' />
       </MntField>
-      <MntField label='Password' status='error'>
+      <MntField label='Password' error='Invalid password'>
         <MntInput type='password' placeholder='••••••••' />
       </MntField>
     </div>

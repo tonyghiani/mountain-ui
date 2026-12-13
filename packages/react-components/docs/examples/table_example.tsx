@@ -4,9 +4,9 @@ import { MntTable } from '@mountain-ui/react-components';
 
 export function TableExample() {
   const columns = [
-    { id: 'name', header: 'Name', cell: (row: any) => row.name, align: 'start' },
-    { id: 'role', header: 'Role', cell: (row: any) => row.role, align: 'start' },
-    { id: 'status', header: 'Status', cell: (row: any) => row.status, align: 'start' }
+    { id: 'name', header: 'Name', cell: (row: any) => row.name, align: 'start' as const },
+    { id: 'role', header: 'Role', cell: (row: any) => row.role, align: 'start' as const },
+    { id: 'status', header: 'Status', cell: (row: any) => row.status, align: 'start' as const }
   ];
 
   const rows = [

@@ -6,7 +6,7 @@ export function SelectExample() {
   return (
     <div data-testid='select-example' style={{ maxWidth: '24rem' }}>
       <MntSelect
-        placeholder='Choose an option'
+        value='option1'
         options={[
           { value: 'option1', label: 'Option 1' },
           { value: 'option2', label: 'Option 2' },

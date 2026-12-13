@@ -1,7 +1,32 @@
 import type { IPackageDocsManifest } from '@mountain-ui/docs-manifest';
 
+import { AlertExample } from './examples/alert_example';
 import { AppShellExample } from './examples/app_shell_example';
+import { BreadcrumbsExample } from './examples/breadcrumbs_example';
+import { BoxExample } from './examples/box_example';
+import { ButtonExample } from './examples/button_example';
+import { CheckboxExample } from './examples/checkbox_example';
+import { CodeExample } from './examples/code_example';
+import { CodeBlockExample } from './examples/code_block_example';
+import { ConfirmDialogExample } from './examples/confirm_dialog_example';
+import { ContainerExample } from './examples/container_example';
+import { DescriptionListExample } from './examples/description_list_example';
+import { EmptyStateExample } from './examples/empty_state_example';
+import { FieldExample } from './examples/field_example';
+import { GridExample } from './examples/grid_example';
+import { HeadingExample } from './examples/heading_example';
+import { InputExample } from './examples/input_example';
+import { ListExample } from './examples/list_example';
+import { LogViewExample } from './examples/log_view_example';
 import { ModalExample } from './examples/modal_example';
+import { ParagraphExample } from './examples/paragraph_example';
+import { SelectExample } from './examples/select_example';
+import { SpinnerExample } from './examples/spinner_example';
+import { TagExample } from './examples/tag_example';
+import { TextExample } from './examples/text_example';
+import { TextareaExample } from './examples/textarea_example';
+import { ToastExample } from './examples/toast_example';
+import { VisuallyHiddenExample } from './examples/visually_hidden_example';
 
 /** Public component documentation aggregated into the central docs registry. */
 export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
@@ -25,7 +50,15 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       summary: 'Callout box with info, success, warning, or danger severity.',
       useCases: ['notifications', 'status-messages'],
       related: [],
-      examples: []
+      examples: [
+        {
+          slug: 'alert',
+          title: 'Alert',
+          description: 'Severity-colored callout boxes for informational and status messages.',
+          sourcePath: 'packages/react-components/docs/examples/alert_example.tsx',
+          component: AlertExample
+        }
+      ]
     },
     {
       slug: 'app-shell',
@@ -53,7 +86,33 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       summary: 'Hierarchical navigation trails showing the current location.',
       useCases: ['site-navigation'],
       related: [],
-      examples: []
+      examples: [
+        {
+          slug: 'breadcrumbs',
+          title: 'Breadcrumbs',
+          description: 'Hierarchical navigation trails showing the current location.',
+          sourcePath: 'packages/react-components/docs/examples/breadcrumbs_example.tsx',
+          component: BreadcrumbsExample
+        }
+      ]
+    },
+    {
+      slug: 'box',
+      title: 'Box',
+      apiName: 'MntBox',
+      kind: 'component',
+      summary: 'Generic layout container with flexible styling.',
+      useCases: ['layout-wrapper'],
+      related: [],
+      examples: [
+        {
+          slug: 'box',
+          title: 'Box',
+          description: 'Generic layout container with flexible styling.',
+          sourcePath: 'packages/react-components/docs/examples/box_example.tsx',
+          component: BoxExample
+        }
+      ]
     },
     {
       slug: 'button',
@@ -63,7 +122,15 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       summary: 'Action trigger with solid, shade, outline, gradient, link, and text variants.',
       useCases: ['primary-actions'],
       related: [],
-      examples: []
+      examples: [
+        {
+          slug: 'button',
+          title: 'Button',
+          description: 'Action trigger with multiple variants and states.',
+          sourcePath: 'packages/react-components/docs/examples/button_example.tsx',
+          component: ButtonExample
+        }
+      ]
     },
     {
       slug: 'checkbox',
@@ -73,7 +140,15 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       summary: 'Boolean input with indeterminate state and accessible labeling.',
       useCases: ['form-selection'],
       related: [],
-      examples: []
+      examples: [
+        {
+          slug: 'checkbox',
+          title: 'Checkbox',
+          description: 'Checkbox input with checked, unchecked, and indeterminate states.',
+          sourcePath: 'packages/react-components/docs/examples/checkbox_example.tsx',
+          component: CheckboxExample
+        }
+      ]
     },
     {
       slug: 'code',
@@ -83,7 +158,15 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       summary: 'Inline code formatting with theme-aware colors.',
       useCases: ['code-snippets'],
       related: [],
-      examples: []
+      examples: [
+        {
+          slug: 'code',
+          title: 'Code',
+          description: 'Inline code formatting with theme-aware colors.',
+          sourcePath: 'packages/react-components/docs/examples/code_example.tsx',
+          component: CodeExample
+        }
+      ]
     },
     {
       slug: 'code-block',
@@ -93,7 +176,15 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       summary: 'Syntax-highlighted code blocks with line numbers and copy support.',
       useCases: ['documentation-examples'],
       related: [],
-      examples: []
+      examples: [
+        {
+          slug: 'code-block',
+          title: 'CodeBlock',
+          description: 'Syntax-highlighted code block with copy support.',
+          sourcePath: 'packages/react-components/docs/examples/code_block_example.tsx',
+          component: CodeBlockExample
+        }
+      ]
     },
     {
       slug: 'confirm-dialog',
@@ -103,7 +194,15 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       summary: 'Modal confirmation with destructive and cancel actions.',
       useCases: ['destructive-actions'],
       related: ['components/modal'],
-      examples: []
+      examples: [
+        {
+          slug: 'confirm-dialog',
+          title: 'ConfirmDialog',
+          description: 'Modal confirmation with destructive and cancel actions.',
+          sourcePath: 'packages/react-components/docs/examples/confirm_dialog_example.tsx',
+          component: ConfirmDialogExample
+        }
+      ]
     },
     {
       slug: 'container',
@@ -113,7 +212,15 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       summary: 'Centered content wrapper with configurable max-width.',
       useCases: ['layout-constraint'],
       related: [],
-      examples: []
+      examples: [
+        {
+          slug: 'container',
+          title: 'Container',
+          description: 'Centered content wrapper with configurable max-width.',
+          sourcePath: 'packages/react-components/docs/examples/container_example.tsx',
+          component: ContainerExample
+        }
+      ]
     },
     {
       slug: 'description-list',
@@ -123,7 +230,15 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       summary: 'Term and definition pairs for metadata and property listings.',
       useCases: ['metadata-display'],
       related: [],
-      examples: []
+      examples: [
+        {
+          slug: 'description-list',
+          title: 'DescriptionList',
+          description: 'Term and definition pairs for metadata and property listings.',
+          sourcePath: 'packages/react-components/docs/examples/description_list_example.tsx',
+          component: DescriptionListExample
+        }
+      ]
     },
     {
       slug: 'empty-state',
@@ -133,7 +248,15 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       summary: 'Placeholder UI shown when no content is available.',
       useCases: ['no-results'],
       related: [],
-      examples: []
+      examples: [
+        {
+          slug: 'empty-state',
+          title: 'EmptyState',
+          description: 'Placeholder UI shown when no content is available.',
+          sourcePath: 'packages/react-components/docs/examples/empty_state_example.tsx',
+          component: EmptyStateExample
+        }
+      ]
     },
     {
       slug: 'field',
@@ -143,7 +266,15 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       summary: 'Form field wrapper with label, caption, and error messaging.',
       useCases: ['form-layout'],
       related: [],
-      examples: []
+      examples: [
+        {
+          slug: 'field',
+          title: 'Field',
+          description: 'Form field wrapper with label, caption, and error messaging.',
+          sourcePath: 'packages/react-components/docs/examples/field_example.tsx',
+          component: FieldExample
+        }
+      ]
     },
     {
       slug: 'grid',
@@ -153,7 +284,15 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       summary: 'CSS Grid-based layout with configurable columns and alignment.',
       useCases: ['page-layout'],
       related: [],
-      examples: []
+      examples: [
+        {
+          slug: 'grid',
+          title: 'Grid',
+          description: 'CSS Grid-based layout with configurable columns and alignment.',
+          sourcePath: 'packages/react-components/docs/examples/grid_example.tsx',
+          component: GridExample
+        }
+      ]
     },
     {
       slug: 'heading',
@@ -163,7 +302,15 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       summary: 'Section headings at levels h1 through h6 with responsive sizing.',
       useCases: ['page-titles'],
       related: [],
-      examples: []
+      examples: [
+        {
+          slug: 'heading',
+          title: 'Heading',
+          description: 'Section headings at levels h1 through h6 with responsive sizing.',
+          sourcePath: 'packages/react-components/docs/examples/heading_example.tsx',
+          component: HeadingExample
+        }
+      ]
     },
     {
       slug: 'input',
@@ -173,7 +320,15 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       summary: 'Text input with status variants and accessible labeling.',
       useCases: ['text-entry'],
       related: [],
-      examples: []
+      examples: [
+        {
+          slug: 'input',
+          title: 'Input',
+          description: 'Text input with status variants and accessible labeling.',
+          sourcePath: 'packages/react-components/docs/examples/input_example.tsx',
+          component: InputExample
+        }
+      ]
     },
     {
       slug: 'list',
@@ -183,7 +338,15 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       summary: 'Semantic ordered and unordered lists with item components.',
       useCases: ['itemized-content'],
       related: [],
-      examples: []
+      examples: [
+        {
+          slug: 'list',
+          title: 'List',
+          description: 'Semantic ordered and unordered lists with item components.',
+          sourcePath: 'packages/react-components/docs/examples/list_example.tsx',
+          component: ListExample
+        }
+      ]
     },
     {
       slug: 'log-view',
@@ -193,7 +356,15 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       summary: 'Scrollable log stream with follow and timed append behavior.',
       useCases: ['streaming-logs'],
       related: [],
-      examples: []
+      examples: [
+        {
+          slug: 'log-view',
+          title: 'LogView',
+          description: 'Scrollable log stream with follow and timed append behavior.',
+          sourcePath: 'packages/react-components/docs/examples/log_view_example.tsx',
+          component: LogViewExample
+        }
+      ]
     },
     {
       slug: 'modal',
@@ -221,17 +392,15 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       summary: 'Body text with responsive sizing and theme-aware colors.',
       useCases: ['body-copy'],
       related: [],
-      examples: []
-    },
-    {
-      slug: 'range-input',
-      title: 'RangeInput',
-      apiName: 'MntRangeInput',
-      kind: 'component',
-      summary: 'Slider input with thumb, track, and value display.',
-      useCases: ['numeric-selection'],
-      related: [],
-      examples: []
+      examples: [
+        {
+          slug: 'paragraph',
+          title: 'Paragraph',
+          description: 'Body text with responsive sizing and theme-aware colors.',
+          sourcePath: 'packages/react-components/docs/examples/paragraph_example.tsx',
+          component: ParagraphExample
+        }
+      ]
     },
     {
       slug: 'select',
@@ -241,7 +410,15 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       summary: 'Native select dropdown with single and multiple selection.',
       useCases: ['single-choice'],
       related: [],
-      examples: []
+      examples: [
+        {
+          slug: 'select',
+          title: 'Select',
+          description: 'Native select dropdown with single selection.',
+          sourcePath: 'packages/react-components/docs/examples/select_example.tsx',
+          component: SelectExample
+        }
+      ]
     },
     {
       slug: 'spinner',
@@ -251,7 +428,15 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       summary: 'Loading indicator for asynchronous operations.',
       useCases: ['loading-states'],
       related: [],
-      examples: []
+      examples: [
+        {
+          slug: 'spinner',
+          title: 'Spinner',
+          description: 'Loading indicator for asynchronous operations.',
+          sourcePath: 'packages/react-components/docs/examples/spinner_example.tsx',
+          component: SpinnerExample
+        }
+      ]
     },
     {
       slug: 'table',
@@ -271,7 +456,15 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       summary: 'Small label for status, category, or metadata.',
       useCases: ['status-labels'],
       related: [],
-      examples: []
+      examples: [
+        {
+          slug: 'tag',
+          title: 'Tag',
+          description: 'Small label for status, category, or metadata.',
+          sourcePath: 'packages/react-components/docs/examples/tag_example.tsx',
+          component: TagExample
+        }
+      ]
     },
     {
       slug: 'text',
@@ -281,7 +474,15 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       summary: 'Inline text with bold, underline, truncate, and gradient options.',
       useCases: ['inline-copy'],
       related: [],
-      examples: []
+      examples: [
+        {
+          slug: 'text',
+          title: 'Text',
+          description: 'Inline text with bold, underline, truncate, and gradient options.',
+          sourcePath: 'packages/react-components/docs/examples/text_example.tsx',
+          component: TextExample
+        }
+      ]
     },
     {
       slug: 'textarea',
@@ -291,7 +492,15 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       summary: 'Multi-line text input with status variants and accessible labeling.',
       useCases: ['long-form-entry'],
       related: [],
-      examples: []
+      examples: [
+        {
+          slug: 'textarea',
+          title: 'Textarea',
+          description: 'Multi-line text input with status variants and accessible labeling.',
+          sourcePath: 'packages/react-components/docs/examples/textarea_example.tsx',
+          component: TextareaExample
+        }
+      ]
     },
     {
       slug: 'toast',
@@ -301,7 +510,15 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       summary: 'Timed notifications with four color variants and sticky behavior.',
       useCases: ['notifications'],
       related: [],
-      examples: []
+      examples: [
+        {
+          slug: 'toast',
+          title: 'Toast',
+          description: 'Timed notifications with four color variants and sticky behavior.',
+          sourcePath: 'packages/react-components/docs/examples/toast_example.tsx',
+          component: ToastExample
+        }
+      ]
     },
     {
       slug: 'visually-hidden',
@@ -311,7 +528,15 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       summary: 'Content hidden visually but available to assistive technologies.',
       useCases: ['screen-reader-only'],
       related: [],
-      examples: []
+      examples: [
+        {
+          slug: 'visually-hidden',
+          title: 'VisuallyHidden',
+          description: 'Content hidden visually but available to assistive technologies.',
+          sourcePath: 'packages/react-components/docs/examples/visually_hidden_example.tsx',
+          component: VisuallyHiddenExample
+        }
+      ]
     }
   ]
 };

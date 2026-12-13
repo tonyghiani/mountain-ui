@@ -12,15 +12,15 @@ export const metadata: Metadata = {
     template: '%s | Mountain UI'
   },
   description:
-    'References, executable examples, and practical use cases for Mountain UI components, hooks, utilities, and icons.'
+    'References, executable examples, and practical use cases for Mountain UI components, hooks, utilities, and icons.',
+  icons: [
+    { rel: 'icon', url: '/favicon.ico' },
+    { rel: 'apple-touch-icon', url: '/logo.png' }
+  ]
 };
 
-interface IRootLayoutProps {
-  children: ReactNode;
-}
-
 /** Provides the document and shared shell. Next.js requires this default layout export. */
-export default function RootLayout({ children }: IRootLayoutProps) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang='en' data-testid='docs-root'>
       <body className='bg-surface text-text font-normal antialiased'>
