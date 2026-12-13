@@ -336,6 +336,9 @@ importers:
       '@mountain-ui/doc-tools':
         specifier: workspace:^
         version: link:../doc-tools
+      '@mountain-ui/react-components':
+        specifier: workspace:^
+        version: link:../react-components
       '@storybook/addon-a11y':
         specifier: ^11.0.2
         version: 11.0.2(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))

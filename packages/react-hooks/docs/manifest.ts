@@ -1,5 +1,7 @@
 import type { IPackageDocsManifest } from '../../../apps/docs/content/manifest';
 
+import { DarkModeExample } from './examples/dark_mode_example';
+
 /** Public hook documentation aggregated into the central docs registry. */
 export const HOOK_DOCS_MANIFEST: IPackageDocsManifest = {
   package: 'hooks',
@@ -11,7 +13,16 @@ export const HOOK_DOCS_MANIFEST: IPackageDocsManifest = {
       kind: 'hook',
       summary: 'Follow the system color scheme and persist an explicit light or dark preference.',
       useCases: ['theme-switching'],
-      related: []
+      related: ['components/app-shell'],
+      examples: [
+        {
+          slug: 'theme-toggle',
+          title: 'Theme toggle',
+          description: 'Persist a theme choice while keeping server-rendered markup consistent.',
+          sourcePath: 'packages/react-hooks/docs/examples/dark_mode_example.tsx',
+          component: DarkModeExample
+        }
+      ]
     }
   ]
 };

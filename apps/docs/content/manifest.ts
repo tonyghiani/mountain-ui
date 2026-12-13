@@ -1,3 +1,5 @@
+import type { ComponentType } from 'react';
+
 /** Packages included in the public documentation. */
 export type TPackageSlug = 'components' | 'hooks' | 'icons' | 'utils';
 /** Documentation page categories shared by manifests and routes. */
@@ -10,6 +12,15 @@ export function isPackageSlug(value: string): value is TPackageSlug {
   return PACKAGE_SLUGS.some(packageSlug => packageSlug === value);
 }
 
+/** One executable example and the exact source file displayed beside it. */
+export interface IExampleManifest {
+  slug: string;
+  title: string;
+  description: string;
+  sourcePath: string;
+  component: ComponentType;
+}
+
 /** One public API documented by a package-owned route. */
 export interface IDocumentationEntry {
   slug: string;
@@ -19,6 +30,7 @@ export interface IDocumentationEntry {
   summary: string;
   useCases: string[];
   related: string[];
+  examples?: IExampleManifest[];
 }
 
 /** Documentation owned by one publishable package and aggregated by the app. */

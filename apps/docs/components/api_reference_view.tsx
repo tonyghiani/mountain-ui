@@ -92,7 +92,7 @@ export function ApiReferenceView({ reference }: IApiReferenceViewProps) {
         </section>
       ))}
 
-      {Boolean(reference.source) && (
+      {reference.source !== null && (
         <p className='docs-source-location'>
           Source: {reference.source.file}:{reference.source.line}
         </p>

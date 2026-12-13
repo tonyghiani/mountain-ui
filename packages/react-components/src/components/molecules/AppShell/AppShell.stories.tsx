@@ -1,6 +1,7 @@
 import React from 'react';
 import { Meta, StoryObj } from '@storybook/react';
 
+import { AppShellExample } from '../../../../docs/examples/app_shell_example';
 import { MntAppShell } from './AppShell';
 
 const meta = {
@@ -14,29 +15,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Main: Story = {
-  args: {
-    navigationLabel: 'Main',
-    header: <div className='px-4 py-3 font-semibold'>Mountain UI</div>,
-    navigation: (
-      <>
-        <MntAppShell.NavItem href='#overview' isActive>
-          Overview
-        </MntAppShell.NavItem>
-        <MntAppShell.NavItem href='#runs' badge={3}>
-          Runs
-        </MntAppShell.NavItem>
-        <MntAppShell.NavItem onClick={() => {}}>Settings</MntAppShell.NavItem>
-      </>
-    ),
-    footer: <div className='px-4 py-2 text-caption'>Connected</div>,
-    children: (
-      <div className='p-4'>
-        {Array.from({ length: 60 }, (_, index) => (
-          <p key={index}>Main content line {index + 1}. Only this area scrolls.</p>
-        ))}
-      </div>
-    )
-  }
+  render: () => <AppShellExample />
 };
 
 export const WithoutNavigation: Story = {

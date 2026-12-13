@@ -4,9 +4,11 @@ import { notFound } from 'next/navigation';
 
 import { ApiReferenceView } from '../../../../components/api_reference_view';
 import { DocsPageHeader } from '../../../../components/docs_page_header';
+import { ExamplePreview } from '../../../../components/example_preview';
 import { DOCUMENTATION_ENTRIES, getDocumentationEntry } from '../../../../content/registry';
 import { isPackageSlug } from '../../../../content/manifest';
 import { getApiReference } from '../../../../lib/api_reference';
+import { getExampleSource } from '../../../../lib/examples';
 
 interface IApiReferencePageProps {
   params: Promise<{ package: string; slug: string }>;
@@ -46,9 +48,28 @@ export default async function ApiReferencePage({ params }: IApiReferencePageProp
     notFound();
   }
 
+  const examples = await Promise.all(
+    (entry.examples ?? []).map(async example => ({
+      ...example,
+      source: await getExampleSource(example.sourcePath)
+    }))
+  );
+
   return (
     <MntContainer size='wide' className='docs-page' data-testid='api-reference-page'>
       <DocsPageHeader eyebrow={entry.kind} title={entry.title} description={entry.summary} />
+      <div id='examples' className='docs-example-list'>
+        {examples.map(example => (
+          <ExamplePreview
+            key={example.slug}
+            slug={example.slug}
+            title={example.title}
+            description={example.description}
+            source={example.source}
+            component={example.component}
+          />
+        ))}
+      </div>
       <ApiReferenceView reference={reference} />
     </MntContainer>
   );

@@ -1,6 +1,10 @@
 @import 'tailwindcss';
 @import '@mountain-ui/react-components/styles.css';
 
+@import './examples.css';
+
+@import './examples.css';
+
 @source '../components';
 @source '../app';
 @source '../../../packages/*/docs';
@@ -281,6 +285,84 @@
     font-weight: 600;
   }
 
+  .docs-example-list {
+    display: grid;
+    gap: 3rem;
+    margin-bottom: 4rem;
+  }
+
+  .docs-example {
+    display: grid;
+    gap: 1rem;
+    scroll-margin-top: 2rem;
+  }
+
+  .docs-example-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .docs-example-stage {
+    min-height: 7rem;
+    overflow: hidden;
+    border: 1px solid var(--c-border);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    background: var(--c-surface-raised);
+  }
+
+  .docs-example-stage > div {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .docs-example-shell {
+    height: 30rem;
+    min-height: 0;
+  }
+
+  .docs-example-list {
+    display: grid;
+    gap: 3rem;
+    margin-bottom: 4rem;
+  }
+
+  .docs-example {
+    display: grid;
+    gap: 1rem;
+    scroll-margin-top: 2rem;
+  }
+
+  .docs-example-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .docs-example-stage {
+    min-height: 7rem;
+    overflow: hidden;
+    border: 1px solid var(--c-border);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    background: var(--c-surface-raised);
+  }
+
+  .docs-example-stage > div {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .docs-example-shell {
+    height: 30rem;
+    min-height: 0;
+  }
+
   .docs-api-index {
     display: grid;
     gap: 1rem;
@@ -299,6 +381,45 @@
 
   .docs-api-index-link:hover {
     border-color: var(--c-accent);
+  }
+
+  .docs-example-list {
+    display: grid;
+    gap: 3rem;
+    margin-bottom: 4rem;
+  }
+
+  .docs-example {
+    display: grid;
+    gap: 1rem;
+    scroll-margin-top: 2rem;
+  }
+
+  .docs-example-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .docs-example-stage {
+    min-height: 7rem;
+    overflow: hidden;
+    border: 1px solid var(--c-border);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    background: var(--c-surface-raised);
+  }
+
+  .docs-example-stage > div {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .docs-example-shell {
+    height: 30rem;
+    min-height: 0;
   }
 
   .docs-api-reference,
