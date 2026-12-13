@@ -1,4 +1,6 @@
+/** Packages included in the public documentation. */
 export type TPackageSlug = 'components' | 'hooks' | 'icons' | 'utils';
+/** Documentation page categories shared by manifests and routes. */
 export type TDocumentationKind = 'component' | 'hook' | 'utility' | 'icon';
 
 const PACKAGE_SLUGS: TPackageSlug[] = ['components', 'hooks', 'icons', 'utils'];

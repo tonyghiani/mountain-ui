@@ -26,10 +26,10 @@ function SignatureDetails({ signature }: ISignatureDetailsProps) {
       <CodeBlock syntax='tsx' ariaLabel={`${signature.name} signature`}>
         {formatSignature(signature)}
       </CodeBlock>
-      {signature.description && <MntParagraph>{signature.description}</MntParagraph>}
+      {Boolean(signature.description) && <MntParagraph>{signature.description}</MntParagraph>}
       {signature.parameters.map(parameter => (
         <div key={parameter.name}>
-          {parameter.description && (
+          {Boolean(parameter.description) && (
             <MntParagraph>
               <strong>{parameter.name}:</strong> {parameter.description}
             </MntParagraph>
@@ -53,7 +53,7 @@ export function ApiReferenceView({ reference }: IApiReferenceViewProps) {
 
   return (
     <div className='docs-api-reference' data-testid='api-reference'>
-      {reference.description && <MntParagraph>{reference.description}</MntParagraph>}
+      {Boolean(reference.description) && <MntParagraph>{reference.description}</MntParagraph>}
 
       {reference.signatures.map(signature => (
         <SignatureDetails key={`${signature.name}-${signature.returnType}`} signature={signature} />
@@ -79,7 +79,7 @@ export function ApiReferenceView({ reference }: IApiReferenceViewProps) {
       {reference.members.map(member => (
         <section key={member.name}>
           <MntHeading variant='h2'>{`${reference.name}.${member.name}`}</MntHeading>
-          {member.description && <MntParagraph>{member.description}</MntParagraph>}
+          {Boolean(member.description) && <MntParagraph>{member.description}</MntParagraph>}
           {member.signatures.map(signature => (
             <SignatureDetails key={signature.name} signature={signature} />
           ))}
@@ -92,7 +92,7 @@ export function ApiReferenceView({ reference }: IApiReferenceViewProps) {
         </section>
       ))}
 
-      {reference.source && (
+      {Boolean(reference.source) && (
         <p className='docs-source-location'>
           Source: {reference.source.file}:{reference.source.line}
         </p>
