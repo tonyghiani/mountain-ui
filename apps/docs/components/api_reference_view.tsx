@@ -23,7 +23,9 @@ interface ISignatureDetailsProps {
 function SignatureDetails({ signature }: ISignatureDetailsProps) {
   return (
     <div className='docs-api-signature'>
-      <CodeBlock syntax='tsx'>{formatSignature(signature)}</CodeBlock>
+      <CodeBlock syntax='tsx' ariaLabel={`${signature.name} signature`}>
+        {formatSignature(signature)}
+      </CodeBlock>
       {signature.description && <MntParagraph>{signature.description}</MntParagraph>}
       {signature.parameters.map(parameter => (
         <div key={parameter.name}>
