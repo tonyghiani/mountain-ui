@@ -1,0 +1,30 @@
+@layer components {
+  .docs-canvas-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    border: 1px solid var(--c-border);
+    background: var(--c-surface-raised);
+  }
+
+  .docs-canvas-wrapper canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .docs-canvas-fallback {
+    border: 1px dashed var(--c-border);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    background: var(--c-surface-raised);
+    text-align: center;
+    color: var(--c-text-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .docs-canvas-wrapper canvas {
+      animation: none !important;
+    }
+  }
+}

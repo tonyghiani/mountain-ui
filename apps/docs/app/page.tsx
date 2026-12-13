@@ -1,6 +1,7 @@
 import { MntContainer, MntHeading, MntParagraph } from '@mountain-ui/react-components';
 import Link from 'next/link';
 
+import { TopographicRidge } from '../components/canvas/topographic_ridge';
 import { PACKAGE_SUMMARIES } from '../content/navigation';
 
 /** Renders the documentation landing page. Next.js requires this default route export. */
@@ -13,6 +14,9 @@ export default function HomePage() {
           <span />
           <span />
           <span />
+        </div>
+        <div className='docs-canvas-wrapper' aria-hidden='true'>
+          <TopographicRidge className='docs-canvas' />
         </div>
         <MntContainer size='wide' className='docs-hero-content'>
           <p className='docs-eyebrow'>A field guide to better interfaces</p>
