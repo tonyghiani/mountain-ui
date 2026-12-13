@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 
 import { NAVIGATION_ITEMS } from '../content/navigation';
+import { SearchDialog } from './search_dialog';
 import { ThemeSwitch } from './theme_switch';
 
 interface IDocsShellProps {
@@ -34,7 +35,10 @@ export function DocsShell({ children }: IDocsShellProps) {
         </span>
         <MntText bold>Mountain UI</MntText>
       </Link>
-      <ThemeSwitch />
+      <div className='docs-header-actions'>
+        <SearchDialog />
+        <ThemeSwitch />
+      </div>
     </div>
   );
 

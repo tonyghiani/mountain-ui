@@ -56,7 +56,13 @@ export default async function ApiReferencePage({ params }: IApiReferencePageProp
   );
 
   return (
-    <MntContainer size='wide' className='docs-page' data-testid='api-reference-page'>
+    <MntContainer
+      size='wide'
+      className='docs-page'
+      data-testid='api-reference-page'
+      data-pagefind-filter={`package:${entry.package}`}
+      data-pagefind-meta={`kind:${entry.kind}`}
+    >
       <DocsPageHeader eyebrow={entry.kind} title={entry.title} description={entry.summary} />
       <div id='examples' className='docs-example-list'>
         {examples.map(example => (
