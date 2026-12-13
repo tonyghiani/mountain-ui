@@ -13,6 +13,15 @@ function makeResponse(title: string): IPagefindSearchResponse {
   };
 }
 
+function failingClient(): IPagefindClient {
+  return {
+    debouncedSearch: vi.fn(async () => {
+      throw new Error('Search backend unavailable');
+    }),
+    destroy: async () => {}
+  };
+}
+
 describe('usePagefindSearch', () => {
   it('applies the selected package filter', async () => {
     const client: IPagefindClient = {
@@ -60,5 +69,32 @@ describe('usePagefindSearch', () => {
     });
 
     expect(result.current.results[0].meta.title).toBe('Modal');
+  });
+
+  it('shows an error state when the search backend fails', async () => {
+    const client = failingClient();
+    const { result } = renderHook(() =>
+      usePagefindSearch({ isOpen: true, query: 'shell', packageFilter: 'all', client })
+    );
+
+    await waitFor(() => expect(result.current.status).toBe('error'));
+    expect(result.current.error).toBe('Search backend unavailable');
+    expect(result.current.results).toEqual([]);
+  });
+
+  it('retries the search after an error', async () => {
+    const client = failingClient();
+    const { result } = renderHook(() =>
+      usePagefindSearch({ isOpen: true, query: 'shell', packageFilter: 'all', client })
+    );
+
+    await waitFor(() => expect(result.current.status).toBe('error'));
+
+    act(() => {
+      result.current.retry();
+    });
+
+    await waitFor(() => expect(result.current.status).toBe('error'));
+    expect(client.debouncedSearch).toHaveBeenCalledTimes(2);
   });
 });

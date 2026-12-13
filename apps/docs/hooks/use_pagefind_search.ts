@@ -112,7 +112,7 @@ export function usePagefindSearch({
     return () => {
       requestIdRef.current += 1;
     };
-  }, [activeClient, isOpen, packageFilter, query]);
+  }, [activeClient, isOpen, packageFilter, query, retryVersion, retryVersion]);
 
   useEffect(() => {
     return () => {
