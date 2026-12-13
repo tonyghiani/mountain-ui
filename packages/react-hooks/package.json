@@ -61,7 +61,6 @@
   },
   "devDependencies": {
     "@mountain-ui/doc-tools": "workspace:^",
-    "@mountain-ui/react-components": "workspace:^",
     "@storybook/addon-a11y": "^11.0.2",
     "@storybook/addon-docs": "^11.0.2",
     "@storybook/addon-links": "^11.0.2",

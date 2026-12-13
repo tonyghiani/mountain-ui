@@ -10,6 +10,11 @@ export interface CodeBlockProps {
    * Syntax to use when highlighing the code block
    */
   syntax: Language;
+  /**
+   * Keeps leading and trailing whitespace in string children instead of trimming it.
+   * Useful when the block displays an exact source file.
+   */
+  preserveWhitespace?: boolean;
 }
 
 type RenderProps = Parameters<React.ComponentProps<typeof Highlight>['children']>[0];
@@ -54,11 +59,12 @@ export type MntCodeBlockProps = React.ComponentPropsWithRef<typeof CodeBlockCont
 export const MntCodeBlock = ({
   children,
   syntax = 'jsx',
+  preserveWhitespace = false,
   'aria-label': ariaLabel,
   'aria-labelledby': ariaLabelledBy,
   ...props
 }: MntCodeBlockProps) => {
-  const code = (isString(children) ? children.trim() : children) as string;
+  const code = (isString(children) && !preserveWhitespace ? children.trim() : children) as string;
 
   return (
     <Highlight theme={THEME} code={code} language={syntax as Language}>

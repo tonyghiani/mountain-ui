@@ -30,12 +30,24 @@ export function AppShellExample() {
       }
       footer={<MntParagraph className='px-4 py-2 text-caption'>All systems connected</MntParagraph>}
     >
-      <div className='p-6'>
-        <MntHeading variant='h2'>Overview</MntHeading>
-        <MntParagraph>
-          The navigation, header, footer, and scrolling main area use the same AppShell as the
-          documentation website.
-        </MntParagraph>
+      <div className='grid gap-8 p-6'>
+        <section id='overview'>
+          <MntHeading variant='h2'>Overview</MntHeading>
+          <MntParagraph>
+            The navigation, header, footer, and scrolling main area use the same AppShell as the
+            documentation website.
+          </MntParagraph>
+        </section>
+        <section id='activity'>
+          <MntHeading variant='h2'>Activity</MntHeading>
+          <MntParagraph>Recent changes appear here as the application evolves.</MntParagraph>
+        </section>
+        <section id='settings'>
+          <MntHeading variant='h2'>Settings</MntHeading>
+          <MntParagraph>
+            Application preferences and connected services live in this region.
+          </MntParagraph>
+        </section>
       </div>
     </MntAppShell>
   );

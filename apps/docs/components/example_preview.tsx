@@ -43,7 +43,7 @@ export function ExamplePreview({
           {error.message}
         </MntAlert>
       )}
-      <CodeBlock syntax='tsx' ariaLabel={`${title} source`}>
+      <CodeBlock syntax='tsx' ariaLabel={`${title} source`} preserveWhitespace>
         {source}
       </CodeBlock>
     </section>

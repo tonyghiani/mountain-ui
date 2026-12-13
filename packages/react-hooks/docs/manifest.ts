@@ -1,6 +1,6 @@
 import type { IPackageDocsManifest } from '../../../apps/docs/content/manifest';
 
-import { DarkModeExample } from './examples/dark_mode_example';
+import { DarkModeExample } from '../../react-components/docs/examples/dark_mode_example';
 
 /** Public hook documentation aggregated into the central docs registry. */
 export const HOOK_DOCS_MANIFEST: IPackageDocsManifest = {
@@ -19,7 +19,7 @@ export const HOOK_DOCS_MANIFEST: IPackageDocsManifest = {
           slug: 'theme-toggle',
           title: 'Theme toggle',
           description: 'Persist a theme choice while keeping server-rendered markup consistent.',
-          sourcePath: 'packages/react-hooks/docs/examples/dark_mode_example.tsx',
+          sourcePath: 'packages/react-components/docs/examples/dark_mode_example.tsx',
           component: DarkModeExample
         }
       ]
