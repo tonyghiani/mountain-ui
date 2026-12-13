@@ -1,0 +1,12 @@
+{
+  "buildCommand": "pnpm --filter @mountain-ui/docs build",
+  "outputDirectory": "apps/docs/out",
+  "installCommand": "pnpm install",
+  "framework": null,
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/$1"
+    }
+  ]
+}
