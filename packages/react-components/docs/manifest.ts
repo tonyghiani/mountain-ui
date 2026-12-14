@@ -1,5 +1,6 @@
 import type { IPackageDocsManifest } from '@mountain-ui/docs-manifest';
 
+import { AccordionExample } from './examples/accordion_example';
 import { AlertExample } from './examples/alert_example';
 import { AppShellExample } from './examples/app_shell_example';
 import { BreadcrumbsExample } from './examples/breadcrumbs_example';
@@ -40,7 +41,15 @@ export const COMPONENT_DOCS_MANIFEST: IPackageDocsManifest = {
       summary: 'Collapsible content panels with animated height transitions.',
       useCases: ['expandable-sections'],
       related: [],
-      examples: []
+      examples: [
+        {
+          slug: 'accordion',
+          title: 'Accordion',
+          description: 'Collapsible content panels with animated height transitions.',
+          sourcePath: 'packages/react-components/docs/examples/accordion_example.tsx',
+          component: AccordionExample
+        }
+      ]
     },
     {
       slug: 'alert',
