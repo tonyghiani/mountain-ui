@@ -23,6 +23,8 @@
     "baseUrl": ".",
     "rootDir": "",
     "paths": {
+      "@mountain-ui-package-docs/*": ["packages/*/docs/manifest"],
+      "@mountain-ui/docs-manifest": ["apps/docs/content/manifest"],
       "@mountain-ui/doc-tools": ["packages/doc-tools/src"],
       "@mountain-ui/doc-tools/*": ["packages/doc-tools/*"],
       "@mountain-ui/react-components": ["packages/react-components/src"],

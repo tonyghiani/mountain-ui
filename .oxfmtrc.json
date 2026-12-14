@@ -15,5 +15,5 @@
       "language": "javascript"
     }
   ],
-  "ignorePatterns": []
+  "ignorePatterns": ["**/next-env.d.ts", "apps/docs/public/pagefind/**"]
 }

@@ -1,0 +1,45 @@
+{
+  "name": "@mountain-ui/docs",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "build": "pnpm generate:api && next build",
+    "dev": "pnpm generate:api && next dev",
+    "generate:api": "node scripts/generate_api.mjs",
+    "generate:search": "pagefind --site out",
+    "lint": "oxlint .",
+    "lint:package": "sort-package-json",
+    "pretest": "pnpm generate:api",
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "pnpm generate:api && next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@mdx-js/loader": "^3.1.1",
+    "@mdx-js/react": "^3.1.1",
+    "@mountain-ui/icons": "workspace:^",
+    "@mountain-ui/react-components": "workspace:^",
+    "@mountain-ui/react-hooks": "workspace:^",
+    "@mountain-ui/utils": "workspace:^",
+    "@next/mdx": "^16.5.1",
+    "next": "^16.5.1",
+    "react": "catalog:react",
+    "react-dom": "catalog:react"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "catalog:tailwind",
+    "@testing-library/react": "^16.3.3",
+    "@types/mdx": "^2.0.14",
+    "@types/node": "^22.10.1",
+    "@types/react": "catalog:react",
+    "@types/react-dom": "catalog:react",
+    "pagefind": "^1.6.0",
+    "react-docgen-typescript": "^2.4.0",
+    "tailwindcss": "catalog:tailwind",
+    "typedoc": "^0.28.20",
+    "typescript": "catalog:tooling",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

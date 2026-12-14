@@ -1,2 +1,4 @@
 @import 'tailwindcss';
+@import '@mountain-ui/react-components/styles.css';
 @source '../../doc-tools/src';
+@source '../docs';

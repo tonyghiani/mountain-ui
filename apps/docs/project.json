@@ -1,0 +1,17 @@
+{
+  "name": "@mountain-ui/docs",
+  "root": "apps/docs",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["^build"],
+      "outputs": ["{projectRoot}/out"],
+      "cache": true,
+      "options": {
+        "command": "pnpm build",
+        "cwd": "apps/docs"
+      }
+    }
+  }
+}
