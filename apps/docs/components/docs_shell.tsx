@@ -28,7 +28,7 @@ export function DocsShell({ children }: IDocsShellProps) {
   });
 
   const header = (
-    <div className='flex items-center justify-between gap-4 px-4 py-3'>
+    <div className='docs-header'>
       <Link href='/' className='docs-brand' aria-label='Mountain UI documentation home'>
         <span className='docs-brand-mark' aria-hidden='true'>
           ▲
@@ -43,9 +43,11 @@ export function DocsShell({ children }: IDocsShellProps) {
   );
 
   const footer = (
-    <MntParagraph className='px-4 py-3 text-caption text-text-muted'>
-      Built with Mountain UI. Static by default, interactive where it helps.
-    </MntParagraph>
+    <div className='docs-footer'>
+      <MntParagraph className='text-caption text-text-muted'>
+        Built with Mountain UI. Static by default, interactive where it helps.
+      </MntParagraph>
+    </div>
   );
 
   return (
