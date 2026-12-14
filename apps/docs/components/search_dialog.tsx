@@ -106,15 +106,18 @@ export function SearchDialog() {
 
         {hasResults && (
           <ul className='docs-search-results' data-testid='search-results'>
-            {results.map(result => (
-              <li key={result.url}>
-                <a href={result.url} onClick={off} className='docs-search-result-link'>
-                  <span className='docs-search-result-kind'>{result.meta.kind ?? 'guide'}</span>
-                  <MntHeading variant='h3'>{result.meta.title ?? result.url}</MntHeading>
-                  <span dangerouslySetInnerHTML={{ __html: result.excerpt }} />
-                </a>
-              </li>
-            ))}
+            {results.map(result => {
+              const url = result.url.replace(/\.html$/, '');
+              return (
+                <li key={result.url}>
+                  <a href={url} onClick={off} className='docs-search-result-link'>
+                    <span className='docs-search-result-kind'>{result.meta.kind ?? 'guide'}</span>
+                    <MntHeading variant='h3'>{result.meta.title ?? result.url}</MntHeading>
+                    <span dangerouslySetInnerHTML={{ __html: result.excerpt }} />
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         )}
       </MntModal>

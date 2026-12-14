@@ -12,8 +12,7 @@ export const NAVIGATION_ITEMS: INavigationItem[] = [
   { href: '/reference/utils', label: 'Utilities' },
   { href: '/reference/icons', label: 'Icons' },
   { href: '/examples', label: 'Examples' },
-  { href: '/use-cases', label: 'Use cases' },
-  { href: '/explore', label: 'Explore the range' }
+  { href: '/use-cases', label: 'Use cases' }
 ];
 
 /** Public package information shared by landing and reference routes. */
