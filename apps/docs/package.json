@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "build": "pnpm generate:api && next build && pnpm generate:search",
+    "build": "pnpm generate:api && next build",
     "dev": "pnpm generate:api && next dev",
     "generate:api": "node scripts/generate_api.mjs",
     "generate:search": "pagefind --site out",
