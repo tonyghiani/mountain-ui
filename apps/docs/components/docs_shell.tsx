@@ -30,9 +30,7 @@ export function DocsShell({ children }: IDocsShellProps) {
   const header = (
     <div className='docs-header'>
       <Link href='/' className='docs-brand' aria-label='Mountain UI documentation home'>
-        <span className='docs-brand-mark' aria-hidden='true'>
-          ▲
-        </span>
+        <img className='docs-brand-logo' src='/logo.png' alt='Mountain UI' width='32' height='32' />
         <MntText bold>Mountain UI</MntText>
       </Link>
       <div className='docs-header-actions'>
